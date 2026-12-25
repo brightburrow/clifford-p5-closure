@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+type: software
+title: "Bypassing the P^{(3),6} Barrier, Odd-Prime Level-3 Refutations, and Block-Diagonal Closure for the 99% P^5 Inverse Conjecture"
+version: 1.0.0
+date-released: "2026-12-25"
+authors:
+  - name: "BrightBurrow Labs"
+    website: "https://brightburrowlabs.com"
+    email: "research@brightburrowlabs.com"
+license: MIT
+url: "https://brightburrowlabs.com"
+abstract: >-
+  We dissect and substantially advance the two open barriers identified in
+  Section 6.1 of Bao, Briet, Castro-Silva, van Dordrecht, and Helsen
+  (arXiv:2605.26983; re-confirmed open in arXiv:2612.18993) obstructing a 99%
+  inverse theorem for the fifth Pauli uniformity norm P^5 and O(1/eps)-query
+  tolerant testing of the fourth level C^(4) of the Clifford hierarchy. First,
+  we identify an erratum in Lemma 12 of arXiv:2605.26983 (false inverse-closure
+  of C^(3) on qubits for n >= 7) and give a one-line non-adjoint identity
+  restoring P^(k) = C^(k). Second, we unconditionally bypass Obstacle 2 (uniform
+  separation for P^(3),6) across every prime dimension d >= 2 and every n >= 1
+  via non-adjoint P^(3),3 separation and a 4-constraint additive re-association
+  argument, establishing an Exact Equivalence Theorem: the 99% P^5 Inverse
+  Conjecture holds for prime d if and only if the supreme non-C^(4) good-Pauli
+  density satisfies mu_3^*(d) < 1. Third, on Obstacle 1 (dense-subset closure),
+  we universally refute all isolated finite-cube closure axioms (*_m) (m >= 3),
+  (L_3), and Lemma A for every prime p >= 2 via wire-collision families,
+  construct the first refutations of De Silva's 2n-generator conjecture at level
+  k = 3 for every odd prime p >= 3 (minimal 3-qutrit V_{5/9} at mu_3 = 5/9 with
+  adjoint asymmetry mu_3(V_{5/9}^*) = 1/3, and universal 7-qudit V_p^(7) at
+  mu_3 = (2p-1)/p^2) alongside sharp 3-qubit and 5-qubit monomial Sylow-2
+  witnesses at mu_3 = 3/4, prove unconditional global dense-subset closure for
+  four major non-group families including 100% of arbitrary k-block-Clifford
+  unitaries F_2(k, m) (mu_3 <= 1 - 2^{-18} for all odd p >= 3 and all k, m >= 1),
+  and prove a universal non-Pauli-generation theorem reducing arbitrary
+  high-density unitaries V in U(p^n) (mu_3(V) > tau_p) for all primes p >= 2 to
+  maximal k-block-diagonal normal form. All 63 core universal algebraic lemmas
+  and exact finite-dimensional matrix witnesses (8x8 V_tiny and V_{3q,new};
+  27x27 (L_3) pair and V_{5/9} with full 729-Pauli 405/729 = 5/9 certificate)
+  are formalized in standalone Lean 4 (v4.33.1, 4 modules, 9,598 LoC, zero
+  Mathlib, zero custom axioms, zero sorry, zero native_decide), complemented by
+  deterministic Python symbolic/numerical audits and CUDA Tesla T4 GPU sweeps.
+keywords:
+  - Clifford hierarchy
+  - Pauli uniformity norms
+  - quantum property testing
+  - semi-Clifford gates
+  - Weil representation
+  - Lean 4 formal verification

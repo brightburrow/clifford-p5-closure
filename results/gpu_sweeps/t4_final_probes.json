@@ -1,0 +1,99 @@
+{
+  "device": "cuda",
+  "smoke": false,
+  "F4_qutrit_sep": {
+    "2": {
+      "n": 2,
+      "N": 9,
+      "m2": 0.5585165552676375,
+      "m4": 0.5585165552676356,
+      "m6": 0.5585165552676348,
+      "elapsed_s": 1.08
+    },
+    "3": {
+      "n": 3,
+      "N": 27,
+      "m2": 0.5585165552676375,
+      "m4": 0.5585165552676378,
+      "m6": 0.9352150349903601,
+      "elapsed_s": 0.22
+    },
+    "4": {
+      "n": 4,
+      "N": 81,
+      "m2": 0.7584378794049421,
+      "m4": 0.00023481273875413001,
+      "m6": 0.00016705036527958294,
+      "elapsed_s": 0.38,
+      "exact_complex128_verified": {
+        "m2": 0.758438,
+        "m4": 0.758438,
+        "m6": 0.992478
+      }
+    }
+  },
+  "F1_U16_escape34": {
+    "tag": "F1: U(16) 4q escape from 3/4",
+    "d": 2,
+    "n": 4,
+    "B": 32,
+    "steps": 160,
+    "total_h": 256,
+    "best_tight": 192,
+    "best_tight_mu3": 0.75,
+    "best_loose": 192,
+    "best_loose_mu3": 0.75,
+    "top5_tight": [
+      192,
+      192,
+      192,
+      192,
+      192
+    ],
+    "n_converged_C4": 5,
+    "elapsed_s": 227.28
+  },
+  "F3_U27_3qutrit": {
+    "tag": "F3: U(27) 3-qutrit unconstrained",
+    "d": 3,
+    "n": 3,
+    "B": 32,
+    "steps": 150,
+    "total_h": 729,
+    "best_tight": 27,
+    "best_tight_mu3": 0.037037037037037035,
+    "best_loose": 81,
+    "best_loose_mu3": 0.1111111111111111,
+    "top5_tight": [
+      27,
+      27,
+      27,
+      25,
+      1
+    ],
+    "n_converged_C4": 5,
+    "elapsed_s": 123.05
+  },
+  "F2_U64_escapeV3": {
+    "tag": "F2: U(64) 6q escape from V^(3)",
+    "d": 2,
+    "n": 6,
+    "B": 8,
+    "steps": 60,
+    "total_h": 4096,
+    "best_tight": 3072,
+    "best_tight_mu3": 0.75,
+    "best_loose": 3072,
+    "best_loose_mu3": 0.75,
+    "top5_tight": [
+      3072,
+      3072,
+      3072,
+      3072,
+      3072
+    ],
+    "n_converged_C4": 0,
+    "elapsed_s": 262.93
+  },
+  "total_elapsed_s": 615.2
+}

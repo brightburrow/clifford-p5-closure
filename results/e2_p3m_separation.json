@@ -1,0 +1,595 @@
+{
+  "qubit_1q_exhaustive": {
+    "n": 1,
+    "d": 2,
+    "C3_size": 96,
+    "min_dist2": {
+      "1": 0.3901806440322566,
+      "2": 0.3901806440322566,
+      "3": 0.3901806440322566,
+      "4": 0.2928932188134534,
+      "6": 0.20038850437446762
+    }
+  },
+  "qutrit_1q_exhaustive": {
+    "n": 1,
+    "d": 3,
+    "C3_size": 1944,
+    "min_dist2": {
+      "1": 0.5585165552676383,
+      "2": 0.5585165552676368,
+      "4": 0.4980076668146113,
+      "6": 0.3485324171719117
+    }
+  },
+  "multi_qubit": {
+    "2": {
+      "n": 2,
+      "d": 2,
+      "best": {
+        "2": {
+          "dist2": 0.3901806440322563,
+          "abs_tr_norm": 0.9238795325112868,
+          "desc": "conj_diag_C3 * (diag_C3)^dag"
+        },
+        "1": {
+          "dist2": 0.3901806440322566,
+          "abs_tr_norm": 0.9238795325112867,
+          "desc": "T_0"
+        },
+        "4": {
+          "dist2": 0.2928932188134542,
+          "abs_tr_norm": 0.957106781186547,
+          "desc": "comm(T_1, semi_cliff_C3)"
+        },
+        "6": {
+          "dist2": 0.39018064403225744,
+          "abs_tr_norm": 0.9238795325112864,
+          "desc": "MIM6: (diag_C3*diag_C3*diag_C3) * (conj_diag_C3*conj_diag_C3*diag_C3)^dag"
+        }
+      },
+      "probes": [
+        {
+          "n": 2,
+          "m": 2,
+          "name": "T^n * (H_0 T^-n H_0^dag)",
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "is_scalar": false
+        },
+        {
+          "n": 2,
+          "m": 2,
+          "name": "T^n * (CNOT_01 T^-n CNOT_01^dag)",
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "is_scalar": false
+        },
+        {
+          "n": 2,
+          "m": 2,
+          "name": "T^n * (H_0 CNOT_01 T^-n H_0 CNOT_01^dag)",
+          "dist2": 0.7343147804765856,
+          "abs_tr_norm": 0.730390901586812,
+          "is_scalar": false
+        }
+      ]
+    },
+    "3": {
+      "n": 3,
+      "d": 2,
+      "best": {
+        "4": {
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "desc": "comm(CCX_0_1_2, diag_C3)"
+        },
+        "2": {
+          "dist2": 0.390180644032258,
+          "abs_tr_norm": 0.9238795325112862,
+          "desc": "T_0 * (ctrl_cliff_C3)^dag"
+        },
+        "1": {
+          "dist2": 0.3901806440322566,
+          "abs_tr_norm": 0.9238795325112867,
+          "desc": "T_0"
+        },
+        "6": {
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "desc": "MIM6: (perm_C3*perm_C3*perm_C3) * (perm_C3*CCX_0_1_2*perm_C3)^dag"
+        }
+      },
+      "probes": [
+        {
+          "n": 3,
+          "m": 4,
+          "name": "comm(CS_02, H2 CS_12 H2) [supp 1/4]",
+          "dist2": 0.5000000000000009,
+          "abs_tr_norm": 0.8749999999999996,
+          "is_scalar": false
+        },
+        {
+          "n": 3,
+          "m": 2,
+          "name": "T^n * (H_0 T^-n H_0^dag)",
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "is_scalar": false
+        },
+        {
+          "n": 3,
+          "m": 2,
+          "name": "T^n * (CNOT_01 T^-n CNOT_01^dag)",
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "is_scalar": false
+        },
+        {
+          "n": 3,
+          "m": 2,
+          "name": "T^n * (H_0 CNOT_01 T^-n H_0 CNOT_01^dag)",
+          "dist2": 0.7343147804765856,
+          "abs_tr_norm": 0.730390901586812,
+          "is_scalar": false
+        }
+      ]
+    },
+    "4": {
+      "n": 4,
+      "d": 2,
+      "best": {
+        "4": {
+          "dist2": 0.2928932188134542,
+          "abs_tr_norm": 0.957106781186547,
+          "desc": "comm(T_2, STHS_2)"
+        },
+        "2": {
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "desc": "probe:T^n * (CNOT_01 T^-n CNOT_01^dag)"
+        },
+        "6": {
+          "dist2": 0.38268343236509067,
+          "abs_tr_norm": 0.9267766952966365,
+          "desc": "probe:comm6(CCX_012, T2 * H2 T2^d H2)"
+        },
+        "1": {
+          "dist2": 0.3901806440322566,
+          "abs_tr_norm": 0.9238795325112867,
+          "desc": "T_0"
+        }
+      },
+      "probes": [
+        {
+          "n": 4,
+          "m": 4,
+          "name": "comm(CCX_012, CS_23)",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 4,
+          "name": "comm(CCX_012, T_2)",
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 4,
+          "name": "comm(CS_02, H2 CS_12 H2) [supp 1/4]",
+          "dist2": 0.5000000000000009,
+          "abs_tr_norm": 0.8749999999999996,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 2,
+          "name": "T^n * (H_0 T^-n H_0^dag)",
+          "dist2": 0.5411961001461972,
+          "abs_tr_norm": 0.8535533905932736,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 2,
+          "name": "T^n * (CNOT_01 T^-n CNOT_01^dag)",
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 2,
+          "name": "T^n * (H_0 CNOT_01 T^-n H_0 CNOT_01^dag)",
+          "dist2": 0.7343147804765857,
+          "abs_tr_norm": 0.7303909015868119,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 6,
+          "name": "comm6(CCX_012, T2 * H2 T2^d H2)",
+          "dist2": 0.38268343236509067,
+          "abs_tr_norm": 0.9267766952966365,
+          "is_scalar": false
+        },
+        {
+          "n": 4,
+          "m": 6,
+          "name": "comm6(CCZ_012, H2 T2 H2 * SH2 T2 H2 S^d)",
+          "dist2": 0.5000000000000013,
+          "abs_tr_norm": 0.8749999999999993,
+          "is_scalar": false
+        }
+      ]
+    },
+    "5": {
+      "n": 5,
+      "d": 2,
+      "best": {
+        "4": {
+          "dist2": 0.2928932188134538,
+          "abs_tr_norm": 0.9571067811865471,
+          "desc": "comm(HTH_0, T_0)"
+        },
+        "2": {
+          "dist2": 0.5411961001461967,
+          "abs_tr_norm": 0.853553390593274,
+          "desc": "probe:T^n * (CNOT_01 T^-n CNOT_01^dag)"
+        },
+        "6": {
+          "dist2": 0.38268343236509067,
+          "abs_tr_norm": 0.9267766952966365,
+          "desc": "probe:comm6(CCX_012, T2 * H2 T2^d H2)"
+        },
+        "1": {
+          "dist2": 0.390180644032256,
+          "abs_tr_norm": 0.923879532511287,
+          "desc": "T_0"
+        }
+      },
+      "probes": [
+        {
+          "n": 5,
+          "m": 4,
+          "name": "comm(CCX_012, CCZ_234) = C^3Z",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 4,
+          "name": "comm(CCX_012, CS_23)",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 4,
+          "name": "comm(CCX_012, T_2)",
+          "dist2": 0.3826834323650895,
+          "abs_tr_norm": 0.926776695296637,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 4,
+          "name": "comm(CS_02, H2 CS_12 H2) [supp 1/4]",
+          "dist2": 0.5000000000000004,
+          "abs_tr_norm": 0.8749999999999998,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 4,
+          "name": "comm(CCZ_014, H4 CCZ_234 H4) = C^3Z",
+          "dist2": 0.5000000000000004,
+          "abs_tr_norm": 0.8749999999999998,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 2,
+          "name": "T^n * (H_0 T^-n H_0^dag)",
+          "dist2": 0.541196100146197,
+          "abs_tr_norm": 0.8535533905932737,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 2,
+          "name": "T^n * (CNOT_01 T^-n CNOT_01^dag)",
+          "dist2": 0.5411961001461967,
+          "abs_tr_norm": 0.853553390593274,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 2,
+          "name": "T^n * (H_0 CNOT_01 T^-n H_0 CNOT_01^dag)",
+          "dist2": 0.7343147804765856,
+          "abs_tr_norm": 0.730390901586812,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 6,
+          "name": "comm6(CCX_012, T2 * H2 T2^d H2)",
+          "dist2": 0.38268343236509067,
+          "abs_tr_norm": 0.9267766952966365,
+          "is_scalar": false
+        },
+        {
+          "n": 5,
+          "m": 6,
+          "name": "comm6(CCZ_012, H2 T2 H2 * SH2 T2 H2 S^d)",
+          "dist2": 0.5000000000000013,
+          "abs_tr_norm": 0.8749999999999993,
+          "is_scalar": false
+        }
+      ]
+    },
+    "6": {
+      "n": 6,
+      "d": 2,
+      "best": {
+        "4": {
+          "dist2": 0.2928932188134527,
+          "abs_tr_norm": 0.9571067811865475,
+          "desc": "comm(HTH_3, T_3)"
+        },
+        "2": {
+          "dist2": 0.5411961001461967,
+          "abs_tr_norm": 0.853553390593274,
+          "desc": "probe:T^n * (CNOT_01 T^-n CNOT_01^dag)"
+        },
+        "6": {
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "desc": "probe:comm6(CCX_012, T2 * H2 T2^d H2)"
+        },
+        "1": {
+          "dist2": 0.390180644032256,
+          "abs_tr_norm": 0.923879532511287,
+          "desc": "T_0"
+        }
+      },
+      "probes": [
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(CCX_012, CCZ_234) = C^3Z",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(2xCCX, CS_45)",
+          "dist2": 0.6614378277661477,
+          "abs_tr_norm": 0.78125,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(2xCCX, CCZ_045)",
+          "dist2": 0.7905694150420949,
+          "abs_tr_norm": 0.6875,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(CCX_012, CS_23)",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(CCX_012, T_2)",
+          "dist2": 0.3826834323650895,
+          "abs_tr_norm": 0.926776695296637,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(CS_02, H2 CS_12 H2) [supp 1/4]",
+          "dist2": 0.5000000000000002,
+          "abs_tr_norm": 0.8749999999999999,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 4,
+          "name": "comm(CCZ_014, H4 CCZ_234 H4) = C^3Z",
+          "dist2": 0.5000000000000002,
+          "abs_tr_norm": 0.8749999999999999,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 2,
+          "name": "T^n * (H_0 T^-n H_0^dag)",
+          "dist2": 0.5411961001461975,
+          "abs_tr_norm": 0.8535533905932735,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 2,
+          "name": "T^n * (CNOT_01 T^-n CNOT_01^dag)",
+          "dist2": 0.5411961001461967,
+          "abs_tr_norm": 0.853553390593274,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 2,
+          "name": "T^n * (H_0 CNOT_01 T^-n H_0 CNOT_01^dag)",
+          "dist2": 0.7343147804765853,
+          "abs_tr_norm": 0.7303909015868122,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 6,
+          "name": "comm6(CCX_012, T2 * H2 T2^d H2)",
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "is_scalar": false
+        },
+        {
+          "n": 6,
+          "m": 6,
+          "name": "comm6(CCZ_012, H2 T2 H2 * SH2 T2 H2 S^d)",
+          "dist2": 0.5000000000000009,
+          "abs_tr_norm": 0.8749999999999996,
+          "is_scalar": false
+        }
+      ]
+    },
+    "7": {
+      "n": 7,
+      "d": 2,
+      "best": {
+        "4": {
+          "dist2": 0.2928932188134542,
+          "abs_tr_norm": 0.957106781186547,
+          "desc": "comm(T_5, STHS_5)"
+        },
+        "2": {
+          "dist2": 0.5411961001461967,
+          "abs_tr_norm": 0.853553390593274,
+          "desc": "probe:T^n * (CNOT_01 T^-n CNOT_01^dag)"
+        },
+        "6": {
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "desc": "probe:comm6(CCX_012, T2 * H2 T2^d H2)"
+        },
+        "1": {
+          "dist2": 0.390180644032256,
+          "abs_tr_norm": 0.923879532511287,
+          "desc": "T_0"
+        }
+      },
+      "probes": [
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(CCX_012, CCZ_234) = C^3Z",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(2xCCX, CS_45)",
+          "dist2": 0.6614378277661477,
+          "abs_tr_norm": 0.78125,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(2xCCX, CCZ_045)",
+          "dist2": 0.7905694150420949,
+          "abs_tr_norm": 0.6875,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(CCX_012, CS_23)",
+          "dist2": 0.5,
+          "abs_tr_norm": 0.875,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(CCX_012, T_2)",
+          "dist2": 0.3826834323650895,
+          "abs_tr_norm": 0.926776695296637,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(CS_02, H2 CS_12 H2) [supp 1/4]",
+          "dist2": 0.5000000000000002,
+          "abs_tr_norm": 0.8749999999999999,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(CCZ_014, H4 CCZ_234 H4) = C^3Z",
+          "dist2": 0.5000000000000002,
+          "abs_tr_norm": 0.8749999999999999,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 4,
+          "name": "comm(CCX_014*CCX_235, CCZ_456)",
+          "dist2": 0.6614378277661477,
+          "abs_tr_norm": 0.78125,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 2,
+          "name": "T^n * (H_0 T^-n H_0^dag)",
+          "dist2": 0.5411961001461975,
+          "abs_tr_norm": 0.8535533905932735,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 2,
+          "name": "T^n * (CNOT_01 T^-n CNOT_01^dag)",
+          "dist2": 0.5411961001461967,
+          "abs_tr_norm": 0.853553390593274,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 2,
+          "name": "T^n * (H_0 CNOT_01 T^-n H_0 CNOT_01^dag)",
+          "dist2": 0.7343147804765854,
+          "abs_tr_norm": 0.7303909015868121,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 6,
+          "name": "comm6(CCX_012, T2 * H2 T2^d H2)",
+          "dist2": 0.38268343236508984,
+          "abs_tr_norm": 0.9267766952966369,
+          "is_scalar": false
+        },
+        {
+          "n": 7,
+          "m": 6,
+          "name": "comm6(CCZ_012, H2 T2 H2 * SH2 T2 H2 S^d)",
+          "dist2": 0.5000000000000009,
+          "abs_tr_norm": 0.8749999999999996,
+          "is_scalar": false
+        }
+      ]
+    }
+  }
+}

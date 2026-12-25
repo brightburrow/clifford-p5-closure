@@ -1,0 +1,1157 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.84in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Bypassing the P(3),6 Barrier, Odd-Prime Level-3 Refutations, and Block-Diagonal Closure for the 99\% P5 Inverse Conjecture},pdfauthor={BrightBurrow Labs}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\sSC}{\mathsf{SC}}
+\newcommand{\sGSC}{\mathsf{GSC}}
+\newcommand{\ctrl}{\mathrm{ctrl}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\ASp}{\mathrm{ASp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\Hess}{\mathrm{Hess}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\CCSUM}{\mathrm{CCSUM}}
+\newcommand{\CYC}{\mathrm{CYC}}
+\newcommand{\SHIFT}{\mathrm{SHIFT}}
+\newcommand{\Rev}{\mathrm{Rev}}
+\newcommand{\Cyc}{\mathrm{Cyc}}
+\newcommand{\fraksp}{\mathfrak{sp}}
+
+\title{\bfseries Bypassing the $\cP^{(3),6}$ Barrier, Odd-Prime Level-$3$ Refutations, and Block-Diagonal Closure for the $99\%$ $P^5$ Inverse Conjecture}
+\author{BrightBurrow Labs\\
+\small\href{https://brightburrowlabs.com}{https://brightburrowlabs.com} \;\textbar\; \href{mailto:research@brightburrowlabs.com}{research@brightburrowlabs.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Bao, Bri\"et, Castro-Silva, van Dordrecht, and Helsen (arXiv:2605.26983, \S6.1; re-confirmed open in Bri\"et, Castro-Silva, Dutt, and Gur, arXiv:2612.18993, \S4.3.2) identified two exact algebraic obstructions blocking a $99\%$ inverse theorem for the fifth Pauli uniformity norm $\|U\|_{P^5}$ and $O(1/\varepsilon)$-query tolerant testing of the fourth level $\cC^{(4)}_d(n)$ of the $n$-qudit Clifford hierarchy: \emph{Obstacle~1} (dense-subset closure from $\mu_3(V) := |\{h \in \F_d^{2n} : V W_h V^* \in \cC^{(3)}_d(n)\}|/d^{2n} \ge 1 - \eta$ to $V \in \cC^{(4)}_d(n)$) and \emph{Obstacle~2} (uniform Hilbert--Schmidt separation from $\T I$ for six-fold products $\cP^{(3),6}$). Here we bypass Obstacle~2 completely, prove an exact equivalence for the $99\%$ $P^5$ Inverse Conjecture, refute every isolated finite-cube closure route alongside De Silva's $2n$-generator conjecture at $k = 3$ for all odd primes, prove global dense-subset closure for four major non-group families, and reduce arbitrary high-density unitaries to maximal block-diagonal form.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=3pt]
+  \item \textbf{Erratum fix \& complete bypass of Obstacle~2 ($\cP^{(3),6}$) (Proposition~\ref{prop:non-adjoint}, Theorems~\ref{thm:sep-pk}--\ref{thm:equiv}):} We correct Lemma~12 of arXiv:2605.26983 (inverse-closure of $\cC^{(3)}_2(n)$ fails at $n \ge 7$ by He--Robitaille--Tan) via $V W_h V^* = W_h\,\partial_{-h} V$, restoring $\cP^{(k)} = \cC^{(k)}$ and $\mu_k^{\mathrm{conj}} = \mu_k^{\mathrm{deriv}}$ unconditionally. Using non-adjoint $\cP^{(3),3}$ separation ($\|U_2 - U_3 U_1\|_2 < 2^{-5/2}$) and $4$-constraint additive re-association, we eliminate $\cP^{(3),6}$ for \emph{all} primes $d \ge 2$ and $n \ge 1$, proving the \textbf{Exact Equivalence Theorem}: the $99\%$ $P^5$ Inverse Conjecture holds for prime $d$ \emph{if and only if} $\mu_3^*(d) := \sup_{n \ge 1,\, V \notin \cC^{(4)}_d(n)} \mu_3(V) < 1$.
+  \item \textbf{Structural rigidity, universal refutation of finite-cube closures, and odd-prime $k = 3$ generator refutations (Theorems~\ref{thm:struct}--\ref{thm:witnesses}):} We establish the universal nilpotent/normalizer theory of inverse-closed $\cC^{(3)}_d$ gates alongside the odd-prime metaplectic law, twisted $1$-cocycle, and $4$-line Degree-$2$ Collapse Lemma. Via $p^r$-qudit wire-collision families (subgroup density $1 - (p-1)/p^{r+1} \to 1$), we refute \emph{every} isolated finite-cube closure $(\star_m)$ ($m \ge 3$), $(\mathcal{L}_3)$, and Lemma~A for all primes $p \ge 2$, while proving a symplectic parity obstruction blocking degree-$2$ global lifting. We give the first refutations of De Silva's $2n$-generator conjecture at $k = 3$ for \emph{every} odd prime $p \ge 3$---minimal $3$-qutrit $V_{5/9}$ ($\mu_3 = 5/9$, adjoint $\mu_3^* = 1/3$) and universal $7$-qudit $V_p^{(7)}$ ($\mu_3 = (2p-1)/p^2$, $14/14$ generators pass)---resolving the $k = 3$ base case left open in BrightBurrow Labs (doi:10.5281/zenodo.25625992); for qubits, $V_{\mathrm{tiny}}$, $V_{\mathrm{3q,new}}$, monomial Sylow-$2$ $V_5$, and dihedral $V^{(k)}$ attain $\mu_3 = 3/4$.
+  \item \textbf{Global dense-subset closure for four non-group families \& block-diagonal reduction (Theorems~\ref{thm:four-families}--\ref{thm:global-bd}):} We prove dimension-independent ceilings $\mu_3(V) < 1$ for semi-Clifford gates ($\le 1/p$), all $1$-control qubit gates ($\le 7/8$ and $(\star_4)$), all $\cP^{(3),2}_p$ products ($\le 8/9, 4/5, 4/p$ for odd $p$, sharp $(2p-1)/p^2$ on $D_1 F D_2 F^*$; $\le 63/64$ inverse-closed $p=2$), and \textbf{$100\%$ of arbitrary $k$-block-Clifford unitaries $\cF_2(k, m)$} ($\mu_3 \le 1 - 2^{-18}$ for all odd $p \ge 3, k, m \ge 1$, zero commutativity/group/GSC assumptions) via a Universal Discrete-Derivative Zero-Set Lemma and exact Weil $S$-cancellation. Finally, for \emph{every} prime $p \ge 2$ and $V \in U(p^n) \setminus \cC^{(4)}_p(n)$ with $\mu_3(V) > \tau_p$ ($\tau_2 = 7/8, \tau_3 = 5/6, \tau_5 = \frac{11+\sqrt{17}}{20}, \tau_p = 3/4$ for $p \ge 7$), we prove non-Pauli-generation, isotropic algebra rigidity, and $S_1(V) \neq \{0\}$, unconditionally reducing Obstacle~1 to maximal $k$-block-diagonal form $V = \bigoplus_z |z\rangle\langle z| \otimes V_z$ ($V_{z+a} V_z^* \in \cP^{(3),2}_p(n-k)$), while exhibiting a $729/729$ bi-unitary obstruction to naive single-block induction.
+\end{enumerate}
+
+\emph{Scope \& Open Frontier:} We do \emph{not} claim an unconditional proof of the full $99\%$ $P^5$ Inverse Conjecture across all $V \in U(p^n)$. What remains open is upgrading Theorem~\ref{thm:four-families}(4) from $\cC^{(2)}$-blocks to $\cP^{(3),2}$-coupled $k$-block-diagonal unitaries (Theorem~\ref{thm:global-bd}(3))---plus the $\mu_8$ Weil $2$-cocycle at $p=2$---and proving the conjectured sharp ceilings $\mu_3^*(2) = 3/4$ and $\mu_3^*(p) = (2p-1)/p^2$ ($p \ge 3$), supported by algebraic sweeps and CUDA Tesla T4 GPU optimization.
+
+\emph{Formalization scope:} \textbf{Tier~A} comprises standalone Lean~4 (\texttt{v4.33.1}) kernel-checked proofs of $63$ master theorems ($4$ modules in \texttt{lean/}, $9{,}598$~LoC, zero Mathlib, \emph{zero custom axioms}, zero \texttt{sorry}, zero \texttt{native\_decide}); \textbf{Tier~B} comprises the full analytic proofs herein, deterministic exact symbolic/FP64 audits in \texttt{scripts/\allowbreak verify\_all.py}, and CUDA Tesla T4 GPU sweeps.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+% =============================================================================
+
+Introduced by Gottesman and Chuang~\cite{GC99} to organize fault-tolerant quantum gates implementable by gate teleportation, the $n$-qudit Clifford hierarchy $\{\cC^{(k)}_d(n)\}_{k \ge 1}$ over a prime local dimension $d = p \ge 2$ begins with the Pauli (Weyl--Heisenberg) group $\cC^{(1)}_d(n) = \cP_n(d)$ and the Clifford group $\cC^{(2)}_d(n)$, and continues recursively via
+\begin{equation}
+  \cC^{(k)}_d(n) := \bigl\{U \in U(d^n) : U P U^* \in \cC^{(k-1)}_d(n) \ \text{for all } P \in \cP_n(d)\bigr\}
+  \qquad (k \ge 2),
+  \label{eq:hierarchy}
+\end{equation}
+with $\cC^{(\infty)}_d(n) := \bigcup_{k \ge 1} \cC^{(k)}_d(n)$. While $\cC^{(1)}_d(n)$ and $\cC^{(2)}_d(n)$ are groups, every higher level $k \ge 3$ fails multiplicative closure~\cite{ZCC08,And24}, and for qubits even inverse-closure fails at $k = 3, n \ge 7$~\cite{BS10,HRT25} and $k = 5, n \ge 5$~\cite{dSL26}.
+
+Building on quantum higher-order Fourier analysis~\cite{BGJ25}, Bao, Bri\"et, Castro-Silva, van Dordrecht, and Helsen~\cite{BBCvDH26} studied the \emph{Pauli uniformity norms} $\|U\|_{P^k}$ on $U(d^n)$, which generalize the classical Gowers uniformity norms and satisfy $\|U\|_{P^k} \le 1$ with equality if and only if $U \in \cC^{(k-1)}_d(n)$ (and admit a Weyl-orbit pullback identification with classical Gowers norms~\cite{JU26}). Using a separation lemma and an approximate Heisenberg-representation averaging argument, \cite{BBCvDH26} proved a $99\%$ inverse theorem for $1 \le k \le 4$: whenever $\|U\|_{P^k}^{2^k} \ge 1 - \varepsilon$ with $\varepsilon \le 24^{-k}$, the Clifford-hierarchy fidelity satisfies $F_{\cC^{(k-1)}}(U) \ge 1 - 24^{k-1}\varepsilon$, immediately yielding an $O(1/\varepsilon)$-query tolerant quantum tester for $\cC^{(3)}_d(n)$.
+
+Extending this framework to $k = 5$---which would establish the $99\%$ $P^5$ Inverse Conjecture (Conjecture~2 of~\cite{BCDG26}, the $99\%$ regime of Conjecture~14 of~\cite{BBCvDH26}) and deliver an $O(1/\varepsilon)$-query tolerant tester for $\cC^{(4)}_d(n)$---remains wide open (re-confirmed on December~11, 2026 in~\cite[\S4.3.2]{BCDG26}). In~\cite[\S6.1]{BBCvDH26}, Bao et al.\ pinpointed the \emph{two exact obstacles} created by the failure of $\cC^{(3)}_d(n)$ to be a group:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Obstacle~1 (Dense-Subset Closure $\cC^{(3)} \to \cC^{(4)}$):} Define the \emph{good-Pauli set} and \emph{good-Pauli density} of a unitary $V \in U(d^n)$ by
+  \begin{equation}
+    S_k(V) := \bigl\{h \in \F_d^{2n} : V W_h V^* \in \cC^{(k)}_d(n)\bigr\},
+    \qquad
+    \mu_k(V) := \frac{|S_k(V)|}{d^{2n}},
+    \label{eq:mu-def}
+  \end{equation}
+  and the supreme non-$\cC^{(4)}$ density for prime $d$ by
+  \begin{equation}
+    \mu_3^*(d) := \sup_{n \ge 1,\; V \in U(d^n) \setminus \cC^{(4)}_d(n)} \mu_3(V) \in \Bigl[\frac{1}{d},\, 1\Bigr].
+    \label{eq:mu3star-def}
+  \end{equation}
+  Does $\mu_3(V) \ge 1 - \eta$ for a sufficiently small dimension-independent constant $\eta > 0$ force $V \in \cC^{(4)}_d(n)$ (equivalently, $\mu_3^*(d) < 1$)? In~\cite[\S6.1]{BBCvDH26}, this question was linked to De Silva's $2n$-generator conjecture~\cite[Conj.~1]{dS21} (\cite[Conj.~21]{BBCvDH26}), which BrightBurrow Labs~\cite{BBL26} subsequently refuted across every prime $p \ge 2$ for $n \ge p+2, k \ge p+1$ (and completely for qubits whenever $n \ge 3, k \ge 3$). However, $2n$ generators represent an exponentially vanishing density $2n/d^{2n} \to 0$, leaving the constant-density regime $\mu_3(V) \ge 1 - \eta$ completely untouched.
+  \item \textbf{Obstacle~2 (Uniform Separation for $\cP^{(3),6}$):} Let $\cP^{(3),m}_d(n) := \{U_1 \cdots U_m : U_j \in \cC^{(3)}_d(n) \cup (\cC^{(3)}_d(n))^*\}$. Approximating $\partial_h U$ outside the Markov-good set $A$ by a product $Q_h \in \cP^{(3),2}_d(n)$ turns the cocycle comparison into a product of \emph{six} elements of $\cC^{(3)}_d(n) \cup (\cC^{(3)}_d(n))^*$. Does $\cP^{(3),6}_d(n)$ admit a dimension-independent Hilbert--Schmidt gap from $\T I$?
+\end{itemize}
+
+\subsection{Summary of Main Results and Scientific Scope}
+
+This paper settles Obstacle~2 completely without ever proving (or needing) $\cP^{(3),6}$ separation, establishes an exact equivalence between Obstacle~1 and the $99\%$ $P^5$ Inverse Conjecture, disproves all isolated finite-cube closure approaches alongside De Silva's $2n$-generator conjecture at $k = 3$ for every odd prime $p \ge 3$, proves unconditional global dense-subset closure for four major non-group families (culminating in $100\%$ of arbitrary $k$-block-Clifford unitaries in odd prime dimension), and reduces the general problem for every prime $p \ge 2$ to maximal $k$-block-diagonal normal form. Table~\ref{tab:roadmap} summarizes the precise boundaries between what is unconditionally proved herein and what remains open.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Unconditional Theorem / Witness} & \textbf{Scope} & \textbf{Verification} \\
+\midrule
+Prop.~\ref{prop:non-adjoint} & Erratum fix to Lemma~12 of~\cite{BBCvDH26} via $V W_h V^* = W_h\,\partial_{-h} V$ & All $d \ge 2$, $n \ge 1$, $k \ge 2$ & Lean~4 + Analytic \\
+Thm.~\ref{thm:sep-pk} \& Thm.~\ref{thm:bypass} & Non-adjoint $(\cP^{(k)})^*\cP^{(k)}$ ($2^{-k+3/2}$) \& $\cP^{(3),3}$ ($2^{-5/2}$) sep.; \textbf{complete bypass of Obstacle~2 ($\cP^{(3),6}$)} & All $d \ge 2$, $n \ge 1$, $\eta \in (0, 1/4)$ & Lean~4 core + Analytic \\
+Thm.~\ref{thm:equiv} & Distance gap $F_{\cC^{(4)}}(V) \le (63/64)^2$ ($\mu_3 > 1/d$); \textbf{Exact Equivalence}: $99\%$ $P^5$ Inv.\ $\iff \mu_3^*(d) < 1$ & All primes $d \ge 2$ & Analytic \\
+Thm.~\ref{thm:struct} \& Thm.~\ref{thm:odd-struct} & Universal nilpotency $N_U(g_1)N_U(g_2)=0$, $K_{U^*}=I_U^\perp$, $H_U \le \Sp$, Stabilizer-Inclusion; odd-$p$ metaplectic law, twisted $1$-cocycle \& \textbf{$4$-line Degree-$2$ Collapse} & Thm.~\ref{thm:struct}: all $d \ge 2$; Thm.~\ref{thm:odd-struct}: all odd $p \ge 3$ & Lean~4 core + Python \\
+Thm.~\ref{thm:wire-refute} \& Prop.~\ref{prop:extra-refute} & \textbf{Universal refutation of isolated $(\star_m)$ ($m \ge 3$), $(\mathcal{L}_3)$, \& Lemma~A} (density $1 - \frac{p-1}{p^{r+1}} \to 1$); Symplectic Parity Obstruction; $7$-q $V_7$; $p=5$ monomial & All $m \ge 3$, all primes $p \ge 2$ & Lean~4 + Exact Python \\
+Thm.~\ref{thm:witnesses} & \textbf{First $k=3$ refutation of De Silva's conj.\ for all odd $p \ge 3$}: $3$-qutrit $V_{5/9}$ ($\mu_3 = 5/9$, $\mu_3^* = 1/3$), $7$-qudit $V_p^{(7)}$ ($\mu_3 = \frac{2p-1}{p^2}$); qubit $\mu_3 = 3/4$: $V_{\mathrm{tiny}}, V_{\mathrm{3q,new}}, V_5, V^{(k)}$ & All primes $p \ge 2$ & Lean~4 + Exact Python \\
+Thm.~\ref{thm:four-families} & \textbf{Global $\mu_3 < 1$ closure for $4$ non-group families}: $\sSC_p$ ($\le 1/p$), $1$-ctrl qubit ($\le 7/8$, $(\star_4)$), $\cP^{(3),2}_p$ ($\le 8/9, 4/5, 4/p$, sharp $\frac{2p-1}{p^2}$; $\le 63/64$ at $p=2$), \textbf{$100\%$ of $\cF_2(k, m)$ ($\le 1 - 2^{-18}$)} & $\cF_2(k, m)$: all odd $p \ge 3$, $\forall k, m \ge 1$ & Lean~4 core + Exact Python \\
+Thm.~\ref{thm:global-bd} \& Prop.~\ref{prop:biunitary} & \textbf{Universal Non-Pauli-Generation, flat-spectrum isotropic algebra, $S_1(V) \neq \{0\}$ \& maximal $k$-block-diagonal reduction} ($\mu_3 > \tau_p$); $729/729$ bi-unitary obstruction & All primes $p \ge 2$, all $n \ge 1$, all $V \in U(p^n)$ & Analytic + Exact Python \\
+\midrule
+\textbf{Open Frontier} & Upgrade Thm.~\ref{thm:four-families}(4) from $\cC^{(2)}$-blocks to $\cP^{(3),2}$-coupled blocks of Thm.~\ref{thm:global-bd}(3) ($+$ $p=2$ $\mu_8$ cocycle); prove conjectured sharp ceilings $\mu_3^*(2)=3/4$, $\mu_3^*(p)=\frac{2p-1}{p^2}$ & General $V \in U(p^n)$ & Open (\S\ref{sec:open}) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Summary of unconditional theorems, explicit witnesses, verification tiers, and the remaining open frontier for the $99\%$ $P^5$ Inverse Conjecture.}}
+\label{tab:roadmap}
+\end{table}
+
+% =============================================================================
+\section{Preliminaries, Erratum to Lemma~12 of~\cite{BBCvDH26}, and Non-Adjoint Equivalence}
+\label{sec:prelim}
+% =============================================================================
+
+\subsection{Weyl Operators, Pauli Uniformity Norms, and Clifford Hierarchy}
+
+Fix a prime $d = p \ge 2$ and an integer $n \ge 1$. Following~\cite[\S2.1--\S2.2]{BBCvDH26}, set $D := 2d = 4$ if $d = 2$ and $D := d$ if $d \ge 3$ is odd; let $\omega_d := e^{2\pi i / d}$ and $\tau_d := (-1)^d e^{i\pi/d}$, so that $\tau_d^2 = \omega_d$ and $\tau_d$ has multiplicative order $D$ (when $d$ is odd, $\tau_d = \omega_d^{2^{-1}}$ where $2^{-1} \in \F_d^\times$). On $(\C^d)^{\otimes n} \cong \C^{\F_d^n}$, define the shift and clock operators $X^v |x\rangle = |x + v\rangle$ and $Z^u |x\rangle = \omega_d^{u \cdot x} |x\rangle$ ($u, v, x \in \F_d^n$), which obey $X^v Z^u = \omega_d^{-u \cdot v} Z^u X^v$. Let $V_n := \F_d^{2n}$ equipped with the standard symplectic form
+\begin{equation}
+  [(u, v), (u', v')] := u \cdot v' - u' \cdot v \in \F_d,
+  \qquad
+  J := \begin{pmatrix} 0 & I_n \\ -I_n & 0 \end{pmatrix},
+  \label{eq:symp-form}
+\end{equation}
+so $[a, b] = a^T J b$. Identifying elements of $\F_d$ with $\{0, \dots, d-1\} \subset \Z$ via $|\cdot|$, the Weyl operators $W_{(u, v)} := \tau_d^{-(|u_1 v_1| + \cdots + |u_n v_n|)} Z^u X^v$ form an orthonormal basis of $L(d^n)$ under the normalized Hilbert--Schmidt inner product $\langle A, B \rangle := d^{-n} \tr[A^* B]$ and induced norm $\|A\|_2 := \sqrt{\langle A, A \rangle}$. For every $a, b, c \in V_n$ (\cite[Prop.~4 \& Lem.~5]{BBCvDH26}):
+\begin{equation}
+  W_a W_b = \tau_d^{\beta(a, b)} W_{a + b},
+  \qquad
+  W_a W_b = \omega_d^{[a, b]} W_b W_a,
+  \label{eq:weyl-mul}
+\end{equation}
+where $\beta : V_n \times V_n \to \Z_D$ is a normalized $2$-cocycle ($\beta(0, a) = \beta(a, 0) = 0$):
+\begin{equation}
+  \beta(a, b + c) + \beta(b, c) \equiv \beta(a, b) + \beta(a + b, c) \pmod{D},
+  \qquad
+  \beta(a, b) - \beta(b, a) \equiv 2[a, b] \pmod{D}.
+  \label{eq:beta-cocycle}
+\end{equation}
+For every odd prime $p \ge 3$, this reduces to the symmetric order-$p$ Weyl operators $w(u, v) := \omega_p^{-2^{-1} u \cdot v} Z^u X^v = \omega_p^{2^{-1} u \cdot v} X^v Z^u$ satisfying $w(a) w(b) = \omega_p^{2^{-1}[a, b]} w(a + b)$, $w(a)^* = w(-a)$, and $w(a)^p = I$; for $d = 2$, $W_a^* = W_a$ and $W_a^2 = I$ (Hermitian Paulis). The Pauli group is $\cP_n(d) = \cC^{(1)}_d(n) := \{\tau_d^t W_a : t \in \Z_D, a \in V_n\}$, and the projective Pauli group is $\overline{\cP}_n(d) := \cP_n(d)/\T \cong V_n$.
+
+By~\cite[Lem.~6]{BBCvDH26}, for any $U, V \in U(d^n)$, $\min_{\theta \in [0, 2\pi)} \|U - e^{i\theta} V\|_2^2 = 2 - 2|\langle U, V \rangle|$. The $k$-th level fidelity is $F_{\cC^{(k)}}(U) := \max_{C \in \cC^{(k)}_d(n)} |\langle C, U \rangle|^2$. For $h \in V_n$ and $U \in U(d^n)$, the \emph{Pauli derivative} is $\partial_h U := W_h U W_h^* U^*$, and the \emph{$k$-th Pauli uniformity norm} is
+\begin{equation}
+  \|U\|_{P^k} := \Bigl(\E_{h_1, \dots, h_k \in V_n} d^{-n}\tr[\partial_{h_k} \cdots \partial_{h_1} U]\Bigr)^{1/2^k} \le 1,
+  \qquad
+  \|U\|_{P^k}^{2^k} = \E_{h \in V_n} \|\partial_h U\|_{P^{k-1}}^{2^{k-1}}.
+  \label{eq:pnorm}
+\end{equation}
+Setting $\cP^{(0)} := \{e^{i\theta} I : \theta \in [0, 2\pi)\}$ and $\cP^{(k)} := \{U \in U(d^n) : \partial_h U \in \cP^{(k-1)}\ \forall h \in V_n\}$ ($k \ge 1$), one has $U \in \cP^{(k-1)} \iff \|U\|_{P^k} = 1$, $\|U\|_{P^2}^4 = \sum_a |\widehat{U}(a)|^4 \le F_{\cC^{(1)}}(U)$ (\cite[Prop.~17]{BBCvDH26}), and the $99\%$ inverse theorem for $1 \le k \le 4$ (\cite[Thm.~19]{BBCvDH26}): with $\varepsilon_k := 24^{-k}$ and $C_k := 24^{k-1}$, $\|U\|_{P^k}^{2^k} \ge 1 - \varepsilon$ ($\varepsilon \le \varepsilon_k$) implies $F_{\cC^{(k-1)}}(U) \ge 1 - C_k \varepsilon$.
+
+A unitary $U \in U(d^n)$ is \emph{semi-Clifford} ($U \in \sSC_d(n)$) if $U = C_1 D C_2$ with $C_1, C_2 \in \cC^{(2)}_d(n)$ and $D$ diagonal; it is \emph{generalized semi-Clifford} ($U \in \sGSC_d(n)$) if $U = C_1 \Pi D C_2$ with $\Pi$ a computational-basis permutation~\cite{ZCC08,BS10}. We write $\cD^{(k)}_d(n) \subset \cC^{(k)}_d(n)$ for the group of diagonal gates at level $k$~\cite{CGK17}, and $U \sim_C V$ if $U = C_1 V C_2$ for $C_1, C_2 \in \cC^{(2)}_d(n)$.
+
+\subsection{Erratum in Lemma~12 of~\cite{BBCvDH26} and Exact Non-Adjoint Fix}
+
+Lemma~12 of~\cite[p.~6]{BBCvDH26} asserts that for every $k \ge 1$, if $U \in \cP^{(k)}$ then $W_a U W_b \in \cP^{(k)}$ and $U^* \in \cP^{(k)}$. The second assertion is \emph{false} for qubits ($d = 2$): already at $k = 3, n = 7$, He, Robitaille, and Tan~\cite[Thm.~5.4]{HRT25} construct a staircase permutation $U_3 \in \cC^{(3)}_2(7)$ (Clifford-conjugate to the Gottesman--Mochon gate reported in~\cite{BS10}) whose inverse satisfies $U_3^* \notin \cC^{(3)}_2(7)$ (and more generally $U_k \in \cC^{(3)}_2(2^k - 1)$ with $U_k^* \notin \cC^{(k)}_2(2^k - 1)$ for all $k \ge 3$); similarly, de Silva and Lautsch~\cite{dSL26} exhibit $U \in \cC^{(5)}_2(5)$ with $U^* \notin \cC^{(\infty)}_2(5)$. (By contrast, for all odd primes $p \ge 3$ at $k = 3$, Aftab~\cite[Thm.~5.6]{Aft26} proves $\cC^{(3)}_p(n) \subseteq \sSC_p(n)$, which \emph{is} closed under inverses.)
+
+This erratum does not invalidate~\cite[Thm.~19]{BBCvDH26} for $1 \le k \le 4$ (where only $\cP^{(0)}, \cP^{(1)}, \cP^{(2)}$---all groups---are inverted), but any rigorous proof at $k \ge 5$ must avoid taking adjoints of $\cC^{(3)}_2(n)$. The following one-line identity restores Proposition~11 of~\cite{BBCvDH26} and equates derivative density with conjugation density without ever invoking inverse-closure.
+
+\begin{proposition}[Exact non-adjoint identity]
+\label{prop:non-adjoint}
+For every prime $d \ge 2$, every $n \ge 1$, every $V \in U(d^n)$, and every $h \in V_n$,
+\begin{equation}
+  V W_h V^* = W_h\,\partial_{-h} V.
+  \label{eq:non-adjoint}
+\end{equation}
+Consequently, without assuming inverse-closure of $\cC^{(k)}_d(n)$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $\cP^{(k)}_d(n) = \cC^{(k)}_d(n)$ (modulo global phases in $\T$) for every $k \ge 2$, while $\cP^{(1)}_d(n) = \T \cdot \cC^{(1)}_d(n)$;
+  \item $S_k^{\mathrm{conj}}(V) := \{h \in V_n : V W_h V^* \in \cC^{(k)}_d(n)\} = -S_k^{\mathrm{deriv}}(V) := -\{h \in V_n : \partial_h V \in \cP^{(k)}_d(n)\}$, and hence $\mu_k^{\mathrm{conj}}(V) = \mu_k^{\mathrm{deriv}}(V)$ identically for all $k \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:weyl-mul}, $W_h W_{-h} = \tau_d^{\beta(h, -h)} I$, so $W_{-h} = \alpha_h W_h^*$ for a scalar $\alpha_h \in \T$. Therefore
+\[
+  W_h\,\partial_{-h} V = W_h\bigl(W_{-h} V W_{-h}^* V^*\bigr) = W_h\bigl(\alpha_h W_h^* V \bar{\alpha}_h W_h V^*\bigr) = V W_h V^*.
+\]
+For the valid half of~\cite[Lem.~12]{BBCvDH26}, left and right Pauli multiplication preserve both $\cP^{(k)}$ and $\cC^{(k)}$ for every $k \ge 1$: indeed, $\partial_g(W_a U W_b) = \omega_d^{[g, a]} W_a (\partial_g U) W_a^*$ (by $W_g W_a = \omega_d^{[g, a]} W_a W_g$) and $(W_a U W_b) W_g (W_a U W_b)^* = \omega_d^{[b, g]} W_a (U W_g U^*) W_a^*$, so straightforward induction on $k \ge 1$ shows $U \in \cP^{(k)} \implies W_a U W_b \in \cP^{(k)}$ and $U \in \cC^{(k)} \implies W_a U W_b \in \cC^{(k)}$. Now induct on $k \ge 2$: for $k = 1$, $\partial_h U \in \T I$ for all $h$ iff $U$ maps every $W_h$ to a scalar multiple of $W_h$, iff $U \in \T \cdot \cC^{(1)}_d(n)$ (by irreducibility of the Pauli algebra); for $k \ge 2$,~\eqref{eq:non-adjoint} gives $V W_h V^* \in \cC^{(k-1)} \iff W_h\,\partial_{-h} V \in \cC^{(k-1)} \iff \partial_{-h} V \in \cP^{(k-1)}$ (since $\T \cdot \cC^{(k-1)} = \cC^{(k-1)}$ for $k \ge 3$ and $\partial_{-h} V \in \cP^{(1)} = \T \cdot \cC^{(1)}$ for $k = 2$). Quantifying over $h \in V_n$ yields $\cP^{(k)}_d(n) = \cC^{(k)}_d(n)$, and fixing $h$ yields $S_k^{\mathrm{conj}}(V) = -S_k^{\mathrm{deriv}}(V)$.
+\end{proof}
+
+% =============================================================================
+\section{Complete Unconditional Bypass of Obstacle~2 ($\cP^{(3),6}$) and Exact Equivalence}
+\label{sec:bypass}
+% =============================================================================
+
+Every theorem in this section holds for \emph{all} primes $d \ge 2$ and \emph{all} $n \ge 1$, and never assumes inverse-closure of $\cP^{(k)}$ for $k \ge 3$.
+
+\begin{theorem}[Non-adjoint $(\cP^{(k)})^*\cP^{(k)}$ separation]
+\label{thm:sep-pk}
+Let $d \ge 2$ be prime, $n \ge 1$, and $k \ge 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Universal Clifford gap:} For every $C \in \cC^{(2)}_d(n) \setminus \T I$ and every $\theta \in \R$, $\|C - e^{i\theta} I\|_2 \ge 2^{-1/2}$ (independent of both $n$ and $d$).
+  \item \emph{Non-adjoint $(\cP^{(k)})^*\cP^{(k)}$ separation:} For any $V, W \in \cP^{(k)}_d(n)$, if $\|V - W\|_2 \le \delta < 2^{-k+3/2}$, then $V = e^{i\theta} W$ for a unique $\theta \in [-2\delta, 2\delta]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), if $C \in \T \cdot \cP_n(d) \setminus \T I$, then $\tr[C] = 0$, so $\|C - e^{i\theta} I\|_2 = \sqrt{2} > 2^{-1/2}$. Otherwise $C \notin \T \cdot \cP_n(d)$, so there exists $h \in V_n$ with $\partial_h C \in \T \cdot \cP_n(d) \setminus \T I$; unitary invariance of $\|\cdot\|_2$ gives
+\[
+  \sqrt{2} = \|\partial_h C - I\|_2 = \|W_h C W_h^* - C\|_2 = \|W_h(C - e^{i\theta}I)W_h^* - (C - e^{i\theta}I)\|_2 \le 2\|C - e^{i\theta}I\|_2.
+\]
+For (2), we induct on $k \ge 1$. When $k = 1$, $\cP^{(1)}_d(n)$ is a group, so $W^* V \in \cP^{(1)}_d(n)$ satisfies $\|W^* V - I\|_2 = \|V - W\|_2 \le \delta < \sqrt{2}$; since non-scalar Paulis have trace $0$ and distance $\sqrt{2}$ from $I$, we get $W^* V = e^{i\theta} I$ with $\theta \in (-\pi, \pi]$, and $|e^{i\theta} - 1| = \|W^* V - I\|_2 \le \delta$ gives $|\theta| \le \frac{\pi}{2}|e^{i\theta} - 1| \le 2\delta$ (in fact $|e^{i\theta} - 1| = 2|\sin(\theta/2)| \ge |\theta|/2$ on $[-\pi, \pi]$).
+
+Now assume $k \ge 2$ and the claim holds for $k - 1$. Let $V, W \in \cP^{(k)}_d(n)$ with $\|V - W\|_2 \le \delta < 2^{-k+3/2}$. For every $h \in V_n$, unitary invariance and the triangle inequality give
+\begin{align*}
+  \|\partial_h V - \partial_h W\|_2
+  &= \|W_h V W_h^* V^* - W_h W W_h^* W^*\|_2 \\
+  &\le \|W_h(V - W)W_h^* V^*\|_2 + \|W_h W W_h^*(V^* - W^*)\|_2 \\
+  &= 2\|V - W\|_2 \le 2\delta < 2^{-(k-1)+3/2}.
+\end{align*}
+Since $\partial_h V, \partial_h W \in \cP^{(k-1)}_d(n)$, the induction hypothesis gives $\theta_h \in \R$ such that $\partial_h V = e^{i\theta_h}\partial_h W$ for every $h \in V_n$. Substituting $\partial_h V = W_h V W_h^* V^*$ and cancelling $W_h$ on the left yields $V W_h^* V^* = e^{i\theta_h} W W_h^* W^*$, equivalently $(W^* V) W_h^* (W^* V)^* = e^{-i\theta_h} W_h^*$. Using $W_{-h} = \alpha_h W_h^*$ gives $\partial_{-h}(W^* V) = e^{i\theta_h} I \in \cP^{(0)}$ for all $h \in V_n$, so $W^* V \in \cP^{(1)}_d(n)$. Since $\|W^* V - I\|_2 = \|V - W\|_2 \le \delta < \sqrt{2}$, the $k = 1$ base case yields $W^* V = e^{i\theta} I$ with $|\theta| \le 2\delta$.
+\end{proof}
+
+\begin{theorem}[Complete unconditional bypass of Obstacle~2 ($\cP^{(3),6}$)]
+\label{thm:bypass}
+Let $d \ge 2$ be any prime and $n \ge 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{(a) Non-adjoint $\cP^{(3),3}$ separation:} For any $U_1, U_2, U_3 \in \cC^{(3)}_d(n)$, if $\|U_2 - U_3 U_1\|_2 \le \delta < 2^{-5/2}$, then $U_2 = e^{i\theta} U_3 U_1$ for a unique $\theta \in [-2\delta, 2\delta]$. (Taking $U_2 = I$ yields $\cP^{(3),2}$ separation $\|U_3 U_1 - e^{i\theta} I\|_2 < 2^{-5/2} \implies U_3 U_1 \in \T I$ without assuming inverse-closure of $\cC^{(3)}_d(n)$.)
+  \item \textbf{(b) Dense-set representation extension (eliminating $\cP^{(3),6}$):} Let $\eta \in (0, 1/4)$, and let $C_4 = 24^3 = 13{,}824$, $\varepsilon_4 = 24^{-4}$ be the constants of~\cite[Thm.~19]{BBCvDH26} at $k = 4$. Suppose $U \in U(d^n)$ satisfies $\|U\|_{P^5}^{32} \ge 1 - \varepsilon$ with
+  \begin{equation}
+    0 < \varepsilon < \frac{\pi^2 \eta}{28{,}800\, C_4} \approx 2.479 \times 10^{-8}\,\eta.
+    \label{eq:eps-bypass}
+  \end{equation}
+  Then there exists a unitary $W \in U(d^n)$ such that
+  \begin{equation}
+    |\langle U, W \rangle|^2 \ge 1 - \frac{8 C_4}{\eta}\,\varepsilon
+    \qquad \text{and} \qquad
+    \mu_3(W) = \frac{|S_3(W)|}{d^{2n}} \ge 1 - \eta.
+    \label{eq:bypass-conclusion}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Fix any $h \in V_n$. By unitary invariance and the triangle inequality,
+\[
+  \|\partial_h(U_3 U_1) - \partial_h U_2\|_2 \le 2\|U_3 U_1 - U_2\|_2 \le 2\delta < 2^{-3/2}.
+\]
+Expand $\partial_h(U_3 U_1)$ via the exact Leibniz identity:
+\[
+  \partial_h(U_3 U_1) = W_h U_3 U_1 W_h^* U_1^* U_3^* = (W_h U_3 W_h^* U_3^*)\, U_3\, (W_h U_1 W_h^* U_1^*)\, U_3^* = A_h U_3 B_h U_3^*,
+\]
+where $A_h := \partial_h U_3$, $B_h := \partial_h U_1$, and $E_h := \partial_h U_2$ all belong to the Clifford group $\cC^{(2)}_d(n)$. Left-multiplying by $A_h^*$ and right-multiplying by $U_3$ (unitary invariance of $\|\cdot\|_2$) yields
+\[
+  \|U_3 B_h - (A_h^* E_h) U_3\|_2 = \|A_h U_3 B_h U_3^* - E_h\|_2 \le 2\delta < 2^{-3/2}.
+\]
+Because $\cC^{(2)}_d(n)$ is a group and $\cC^{(3)}_d(n)$ is closed under left and right Clifford multiplication ($\cC^{(2)}\cC^{(3)} = \cC^{(3)}\cC^{(2)} = \cC^{(3)}$), \emph{both} $U_3 B_h$ and $(A_h^* E_h) U_3$ lie in $\cC^{(3)}_d(n) = \cP^{(3)}_d(n)$---with no adjoint ever applied to $\cC^{(3)}_d(n)$. Applying Theorem~\ref{thm:sep-pk}(2) at $k = 3$ (threshold $2^{-3/2}$) gives $\theta_h \in \R$ such that $U_3 B_h = e^{i\theta_h} A_h^* E_h U_3$, i.e.\ $\partial_h(U_3 U_1) = e^{i\theta_h}\partial_h U_2$ for all $h \in V_n$. As in Theorem~\ref{thm:sep-pk}, this gives $\partial_{-h}(U_2^* U_3 U_1) = e^{i\theta_h} I \in \cP^{(0)}$ for all $h$, so $U_2^* U_3 U_1 \in \cP^{(1)}_d(n)$. Since $\|U_2^* U_3 U_1 - I\|_2 = \|U_3 U_1 - U_2\|_2 \le \delta < \sqrt{2}$, Theorem~\ref{thm:sep-pk}(2) at $k = 1$ yields $U_2 = e^{i\theta} U_3 U_1$ with $|\theta| \le 2\delta$.
+
+\emph{Proof of (b).} Set $\delta := C_4 \varepsilon / \eta$. Condition~\eqref{eq:eps-bypass} is equivalent to $60\sqrt{2\delta} < \pi/2$, which simultaneously implies $\varepsilon / \eta < \frac{\pi^2}{28800 \cdot 24^3} < 24^{-4} = \varepsilon_4$ and $3\sqrt{2\delta} < \pi/40 < 2^{-5/2}$.
+
+\emph{Step 1 (Dense $\cC^{(3)}$-approximated set $A$).} By~\eqref{eq:pnorm}, $\E_{a \in V_n} \|\partial_a U\|_{P^4}^{16} = \|U\|_{P^5}^{32} \ge 1 - \varepsilon$. Defining $A := \{a \in V_n : \|\partial_a U\|_{P^4}^{16} \ge 1 - \varepsilon/\eta\}$, Markov's inequality on $1 - \|\partial_a U\|_{P^4}^{16} \ge 0$ yields $|V_n \setminus A| \le \eta d^{2n}$, so $|A| \ge (1 - \eta) d^{2n}$, and clearly $0 \in A$ (as $\partial_0 U = I$). Since $\varepsilon/\eta < \varepsilon_4$,~\cite[Thm.~19]{BBCvDH26} ($k = 4$) together with~\cite[Lem.~6]{BBCvDH26} delivers, for every $a \in A$, a gate $Q_a \in \cC^{(3)}_d(n)$ (choosing $Q_0 = I$) with
+\begin{equation}
+  \|\partial_a U - Q_a\|_2 \le \sqrt{2\delta} \qquad (\forall a \in A).
+  \label{eq:Qa-approx}
+\end{equation}
+
+\emph{Step 2 (Exact triple cocycle on $A^3$ via Part (a) only).} Recall the multiplicative derivative identity (\cite[Eq.~(7)]{BBCvDH26}): for all $a, b \in V_n$,
+\begin{equation}
+  \partial_{a + b} U = W_b (\partial_a U) W_b^* (\partial_b U).
+  \label{eq:deriv-mul}
+\end{equation}
+Whenever $a, b, a + b \in A$,~\eqref{eq:Qa-approx}--\eqref{eq:deriv-mul} and the triangle inequality give
+\[
+  \|Q_{a + b} - (W_b Q_a W_b^*) Q_b\|_2 \le 3\sqrt{2\delta} < 2^{-5/2}.
+\]
+Because $Q_{a+b}, W_b Q_a W_b^*, Q_b \in \cC^{(3)}_d(n)$, Part~(a) yields a unique $\theta_{b, a} \in [-6\sqrt{2\delta}, 6\sqrt{2\delta}]$ such that $e^{i\theta_{b, a}} Q_{a + b} = W_b Q_a W_b^* Q_b$ (with $\theta_{0, a} = \theta_{a, 0} = 0$). Taking the matrix adjoint in $U(d^n)$ (an exact matrix identity requiring no inverse-closure of $\cC^{(3)}$) and right-multiplying by $W_{a + b} = \tau_d^{-\beta(b, a)} W_b W_a$, the map $\psi(a) := Q_a^* W_a$ ($a \in A$, $\psi(0) = I$) obeys
+\begin{equation}
+  \psi(a + b) = e^{i\theta_{b, a}}\,\tilde{\tau}(b, a)\,\psi(b)\psi(a)
+  \qquad (\forall a, b, a + b \in A),
+  \qquad
+  \tilde{\tau}(x, y) := \tau_d^{-\beta(x, y)}.
+  \label{eq:psi-triple}
+\end{equation}
+By~\eqref{eq:beta-cocycle}, $\tilde{\tau}$ is a normalized $2$-cocycle, so $(z, x) \star (w, y) := (zw\,\tilde{\tau}(x, y),\, x + y)$ defines an associative group law on $U(1) \times V_n$.
+
+\emph{Step 3 ($4$-Constraint Re-Association Lemma).} Suppose $a_1, b_1, a_2, b_2 \in A$ satisfy $a_1 + b_1 = a_2 + b_2$, and set $u := a_2 - a_1 = b_1 - b_2$. Each of the four translates $A$, $u - A$, $A - a_1$, and $b_1 - A$ has complement of density $\le \eta$. Because $1 - 4\eta > 0$, their intersection is non-empty; choose $c \in A \cap (u - A) \cap (A - a_1) \cap (b_1 - A)$ and set $r := u - c$. Then $c, r, a_1 + c, b_2 + r = b_1 - c$ all lie in $A$. Applying~\eqref{eq:psi-triple} to the four valid triples $(c, a_1, a_1 + c)$, $(r, a_1 + c, a_2)$, $(b_2, r, b_2 + r)$, and $(b_2 + r, c, b_1)$ in $A^3$:
+\begin{align*}
+  \tilde{\tau}(b_1, a_1)\psi(b_1)\psi(a_1)
+  &= e^{i(\theta_{b_2+r, c} + \theta_{b_2, r})}\, \tilde{\tau}(b_1, a_1)\tilde{\tau}(b_2+r, c)\tilde{\tau}(b_2, r)\, \psi(b_2)\psi(r)\psi(c)\psi(a_1), \\
+  \tilde{\tau}(b_2, a_2)\psi(b_2)\psi(a_2)
+  &= e^{i(\theta_{r, a_1+c} + \theta_{c, a_1})}\, \tilde{\tau}(b_2, a_2)\tilde{\tau}(r, a_1+c)\tilde{\tau}(c, a_1)\, \psi(b_2)\psi(r)\psi(c)\psi(a_1).
+\end{align*}
+By associativity of $\star$ on $(1, b_2) \star (1, r) \star (1, c) \star (1, a_1)$, the two $\tilde{\tau}$-products are identical, leaving
+\begin{equation}
+  \tilde{\tau}(b_1, a_1)\psi(b_1)\psi(a_1) = e^{i\gamma}\,\tilde{\tau}(b_2, a_2)\psi(b_2)\psi(a_2),
+  \qquad
+  |\gamma| = |\theta_{b_2+r, c} + \theta_{b_2, r} - \theta_{r, a_1+c} - \theta_{c, a_1}| \le 24\sqrt{2\delta}.
+  \label{eq:reassoc}
+\end{equation}
+
+\emph{Step 4 (Global extension $\Psi$ via Single-Pivot Re-Association).} Since $|A| + |h - A| \ge 2(1 - \eta)d^{2n} > d^{2n}$, every $h \in V_n$ admits a decomposition $(a_h, b_h) \in A^2$ with $a_h + b_h = h$; fix one such pair for every $h$, taking $(a_h, b_h) = (h, 0)$ whenever $h \in A$, and define
+\[
+  \Psi(h) := \tilde{\tau}(b_h, a_h)\psi(b_h)\psi(a_h) = (W_{b_h} Q_{a_h} W_{b_h}^* Q_{b_h})^* W_h.
+\]
+Now let $h, h' \in V_n$ be arbitrary, with fixed decompositions $h = a + b$, $h' = a' + b'$, and $h + h' = a'' + b''$ in $A^2$. Because $1 - 4\eta > 0$, there exists a pivot $r \in A \cap ((a' + b) - A) \cap ((h' + b) - A) \cap (A - a)$. Setting $s := a' + b - r$, we have $r, s, b' + s, r + a \in A$, with $a' + b = s + r$ and $(b' + s) + (r + a) = h' + h = b'' + a''$. Re-associating $(1, b') \star (1, a') \star (1, b) \star (1, a)$ via (i)~\eqref{eq:reassoc} on $(a', b)$ vs.\ $(s, r)$ (phase $|\gamma_1| \le 24\sqrt{2\delta}$), (ii)~\eqref{eq:psi-triple} on triples $(b', s, b' + s)$ and $(r, a, r + a)$ (phases $|\theta_{b', s}|, |\theta_{r, a}| \le 6\sqrt{2\delta}$), and (iii)~\eqref{eq:reassoc} on $(b' + s, r + a)$ vs.\ $(b'', a'')$ (phase $|\gamma_2| \le 24\sqrt{2\delta}$), all $\tilde{\tau}$-factors combine by $\star$-associativity to $\tilde{\tau}(h', h)$, yielding for \emph{all} $h, h' \in V_n$:
+\begin{equation}
+  \Psi(h + h') = e^{i\Theta_{h', h}}\,\tilde{\tau}(h', h)\,\Psi(h')\Psi(h),
+  \qquad
+  |\Theta_{h', h}| \le (24 + 6 + 6 + 24)\sqrt{2\delta} = 60\sqrt{2\delta} < \frac{\pi}{2},
+  \label{eq:global-psi}
+\end{equation}
+with $\Theta_{0, h} = \Theta_{h, 0} = 0$ (since $\Psi(0) = I$).
+
+\emph{Step 5 (Coboundary averaging, Weil equivalence, and $P^2$ rounding).} Associativity of $\Psi(h) \Psi(h') \Psi(h'')$ and~\eqref{eq:beta-cocycle} give $\Theta_{h, h' + h''} + \Theta_{h', h''} \equiv \Theta_{h, h'} + \Theta_{h + h', h''} \pmod{2\pi}$. Because $|\Theta_{x, y}| < \pi/2$, both sides lie in $(-\pi, \pi)$, so the congruence lifts to an exact identity in $\R$. Averaging over $h'' \in V_n$ yields $\Theta_{h, h'} = b_h + b_{h'} - b_{h + h'}$ where $b_h := \E_{h'' \in V_n} \Theta_{h, h''}$ ($b_0 = 0$). Thus $\phi(\tau_d^t W_h) := e^{i b_h} \tau_d^t \Psi(h)$ defines an exact unitary representation of $\cP_n(d)$ with $\tr[\phi(\tau_d^t I)] = \tau_d^t d^n$ and $\tr[\phi(\tau_d^t W_h)] = 0$ for $h \neq 0$ (as in~\cite[pp.~10--11]{BBCvDH26}). By character theory (Stone--von Neumann), there exists $V \in U(d^n)$ such that $V W_h V^* = \phi(W_h) = e^{i b_h} \Psi(h)$ for all $h \in V_n$.
+
+Comparing with $\Psi(h) = (W_{b_h} Q_{a_h} W_{b_h}^* Q_{b_h})^* W_h$ yields $\partial_h V = e^{-i b_h} W_{b_h} Q_{a_h} W_{b_h}^* Q_{b_h}$ for every $h \in V_n$. In particular: (i) for all $h \in A$, $(a_h, b_h) = (h, 0)$, so $\partial_h V = e^{-i b_h} Q_h \in \cC^{(3)}_d(n)$; and (ii) for all $h \in V_n$, $\|\partial_h U - e^{i b_h}\partial_h V\|_2 \le 2\sqrt{2\delta}$, so $|\langle \partial_h U, \partial_h V \rangle| \ge 1 - \frac{1}{2}(2\sqrt{2\delta})^2 = 1 - 4\delta$ and $|\langle \partial_h U, \partial_h V \rangle|^2 \ge 1 - 8\delta$. Therefore $\|U^* V\|_{P^2}^4 = \E_h |\langle \partial_h U, \partial_h V \rangle|^2 \ge 1 - 8\delta$. By~\cite[Prop.~17]{BBCvDH26}, there exists $P = e^{i\gamma} W_c \in \cP^{(1)}_d(n)$ such that $W := V P^*$ satisfies $|\langle U, W \rangle|^2 = |\langle P, U^* V \rangle|^2 \ge 1 - 8\delta = 1 - \frac{8 C_4}{\eta}\varepsilon$. Finally, $\partial_h(V P^*) = \omega_d^{-[h, c]} \partial_h V$, so $S_3^{\mathrm{deriv}}(W) = S_3^{\mathrm{deriv}}(V) \supseteq A$, and Proposition~\ref{prop:non-adjoint} gives $\mu_3(W) \ge |A|/d^{2n} \ge 1 - \eta$.
+\end{proof}
+
+\begin{theorem}[Exact Equivalence Theorem for the $99\%$ $P^5$ Inverse Conjecture]
+\label{thm:equiv}
+Fix a prime $d \ge 2$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{(a) Universal distance gap:} Let $k \ge 3$, $n \ge 1$, and $V \in U(d^n) \setminus \cC^{(k)}_d(n)$. If $\mu_{k-1}(V) > 1/d$, then for every $W \in \cC^{(k)}_d(n)$ and $\theta \in [0, 2\pi)$,
+  \begin{equation}
+    \|V - e^{i\theta} W\|_2 \ge 2^{-k + 3/2},
+    \qquad \text{and hence} \qquad
+    F_{\cC^{(k)}}(V) \le \bigl(1 - 2^{-2k + 2}\bigr)^2.
+    \label{eq:dist-gap}
+  \end{equation}
+  In particular, for $k = 4$, any $V \notin \cC^{(4)}_d(n)$ with $\mu_3(V) > 1/d$ obeys
+  \begin{equation}
+    \|V\|_{P^5}^{32} = \E_{h \in V_n} \|\partial_h V\|_{P^4}^{16} \ge \mu_3(V)
+    \qquad \text{while} \qquad
+    F_{\cC^{(4)}}(V) \le \Bigl(\frac{63}{64}\Bigr)^2 = \frac{3969}{4096} < 0.968995.
+    \label{eq:k4-gap}
+  \end{equation}
+  \item \textbf{(b) Exact equivalence:} The $99\%$ $P^5$ Inverse Conjecture holds for prime $d$ \textbf{if and only if} $\mu_3^*(d) < 1$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item If $\mu_3^*(d) < 1$, setting $\eta := \min\bigl(\tfrac{1}{5}, \tfrac{1 - \mu_3^*(d)}{2}\bigr) > 0$ in Theorem~\ref{thm:bypass}(b) forces $W \in \cC^{(4)}_d(n)$, establishing the $99\%$ $P^5$ inverse theorem with linear rate $F_{\cC^{(4)}}(U) \ge 1 - \frac{8 C_4}{\eta}\varepsilon$ for all $\varepsilon < \frac{\pi^2 \eta}{28{,}800 C_4}$, and hence an $O(1/\varepsilon)$-query tolerant $\cC^{(4)}_d$ tester via~\cite[\S5]{BBCvDH26}.
+    \item If $\mu_3^*(d) = 1$, there exists a sequence $V_m \in U(d^{n_m}) \setminus \cC^{(4)}_d(n_m)$ with $\|V_m\|_{P^5} \ge \mu_3(V_m)^{1/32} \to 1$ while $F_{\cC^{(4)}}(V_m) \le 3969/4096 < 0.9690$ for all large $m$, unconditionally refuting Conjecture~2 of~\cite{BCDG26} at $k = 5$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), suppose for contradiction that $\|V - e^{i\theta} W\|_2 < 2^{-k+3/2}$ for some $W \in \cC^{(k)}_d(n)$ and $\theta \in [0, 2\pi)$. Absorbing $e^{i\theta}$ into $W$, for every $a \in S_{k-1}^{\mathrm{deriv}}(V)$ we have $\partial_a V, \partial_a W \in \cP^{(k-1)}_d(n)$ and $\|\partial_a V - \partial_a W\|_2 \le 2\|V - W\|_2 < 2^{-(k-1)+3/2}$. By Theorem~\ref{thm:sep-pk}(2) at level $k - 1$, $\partial_a V = e^{i\theta_a}\partial_a W$, i.e.\ $\partial_{-a}(W^* V) = e^{i\theta_a} I$. The set $G := \{h \in V_n : \partial_h(W^* V) \in \T I\} = \{h \in V_n : W_h (W^* V) W_h^* \in \T(W^* V)\}$ is an additive subgroup of $V_n$ containing $-S_{k-1}^{\mathrm{deriv}}(V) = S_{k-1}(V)$ (Proposition~\ref{prop:non-adjoint}). Since $|G| \ge |S_{k-1}(V)| > d^{2n}/d$ and every proper subgroup of $V_n$ has index at least $d$, we obtain $G = V_n$, so $W^* V \in \cP^{(1)}_d(n)$ and $V \in W \cdot \cP^{(1)}_d(n) = \cC^{(k)}_d(n)$, contradiction. By~\cite[Lem.~6]{BBCvDH26}, $2 - 2|\langle V, W \rangle| \ge 2^{-2k+3}$, giving $|\langle V, W \rangle| \le 1 - 2^{-2k+2}$ and~\eqref{eq:dist-gap}. Since $\partial_h V \in \cP^{(3)}_d(n) \implies \|\partial_h V\|_{P^4} = 1$,~\eqref{eq:pnorm} gives $\|V\|_{P^5}^{32} \ge \mu_3^{\mathrm{deriv}}(V) = \mu_3(V)$. Part~(b) follows immediately from Part~(a) and Theorem~\ref{thm:bypass}(b).
+\end{proof}
+
+We record two immediate consequences of Theorem~\ref{thm:bypass}(a) for high-density sets $S_3(V)$, motivating why isolated finite-cube closure axioms were initially natural candidates for Obstacle~1.
+
+\begin{proposition}[$\cP^{(3),3}$ bootstrap and sum-free reduction]
+\label{prop:bootstrap-sumfree}
+Let $d \ge 2$ be prime, $n \ge 1$, and $V \in U(d^n)$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item If $\mu_3(V) > 1/2$, then for every $x \in V_n$, $U_x := V W_x V^* \in \cP^{(3),2}_d(n)$, $G(x) := \{g \in V_n : U_x W_g U_x^* \in \cC^{(2)}_d(n)\}$ is a subgroup of $V_n$ (of index $\ge d$ when $x \notin S_3(V)$), and $\|U_x\|_{P^4}^{16} \ge 1 - \frac{1}{128 C_4} \implies U_x \in \cC^{(3)}_d(n)$.
+  \item Say $S_3(V)$ obeys \emph{$3$-element cube closure} $(\star_3)$ if $u_1, u_2, u_3, u_1+u_2, u_1+u_3, u_2+u_3 \in S_3(V) \implies u_1+u_2+u_3 \in S_3(V)$. If $V \notin \cC^{(4)}_d(n)$ satisfies $(\star_3)$, then for any $x \notin S_3(V)$, the set $A_x := S_3(V) \cap (x - S_3(V))$ (of density $\ge 2\mu_3(V) - 1$) is sum-free in $V_n$. By Green--Ruzsa~\cite{GR05}, this would force $\mu_3(V) \le 3/4$ ($d = 2$), $\mu_3(V) \le 2/3$ ($d = 3$), and $\mu_3(V) \le \frac{2}{3} + \frac{1}{6d}$ ($d \ge 5$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) When $\mu_3(V) > 1/2$, $|S_3(V)| + |x - S_3(V)| > d^{2n}$, so $x = a + b$ with $a, b \in S_3(V)$ and $U_x \propto U_a U_b \in \cP^{(3),2}_d(n)$. Because $\cC^{(2)}_d(n)$ is a group, $G(x)$ is a subgroup of $V_n$. If $\|U_x\|_{P^4}^{16} \ge 1 - \varepsilon'$ with $\varepsilon' \le \frac{1}{128 C_4} < \varepsilon_4$,~\cite[Thm.~19]{BBCvDH26} yields $Q \in \cC^{(3)}_d(n)$ with $\|U_x - Q\|_2 \le \sqrt{2 C_4 \varepsilon'} \le 2^{-3} < 2^{-5/2}$, so Theorem~\ref{thm:bypass}(a) forces $U_x \in \T Q \subseteq \cC^{(3)}_d(n)$.
+
+(2) If $a, b, a + b \in A_x$, set $u_1 := a$, $u_2 := b$, $u_3 := x - a - b$. Then $u_1, u_2, u_3 \in S_3(V)$ and $u_1 + u_2 = a + b$, $u_1 + u_3 = x - b$, $u_2 + u_3 = x - a$ all lie in $S_3(V)$, so $(\star_3)$ forces $u_1 + u_2 + u_3 = x \in S_3(V)$, contradiction. By Green--Ruzsa~\cite[Thm.~1.5]{GR05}, the maximum density of a sum-free subset of $\F_d^{2n}$ is $1/2$ ($d = 2$), $1/3$ ($d = 3$), and $(d+1)/(3d)$ ($d \ge 5$, specifically $\le (d+1)/(3d)$ for all $d \equiv 2 \pmod 3$ and $\le 1/3$ for $d \equiv 1 \pmod 3$), giving $2\mu_3(V) - 1 \le 1/2, 1/3, (d+1)/(3d)$ respectively.
+\end{proof}
+
+% =============================================================================
+\section{Universal Structural Theory of $S_3(V)$ and Odd-Prime Metaplectic Collapse}
+\label{sec:struct}
+% =============================================================================
+
+For any Clifford gate $C \in \cC^{(2)}_d(n)$, write $S(C) \in \Sp(V_n)$ for its symplectic projection defined by $C W_v C^* \in \T W_{S(C) v}$. For $U \in \cC^{(3)}_d(n)$ and $g \in V_n$, define $S_U(g) := S(U W_g U^*) \in \Sp(V_n)$ and $N_U(g) := S_U(g) - I$. We write $B_h := V W_h V^*$ for the Pauli conjugates of $V \in U(d^n)$.
+
+\begin{theorem}[Universal structure of inverse-closed $\cC^{(3)}_d$ gates and Stabilizer-Inclusion]
+\label{thm:struct}
+Let $d \ge 2$ be any prime, $n \ge 1$, and let $U \in \cC^{(3)}_d(n)$ satisfy $U^* \in \cC^{(3)}_d(n)$. (This holds automatically for \emph{every} qubit involution $B_h = V W_h V^*$ with $h \in S_3(V)$ since $B_h^* = B_h$, and for \emph{every} $U \in \cC^{(3)}_p(n)$ when $p \ge 3$ is odd by Aftab~\cite[Thm.~5.6]{Aft26}.) Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Universal nilpotency and linearity:} $N_U(g_1) N_U(g_2) = 0$ for all $g_1, g_2 \in V_n$, and $g \mapsto N_U(g)$ is $\F_d$-linear.
+  \item \textbf{Isotropic image and symplectic symmetry:} $I_U := \spn_{\F_d}\bigcup_{g \in V_n} \im(N_U(g))$ is isotropic in $(V_n, [\cdot, \cdot])$ ($\dim I_U \le n$), and $J N_U(g)$ is symmetric for every $g \in V_n$.
+  \item \textbf{Exact Pauli kernel and semi-Cliffordness:} $K_{U^*} := \{z \in V_n : U^* W_z U \in \T \cP_n(d)\} = I_U^\perp$. Extending $I_U$ to any Lagrangian $L \supseteq I_U$ yields $L \subseteq K_{U^*}$, proving $U \in \sSC_d(n)$. (In particular, every non-semi-Clifford gate in $\cC^{(3)}_2(n)$ must fail inverse-closure.)
+  \item \textbf{Clifford normalizer subgroup criterion:} The set $H_U := \{P \in \Sp(V_n) : U C U^* \in \cC^{(2)}_d(n)\ \text{for}\ S(C) = P\}$ is a well-defined subgroup of $\Sp(V_n)$, independent of the Weyl shift of $C$. For any $V \in U(d^n)$ and $a, b \in S_3(V) \cap (-S_3(V))$,
+  \begin{equation}
+    a + b \in S_3(V) \iff \forall g \in V_n,\quad S_{B_b}(g) \in H_{B_a}.
+    \label{eq:sum-closure}
+  \end{equation}
+  \item \textbf{Stabilizer-Inclusion Obstruction (all $V \in U(d^n)$):} Set $A := S_3(V)$, define $H_a^{\mathrm{conj}} := B_a \cP_n(d) B_a^* / \T \le \overline{\cC^{(2)}_d(n)}$ ($a \in A$), and put $G_S := \langle H_s^{\mathrm{conj}} : s \in S \rangle$ for $S \subseteq A$. Then $K := \{x \in V_n : B_x G_A B_x^* = G_A\}$ is an additive subgroup of $V_n$ contained in $A$. Whenever $V \notin \cC^{(4)}_d(n)$, $K$ has index at least $d$ in $V_n$, and for \emph{every} $x \in V_n \setminus K$ (at least $(d-1)/d$ of $V_n$),
+  \begin{equation}
+    G_{A \cap (A - x)} \subsetneq G_A
+    \label{eq:stab-incl}
+  \end{equation}
+  strictly (and for $d = 2$, $G_{A \cap (A + x)}$ is normalized by $B_x$). Moreover, by the Sylow $d$-subgroup argument of~\cite{MSD26,WZ26}, for every subgroup $L \le A$, $\Gamma(L) := \langle \overline{\cP}_n(d), \{[B_x] : x \in L\} \rangle$ is a finite $d$-group fixing a Pauli maximal abelian subalgebra.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Since $U W_{g_1} U^*$ and $U W_{g_2} U^*$ commute up to a scalar, $S_U : (V_n, +) \to \Sp(V_n)$ is a homomorphism: $S_U(g_1) S_U(g_2) = S_U(g_1 + g_2)$. For any $g, u \in V_n$, the Pauli commutator $(U W_g U^*) W_u (U W_g U^*)^* W_u^*$ is a scalar multiple of $W_{N_U(g) u}$. Conjugating by $U^*$ gives
+\[
+  U^* W_{N_U(g) u} U \propto W_g (U^* W_u U) W_g^* (U^* W_u U)^* = \partial_g(U^* W_u U) \in \T \cP_n(d),
+\]
+because $U^* \in \cC^{(3)}_d(n) \implies U^* W_u U \in \cC^{(2)}_d(n)$. Hence $N_U(g) u \in K_{U^*}$ for all $g, u \in V_n$, so $I_U \subseteq K_{U^*}$. Conversely, if $z \in K_{U^*}$, then $U^* W_z U \in \T \cP_n(d)$ commutes up to a scalar with every $W_g$, so $W_z$ commutes up to a scalar with every $U W_g U^*$; thus $S_U(g) z = z$, i.e.\ $N_U(g) z = 0$ for all $g$. Hence $I_U \subseteq K_{U^*} \subseteq \bigcap_g \ker N_U(g)$, yielding $N_U(g_1) N_U(g_2) = 0$ identically! Expanding $I + N_U(g_1 + g_2) = (I + N_U(g_1))(I + N_U(g_2)) = I + N_U(g_1) + N_U(g_2)$ proves $\F_d$-linearity of $N_U$.
+
+Given any $u \in V_n$ and $z \in K_{U^*}$, the relations $S_U(g) \in \Sp(V_n)$ and $S_U(g) z = z$ yield $[S_U(g) u, z] = [S_U(g) u, S_U(g) z] = [u, z]$, whence $[N_U(g) u, z] = 0$. Therefore $I_U \subseteq K_{U^*}^\perp$, and combining with $I_U \subseteq K_{U^*}$ yields $I_U \subseteq I_U^\perp$, so $I_U$ is isotropic. Consequently $N_U(g)^T J N_U(g) = 0$, and expanding $(I + N_U(g))^T J (I + N_U(g)) = J$ gives $N_U(g)^T J + J N_U(g) = 0$, meaning $(J N_U(g))^T = -N_U(g)^T J = J N_U(g)$ is symmetric.
+
+(3) By symmetry of $J N_U(g)$, $z \in I_U^\perp \iff \forall g, u,\ u^T (J N_U(g))^T z = 0 \iff \forall g,\ N_U(g) z = 0 \iff \forall g,\ [U W_g U^*, W_z] \in \T I \iff \forall g,\ [W_g, U^* W_z U] \in \T I \iff z \in K_{U^*}$. Thus $K_{U^*} = I_U^\perp$. Any Lagrangian $L \supseteq I_U$ obeys $L = L^\perp \subseteq I_U^\perp = K_{U^*}$, so $U^*$ maps $\cP(L)$ into $\cP_n(d)$, which is the definition of $U \in \sSC_d(n)$.
+
+(4) Since $U W_v U^* \in \cC^{(2)}_d(n)$ for all $v$, membership of $U (W_v C) U^* = (U W_v U^*)(U C U^*)$ in $\cC^{(2)}_d(n)$ depends only on $S(C) \in \Sp(V_n)$. Closure of $H_U$ under products and inverses follows directly from $\cC^{(2)}_d(n)$ being a group. Finally, $B_{a+b} W_g B_{a+b}^* \propto B_a (B_b W_g B_b^*) B_a^* \in \cC^{(2)}_d(n) \iff S_{B_b}(g) \in H_{B_a}$.
+
+(5) Clearly $K$ is a subgroup of $V_n$. Since $0 \in A$, $\overline{\cP}_n(d) = H_0^{\mathrm{conj}} \le G_A$, so $x \in K \implies H_x^{\mathrm{conj}} = B_x \overline{\cP}_n(d) B_x^* \le B_x G_A B_x^* = G_A \le \overline{\cC^{(2)}_d(n)} \implies x \in A$. If $V \notin \cC^{(4)}_d(n)$, then $A \subsetneq V_n$, so $K \subsetneq V_n$ has index $\ge d$. For any $x \in V_n \setminus K$, every $s \in A \cap (A - x)$ has $s + x \in A$, so $B_x H_s^{\mathrm{conj}} B_x^* = H_{s+x}^{\mathrm{conj}} \le G_A$, giving $B_x G_{A \cap (A - x)} B_x^* \le G_A$. If $G_{A \cap (A - x)} = G_A$, finiteness of $G_A \le \overline{\cC^{(2)}_d(n)}$ forces $B_x G_A B_x^* = G_A$, contradicting $x \notin K$. For a subgroup $L \le A$, $G_L$ is a finite group normalized by the $d$-group $\{[B_x] : x \in L\}$; choosing a $\{[B_x]\}$-invariant Sylow $d$-subgroup $P \le G_L$ containing $\overline{\cP}_n(d)$ gives $P = G_L$, so $\Gamma(L)$ is a finite $d$-group, and since $d$ does not divide the number $\prod_{j=1}^n (d^j + 1)$ of Lagrangians in $V_n$, $\Gamma(L)$ fixes a Lagrangian~\cite{MSD26,WZ26}.
+\end{proof}
+
+We now specialize to odd primes $p \ge 3$, where the Weil metaplectic representation~\cite{Wei64,Ger77,Neu02,Gro06} provides a \emph{genuine linear group homomorphism} $S \mapsto M_S \in \cC^{(2)}_p(n)$ satisfying $M_{S_1} M_{S_2} = M_{S_1 S_2}$ and $M_S w(v) M_S^* = w(S v)$ (zero phase shift), giving an isomorphism $\overline{\cC^{(2)}_p(n)} \cong \ASp(V_n) = V_n \rtimes \Sp(V_n)$ via $[\alpha w(q) M_S] \mapsto (q, S)$ with multiplication $(q_1, S_1)(q_2, S_2) = (q_1 + S_1 q_2,\, S_1 S_2)$. By Aftab~\cite[Prop.~5.5, Thm.~5.6, Lems.~5.7--5.8]{Aft26}, for every $U \in \cC^{(3)}_p(n)$, the image $H_U^{\mathrm{aff}} := \{[U w(g) U^*] : g \in V_n\} \le \ASp(V_n)$ is a regular abelian subgroup of order $p^{2n}$ parameterized as $\{(v, I + N_U^{\mathrm{aff}}(v)) : v \in V_n\}$ with $N_U^{\mathrm{aff}}(x) y = N_U^{\mathrm{aff}}(y) x$ and $N_U^{\mathrm{aff}}(x) N_U^{\mathrm{aff}}(y) = 0$; its associated \emph{symmetric trilinear form} $T_U(x, y, z) := [N_U^{\mathrm{aff}}(x) y, z] \in \mathrm{Sym}^3(V_n^*)$ has radical $\rad(T_U) = \ker(N_U^{\mathrm{aff}}) = I_U^\perp$.
+
+\begin{theorem}[Odd-prime metaplectic rigidity, twisted $1$-cocycle, and $4$-line Degree-$2$ Collapse]
+\label{thm:odd-struct}
+Let $p \ge 3$ be any odd prime and $n \ge 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Pure odd factorization \& Zero-Shift Kernel Lemma:} Every $D \in \cD^{(3)}_p(n)$ factors modulo $\T$ as $D = D_{\le 2} D_{\mathrm{odd}}$ with $D_{\le 2} \in \cD^{(2)}_p(n)$ and $M_{-I} D_{\mathrm{odd}} M_{-I}^* = D_{\mathrm{odd}}^*$. For every pure odd $D = D_{\mathrm{odd}} \in \cD^{(3)}_p(n)$ and every $v \in K_D = \{v : D w(v) D^* \in \T \cP_n(p)\}$, $D w(v) D^* \in \T w(v)$ (zero Weyl shift).
+  \item \textbf{Exact Metaplectic Normalizer Law:} For every pure odd $D = D_{\mathrm{odd}} \in \cD^{(3)}_p(n)$ and every $P \in H_D$, writing $D M_P D^* = \alpha w(z) M_{P'}$ ($z \in V_n, P' \in \Sp(V_n)$), we have
+  \begin{equation}
+    P' = \bigl(I - 2^{-1} N_D(z)\bigr) P = S_D(-2^{-1} z) P.
+    \label{eq:meta-norm}
+  \end{equation}
+  Consequently, for $U_1, U_2, U_3 \in \cC^{(3)}_p(n)$ with $U_1 U_2, U_1 U_3, U_2 U_3 \in \cC^{(3)}_p(n)$, writing (after joint Clifford conjugation) $U_2 = Q_2 D_2$ with $D_2$ pure odd, we have $U_1 U_2 U_3 \in \cC^{(3)}_p(n)$ if and only if $S(Q_2) S_{U_3}(w) S(Q_2)^{-1} \in H_{U_1}$ for all $w \in V_n$ (holding automatically whenever $S(Q_2) = I$).
+  \item \textbf{Canonical linear symplectic map \& twisted $1$-cocycle:} For any $U \in \cC^{(3)}_p(n)$, writing $[U w(g) U^*] = (q_U(g), S_U(g)) \in \ASp(V_n)$ and $N_U^{\mathrm{aff}}(v)$ for the affine-parameterized nilpotent map, the map
+  \begin{equation}
+    P_U(g) := q_U(g) - 2^{-1} N_U^{\mathrm{aff}}\bigl(q_U(g)\bigr) q_U(g)
+    \label{eq:PU-def}
+  \end{equation}
+  belongs to $\Sp(V_n)$ and satisfies $q_U(g) = P_U g + 2^{-1} N_U^{\mathrm{aff}}(P_U g)(P_U g)$ and $S_U(g) = I + N_U^{\mathrm{aff}}(P_U g)$. For any $C = \alpha w(q_C) M_{S_C} \in \cC^{(2)}_p(n)$, $U C U^* \in \cC^{(2)}_p(n) \iff S_C \in \Aut_{\Sp}(T_{U^*})$, in which case $S(U C U^*) = S_U(q_C) P_U S_C P_U^{-1}$. Applied to $B_a = V w(a) V^*$ on $A = S_3(V)$, whenever $a, b, a+b \in A$, we have the exact twisted $1$-cocycle, radical shift, and Lie anticommutation identities:
+  \begin{equation}
+    T_{a+b} = T_a + P_a \cdot T_b = T_b + P_b \cdot T_a,
+    \qquad
+    (P_{a+b} - P_a P_b)(V_n) \subseteq \rad(T_{a+b}),
+    \label{eq:twisted-cocycle}
+  \end{equation}
+  \begin{equation}
+    N_a(v)\widetilde{N}_b(v) = -2^{-1} N_a\bigl(\widetilde{N}_b(v) v\bigr),
+    \qquad
+    N_a(v)\widetilde{N}_b(v) + \widetilde{N}_b(v) N_a(v) = 0,
+    \label{eq:lie-anticomm}
+  \end{equation}
+  where $(P \cdot T)(x, y, z) := T(P^{-1} x, P^{-1} y, P^{-1} z)$, $N_a := N_{B_a}^{\mathrm{aff}}$, and $\widetilde{N}_b(v) := P_a N_b(P_a^{-1} v) P_a^{-1}$.
+  \item \textbf{Universal $4$-Line Degree-$2$ Collapse Lemma ($\forall p \ge 3$, including $p = 3$):} Let $T \in \mathrm{Sym}^3(V_n^*)$ and $N \in \End(V_n)$ satisfy $N^2(V_n) \subseteq \rad(T)$. Define the homogeneous variations $L_1(N)(u,v,w) := T(Nu,v,w) + T(u,Nv,w) + T(u,v,Nw)$, $L_2(N)(u,v,w) := T(Nu,Nv,w) + T(Nu,v,Nw) + T(u,Nv,Nw)$, and $L_3(N)(u,v,w) := T(Nu,Nv,Nw)$. Then
+  \begin{equation}
+    \bigl(I + N \in \Aut(T) \ \text{and}\ I - N \in \Aut(T)\bigr) \iff L_1(N) = 0 \ \text{and}\ L_2(N) = 0,
+    \label{eq:deg2-collapse}
+  \end{equation}
+  with $L_3(N) = 0$ holding automatically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By~\cite{CGK17}, $\cD^{(3)}_p(n) / \cD^{(2)}_p(n)$ is generated by $\diag(\omega_p^{x_i x_j x_k})$ ($p \ge 5$) together with $T_{3, i} = \diag(1, \omega_9, \omega_9^{-1})$ ($p = 3$). Every generator has phase $\phi(-x) \equiv -\phi(x) \pmod{2\pi}$ (since $(-1)^3 = -1$ and $t_3(-1) = -1 = -t_3(1) \pmod 9$), so $M_{-I} D_{\mathrm{odd}} M_{-I}^* = D_{\mathrm{odd}}^*$ (as $M_{-I}|x\rangle = |-x\rangle$). Now let $v = (b, a) \in K_D$ with $D(x) = e^{i\phi(x)}$ pure odd. Then $D w(b, a) D^* = \diag(e^{i\Delta_a \phi(x)}) w(b, a)$ where $\Delta_a \phi(x) := \phi(x) - \phi(x - a) \equiv \frac{2\pi}{p}(c \cdot x) + \gamma \pmod{2\pi}$ for some $c \in \F_p^n$. Oddness gives $\Delta_a \phi(-x) = \phi(-x) - \phi(-x-a) \equiv -\phi(x) + \phi(x+a) = \Delta_a \phi(x+a) \pmod{2\pi}$, hence $-c \cdot x + \gamma \equiv c \cdot (x + a) + \gamma \pmod{p}$, i.e.\ $2 c \cdot x + c \cdot a \equiv 0 \pmod p$ for all $x \in \F_p^n$. Because $2 \in \F_p^\times$, $c = 0$, so $D w(v) D^* \in \T w(v)$.
+
+(2) Set $K := (D M_P D^*) M_P^* = \alpha w(z) M_{P' P^{-1}} \in \cC^{(2)}_p(n)$, so $S(K) = P' P^{-1}$. For every $b \in \F_p^n$, $D Z^b D^* = Z^b$, so $(D M_P D^*) Z^b (D M_P D^*)^* = D w(P(b, 0)) D^* \in \T \cP_n(p)$. By Part~(1), $P'(b, 0) = P(b, 0)$, so $S(K)$ fixes the Lagrangian $P(L_Z)$ pointwise and hence is unipotent of order dividing $p$. Conjugating $K$ by the central parity operator $M_{-I}$ (which satisfies $M_{-I} M_Q M_{-I}^* = M_Q$ and $M_{-I} w(z) M_{-I}^* = w(-z)$) gives $K' := M_{-I} K M_{-I}^* = \alpha w(-z) M_{S(K)}$, so $S(K') = S(K)$. On the other hand, $M_{-I} D M_{-I}^* = D^*$ yields $K' = D^* M_P D M_P^* = D^* K^{-1} D$. Evaluating $K' Z^b (K')^*$ and invoking Part~(1) for the pure odd gate $D^*$ gives $S(K')(b, 0) = S(K)^{-1}(b, 0)$, so $S(K)^2(b, 0) = (b, 0)$. Because $S(K)^p = I$ and $\gcd(2, p) = 1$, $S(K)$ fixes $L_Z$ pointwise, meaning $K = \alpha w(z) D_q$ for $D_q \in \cD^{(2)}_p(n)$. Since $D_q$ commutes with $D$, $K' = D^* (D_q^* w(-z)) D \propto D_q^* (D^* w(-z) D)$, taking symplectic projections gives $S(K) = S(K)^{-1} (I - N_D(z))$, i.e.\ $S(K)^2 = I - N_D(z)$. As both are lower-triangular unipotents over $\F_p$, $S(K) = I - 2^{-1} N_D(z) = S_D(-2^{-1} z)$ uniquely, proving~\eqref{eq:meta-norm}. For the $(\star_3)$ reduction, writing $U_3 w(g) U_3^* = \alpha w(z_3(g)) M_{S_{U_3}(g)}$ and conjugating by $U_2 = Q_2 D_2$ via~\eqref{eq:meta-norm} gives
+\begin{align*}
+  S_{U_2 U_3}(g)
+  &= S_{U_2}(z_3(g)) \cdot S(Q_2)\, S_{D_2}(-2^{-1} u_g)\, S_{U_3}(g)\, S(Q_2)^{-1} \\
+  &= S_{U_2}(z_3(g)) \cdot S_{U_2}(-2^{-1} u_g) \cdot \bigl(S(Q_2) S_{U_3}(g) S(Q_2)^{-1}\bigr),
+\end{align*}
+where the first two factors belong to the subgroup $H_{U_1}$ (since $U_1 U_2 \in \cC^{(3)}_p(n)$), leaving the condition $S(Q_2) S_{U_3}(g) S(Q_2)^{-1} \in H_{U_1}$.
+
+(3) From the abelian subgroup law in $\ASp(V_n)$, $q_U(g_1 + g_2) = q_U(g_1) + (I + N_U^{\mathrm{aff}}(q_U(g_1))) q_U(g_2)$. Using $N_U^{\mathrm{aff}}(x) N_U^{\mathrm{aff}}(y) = 0$ and symmetry $N_U^{\mathrm{aff}}(x) y = N_U^{\mathrm{aff}}(y) x$, subtracting $2^{-1} N_U^{\mathrm{aff}}(q_U(g)) q_U(g)$ cancels the bilinear cross-term $N_U^{\mathrm{aff}}(q_U(g_1)) q_U(g_2)$ identically, making $P_U$ linear; preservation of $[q_U(g_1), q_U(g_2)] = [g_1, g_2]$ plus isotropy of $\im(N_U^{\mathrm{aff}})$ gives $P_U \in \Sp(V_n)$ and $q_U(g) = P_U g + 2^{-1} N_U^{\mathrm{aff}}(P_U g)(P_U g)$. For $C = \alpha w(q_C) M_{S_C} \in \cC^{(2)}_p(n)$, $U C U^* \in \cC^{(2)}_p(n) \iff C(U^* \cP_n U)C^* = U^* \cP_n U \iff [C] \in N_{\ASp(V_n)}(H_{U^*}^{\mathrm{aff}})$. Conjugating $(v, I + N_{U^*}^{\mathrm{aff}}(v))$ by $(q_C, S_C)$ in $\ASp(V_n)$ yields $(*, I + S_C N_{U^*}^{\mathrm{aff}}(v) S_C^{-1})$, which lies in $H_{U^*}^{\mathrm{aff}}$ iff $S_C N_{U^*}^{\mathrm{aff}}(v) S_C^{-1} = N_{U^*}^{\mathrm{aff}}(S_C v)$, i.e.\ $S_C \in \Aut_{\Sp}(T_{U^*})$. For $M_{S_C}$, writing $U = C_1 D C_2$ and using Part~(2) (or comparing the linear part of $U M_{S_C} U^*$ on $q_U(g)$) gives $S(U M_{S_C} U^*) = S_U(u) P_U S_C P_U^{-1}$ and $S(U w(q_C) M_{S_C} U^*) = S_U(q_C) P_U S_C P_U^{-1}$ (note $q_U(g) \mapsto P_U S_C P_U^{-1} q_U(g)$ modulo $I_U$). Applying this to $B_{a+b} w(g) B_{a+b}^* = B_a(B_b w(g) B_b^*) B_a^*$ yields
+\[
+  I + N_{a+b}(P_{a+b} g) = \Bigl(I + N_a\bigl(P_a P_b g + 2^{-1} P_a N_b(P_b g)(P_b g)\bigr)\Bigr)\bigl(I + P_a N_b(P_b g) P_a^{-1}\bigr).
+\]
+Setting $v := P_a P_b g$ and separating the homogeneous parts of degree $1$ and $2$ in $g$ (using $p \ge 3$ so $g \mapsto \lambda g$ separates degrees $1$ and $2$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item Degree $1$: $N_{a+b}(P_{a+b} g) = N_a(v) + \widetilde{N}_b(v)$. Taking symplectic pairings with $x, y$ shows $N_{a+b}(u) = N_a(u) + \widetilde{N}_b(u)$: comparing the symmetry of $[N_{a+b}(P_{a+b} g) x, y]$ in $(x, y, P_{a+b} g)$ with $[(N_a + \widetilde{N}_b)(v) x, y]$ gives $T_{a+b} = T_a + P_a \cdot T_b$ and hence $(P_{a+b} - P_a P_b)(V_n) \subseteq \ker N_{a+b} = \rad(T_{a+b})$.
+  \item Degree $2$: $N_a(v)\widetilde{N}_b(v) + 2^{-1} N_a(\widetilde{N}_b(v) v) = 0$. Applying the symplectic adjoint $M^\sharp := -J M^T J$ (for which $N^\sharp = -N$ on $\fraksp(V_n)$ and $(N_1 N_2)^\sharp = +N_2 N_1$) yields $\widetilde{N}_b(v) N_a(v) - 2^{-1} N_a(\widetilde{N}_b(v) v) = 0$. Adding gives $N_a(v)\widetilde{N}_b(v) + \widetilde{N}_b(v) N_a(v) = 0$.
+\end{itemize}
+
+(4) Expanding $T((I \pm N)u, (I \pm N)v, (I \pm N)w) = T(u, v, w)$ gives $L_1(N) + L_2(N) + L_3(N) = 0$ and $-L_1(N) + L_2(N) - L_3(N) = 0$. Since $2 \in \F_p^\times$, adding and subtracting yield $L_2(N) = 0$ and $L_1(N) + L_3(N) = 0$. Now evaluate $L_1(N) + L_3(N) = 0$ at the triple $(Nu, Nv, w)$: because $N^2 u, N^2 v \in \rad(T)$,
+\begin{align*}
+  L_1(N)(Nu, Nv, w) &= T(N^2 u, Nv, w) + T(Nu, N^2 v, w) + T(Nu, Nv, Nw) = L_3(N)(u, v, w), \\
+  L_3(N)(Nu, Nv, w) &= T(N^2 u, N^2 v, Nw) = 0.
+\end{align*}
+Summing gives $L_3(N)(u, v, w) = 0$ for all $u, v, w \in V_n$, and hence $L_1(N) = 0$ as well. The converse $L_1(N) = L_2(N) = 0 \implies L_3(N) = 0$ follows by the same evaluation $L_3(N)(u, v, w) = L_1(N)(Nu, Nv, w) = 0$.
+\end{proof}
+
+\begin{corollary}[Pure $X$-shear $3$-cube closure, $\forall p \ge 3$]
+\label{cor:xshear}
+Let $p \ge 3$ be odd and $D \in \cD^{(3)}_p(n)$ have cubic Hessians $Q_g = T_D(g, \cdot, \cdot)$. A pure $X$-shear $S = \bigl(\begin{smallmatrix} I & B \\ 0 & I \end{smallmatrix}\bigr)$ ($B = B^T$) satisfies $D^* M_S D \in \cC^{(3)}_p(n)$ if and only if, for all $g \in \F_p^n$, (i) $\im(B Q_g B) \subseteq \rad(T_D)$ and (ii) $L_1(B Q_g; T_D) = L_2(B Q_g; T_D) = 0$. Because every equation has degree $\le 2$ in $B$, every pure $X$-shear $3$-cube obeys $(\star_3)$ unconditionally for all odd primes $p \ge 3$.
+\end{corollary}
+
+\begin{proof}
+Conjugating $I - N_D(g) = \bigl(\begin{smallmatrix} I & 0 \\ -Q_g & I \end{smallmatrix}\bigr)$ by $S$ yields $\bigl(\begin{smallmatrix} I - B Q_g & B Q_g B \\ -Q_g & I + Q_g B \end{smallmatrix}\bigr)$, which lies in $\Aut_{\Sp}(T_D)$ (whose elements preserve the $Z$-Lagrangian modulo $\rad(T_D)$) iff $\im(B Q_g B) \subseteq \rad(T_D)$ and $I - B Q_g \in \Aut(T_D)$ on $\F_p^n$. Since $(B Q_g)^2(v) = B Q_g B (Q_g v) \in \rad(T_D)$ and replacing $g$ by $-g$ flips $B Q_g \mapsto -B Q_g$, Theorem~\ref{thm:odd-struct}(4) reduces $I \pm B Q_g \in \Aut(T_D)$ to $L_1(B Q_g; T_D) = L_2(B Q_g; T_D) = 0$. Every resulting equation in $B$ has total degree $\le 2$, so its $3$-fold discrete derivative vanishes identically.
+\end{proof}
+
+\begin{remark}[Refuted algebraic shortcuts and first odd-prime non-subgroup $S_3(V)$ at $k = 3$]
+\label{rem:shortcuts}
+Machine audits on $\cC^{(3)}_3(3)$ confirm the twisted $1$-cocycle~\eqref{eq:twisted-cocycle} across $857/857$ trials while refuting three naive shortcuts: (i) linear additivity $T_{a+b} = T_a + T_b$ fails ($115/857$ trials); (ii) $P_{-a} = P_a^{-1}$ fails ($P_a$ can attain order $9$ even when $B_a^3 = I$); and (iii) commuting order-$p$ gates in $\cC^{(3)}_p(n)$ are \emph{not} closed under products: on $4$ qudits ($\forall p \ge 3$), $D_1 = \diag(\omega_p^{x_1^2 y_2 - x_2^2 y_1})$ and $P_\pi : (x_1, x_2, y_1, y_2) \mapsto (x_1, x_2, y_1 + x_1^2, y_2 + x_2^2)$ satisfy $D_1^p = P_\pi^p = I$, $[D_1, P_\pi] = 0$, yet $D_1 P_\pi \in \cC^{(4)}_p(4) \setminus \cC^{(3)}_p(4)$. Similarly, on $6$ qudits $(c_0, c_1, x_0, x_1, x_2, x_3)$ ($\forall p \ge 3$), $U_1 = \diag(\omega_p^{c_0(x_0 x_3 - x_1 x_2)})$ and $U_2 : (x_0, x_1) \mapsto (x_0 + c_1 x_2, x_1 + c_1 x_3)$ commute with $U_1^p = U_2^p = I$ and $U_1 U_2 \in \cC^{(4)}_p(6) \setminus \cC^{(3)}_p(6)$; integrating $c_j \mapsto \binom{c_j}{2}$ yields $V = V_{\mathrm{phase}} V_{\mathrm{perm}} \in U(p^6) \setminus \cC^{(4)}_p(6)$ with $X_{c_0}, X_{c_1} \in S_3(V)$ yet $X_{c_0} X_{c_1} \notin S_3(V)$ (the first non-subgroup $S_3(V)$ at $k = 3$ for odd primes).
+\end{remark}
+
+% =============================================================================
+\section{Universal Refutation of All Isolated Finite-Cube Closures}
+\label{sec:wire-refute}
+% =============================================================================
+
+Proposition~\ref{prop:bootstrap-sumfree}(2) showed that if $S_3(V)$ satisfied $3$-element cube closure $(\star_3)$, Green--Ruzsa would immediately prove $\mu_3^*(d) < 1$ for every prime $d$. More generally, say the \emph{isolated $m$-cube closure axiom} $(\star_m)$ ($m \ge 3$) holds for prime $p$ if whenever $U_1, \dots, U_m \in \cC^{(3)}_p(n)$ are pairwise commuting order-$p$ gates whose every product $\prod_{j=1}^m U_j^{a_j}$ with $(a_1, \dots, a_m) \notin \F_p^\times \cdot (1, \dots, 1)$ lies in $\cC^{(3)}_p(n)$, we also have $U_1 \cdots U_m \in \cC^{(3)}_p(n)$. For $p = 3$, say \emph{line closure} $(\mathcal{L}_3)$ holds if commuting order-$3$ gates $W, U \in \cC^{(3)}_3(n)$ with $W^* U \in \cC^{(3)}_3(n)$ satisfy $W U \in \cC^{(3)}_3(n)$. Say \emph{isolated Lemma~A} holds if commuting order-$p$ gates $U_1, U_2, U_3 \in \cC^{(3)}_p(n)$ with $U_1 U_2, U_1 U_3, U_2 U_3 \in \cC^{(3)}_p(n)$ satisfy $U_1 U_2 U_3 \in \cC^{(3)}_p(n)$.
+
+We now unconditionally refute \emph{all} of these isolated axioms for every $m \ge 3$ and every prime $p \ge 2$.
+
+\begin{theorem}[Universal Wire-Collision Refutation of $(\star_m)$, $(\mathcal{L}_3)$, \& Lemma~A, and Symplectic Parity Obstruction]
+\label{thm:wire-refute}
+Let $p \ge 2$ be any prime, and let $T_{\mathbf{0}} \in \cD^{(3)}_p(n)$ denote the canonical single-qudit diagonal $\cC^{(3)}_p$ gate on qudit $\mathbf{0}$ ($T_2 = \diag(1, e^{i\pi/4})$ for $p = 2$; $T_3 = \diag(1, \omega_9, \omega_9^{-1})$ for $p = 3$; $T_p = \diag(\omega_p^{x_{\mathbf{0}}^3})$ for $p \ge 5$).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact Wire-Collision Criterion ($\forall p \ge 2, \forall n \ge 1$):} For any Clifford gate $M \in \cC^{(2)}_p(n)$,
+  \begin{equation}
+    T_{\mathbf{0}}^* M T_{\mathbf{0}} \in \cC^{(3)}_p(n)
+    \iff \bigl[M Z_{\mathbf{0}} M^*,\, Z_{\mathbf{0}}\bigr] = 0
+    \iff \bigl[S(M) e_{Z_{\mathbf{0}}},\, e_{Z_{\mathbf{0}}}\bigr] = 0.
+    \label{eq:wire-crit}
+  \end{equation}
+  \item \textbf{Exact $3$-qutrit refutation of $(\mathcal{L}_3)$ ($27 \times 27$):} On $n = 3$ qutrits, let $\CYC_{012} : |x_0, x_1, x_2\rangle \mapsto |x_2, x_0, x_1\rangle$ and $A := F_3 P_3 F_3^* \in \cC^{(2)}_3(1)$ (where $P_3 = \diag(1, \omega_3, \omega_3)$, so $A^3 = I$ and $[A Z A^*, Z] \neq 0$). Setting
+  \[
+    W := T_0^* \,\CYC_{012}\, T_0,
+    \qquad
+    U := T_0^* \bigl(A^{\otimes 3}\,\CYC_{012}^{-1}\bigr) T_0,
+  \]
+  we have $W^3 = U^3 = I$, $W U = U W$, $W, U, W^* U \in \cC^{(3)}_3(3)$, yet $W U = T_0^* A^{\otimes 3} T_0 \notin \cC^{(3)}_3(3)$.
+  \item \textbf{Exact $4$-qutrit refutation of isolated Lemma~A \& $(\star_3)$ ($81 \times 81$):} Setting $U_1 := W^* \otimes Z_3$, $U_2 := W^* \otimes Z_3^*$, $U_3 := U \otimes I_3$ on $n = 4$ qutrits yields three distinct, pairwise commuting order-$3$ gates in $\cC^{(3)}_3(4)$ passing $7/8$ products on $\{0, 1\}^3$ (all $6$ proper non-empty subsets including $U_1 U_2, U_1 U_3, U_2 U_3$ lie in $\cC^{(3)}_3(4)$) and $21/27$ products on $\F_3^3$ (failing iff $a_3 \neq 0$ and $a_1 + a_2 + a_3 \equiv 0 \pmod 3$), while $U_1 U_2 U_3 = (W U) \otimes I_3 \notin \cC^{(3)}_3(4)$. (The $r = 2$ $9$-qutrit wire-collision family in Part~(4) achieves $25/27$ on $\F_3^3$.)
+  \item \textbf{Universal refutation of isolated $(\star_m)$ ($\forall m \ge 3, \forall p \ge 2$):} Set $r := m - 1 \ge 2$ and index $n = p^r$ qudits by $\F_p^r$. Let $\SHIFT_j$ ($1 \le j \le r$) translate qudit indices by $e_j \in \F_p^r$, choose any single-qudit Clifford $A \in \cC^{(2)}_p(1)$ with $A^p = I$ and $[A Z A^*, Z] \neq 0$ (e.g.\ $A = H$ for $p = 2$, $A = F_p P_p F_p^*$ for odd $p \ge 3$), and define
+  \begin{equation}
+    C_j := \SHIFT_j \quad (1 \le j \le r),
+    \qquad
+    C_0 := A^{\otimes p^r} \prod_{j=1}^r \SHIFT_j^{-1},
+    \qquad
+    U_j := T_{\mathbf{0}}^* C_j T_{\mathbf{0}} \quad (0 \le j \le r).
+    \label{eq:starm-family}
+  \end{equation}
+  Then $U_0, \dots, U_r \in \cC^{(3)}_p(p^r)$ are pairwise commuting order-$p$ gates satisfying
+  \begin{equation}
+    U_0^{a_0} U_1^{a_1} \cdots U_r^{a_r} \in \cC^{(3)}_p(p^r)
+    \iff (a_0, a_1, \dots, a_r) \notin \F_p^\times \cdot (1, 1, \dots, 1).
+    \label{eq:starm-density}
+  \end{equation}
+  Hence $p^{r+1} - (p - 1)$ out of $p^{r+1}$ elements (subgroup density $1 - \frac{p-1}{p^{r+1}} \to 1$) lie in $\cC^{(3)}_p(p^r)$, while $U_0 U_1 \cdots U_r \notin \cC^{(3)}_p(p^r)$. Consequently, \emph{no isolated finite-cube closure $(\star_m)$ can resolve Obstacle~1 for any prime $p \ge 2$}.
+  \item \textbf{Symplectic Parity Obstruction to degree-$2$ global lifting ($\forall p \ge 3$ odd):} For any commuting $N_0, N_1 \in \fraksp(2m, \F_p)$ (so $N_j^T J + J N_j = 0$, $J^T = -J$), the matrix $J N_0 N_1$ is skew-symmetric: $(J N_0 N_1)^T = -J N_0 N_1$. Consequently, $[N_0 N_1 u, u] = u^T J N_0 N_1 u \equiv 0$ identically for all $u \in V_m$. Thus no degree-$2$ controlled Clifford action $S(y) = \prod_j (I + N_j)^{y_j}$ can trigger a wire collision at odd $p$, while degree $\ge 3$ exits $\cC^{(4)}_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Put $U := T_{\mathbf{0}}^* M T_{\mathbf{0}}$. Because $T_{\mathbf{0}}$ is diagonal and acts only on qudit $\mathbf{0}$, for any $g \in V_n$, $T_{\mathbf{0}} W_g T_{\mathbf{0}}^*$ equals $W_g$ if $[g, e_{Z_{\mathbf{0}}}] = 0$ and equals $W_g D_g$ (where $D_g \in \cD^{(2)}_p(\{\mathbf{0}\}) \setminus \T \cP_n(p)$ is a non-Pauli quadratic diagonal Clifford on qudit $\mathbf{0}$) if $[g, e_{Z_{\mathbf{0}}}] \neq 0$. Thus $U W_g U^* = T_{\mathbf{0}}^* (M W_g M^*) T_{\mathbf{0}} \cdot T_{\mathbf{0}}^* (M D_g M^*) T_{\mathbf{0}}$ lies in $\cC^{(2)}_p(n)$ for all $g$ iff $T_{\mathbf{0}}^* (M D_g M^*) T_{\mathbf{0}} \in \cC^{(2)}_p(n)$ whenever $[g, e_{Z_{\mathbf{0}}}] \neq 0$ (as $T_{\mathbf{0}}^* (M W_g M^*) T_{\mathbf{0}} \in \cC^{(2)}_p(n)$ holds unconditionally since $T_{\mathbf{0}}^* \in \cC^{(3)}_p(n)$). The symplectic matrix of $D_g$ is a nontrivial transvection $I + c\, e_{Z_{\mathbf{0}}} e_{Z_{\mathbf{0}}}^T J$ ($c \in \F_p^\times$), so $S(M D_g M^*) = I + c\, v v^T J$ is a transvection along $v := S(M) e_{Z_{\mathbf{0}}}$. Directly, $T_{\mathbf{0}}^* (M D_g M^*) T_{\mathbf{0}} \in \cC^{(2)}_p(n) \iff S(M D_g M^*) \in H_{T_{\mathbf{0}}^*}$. For the single-qudit diagonal gate $T_{\mathbf{0}}^*$, $S_{T_{\mathbf{0}}^*}(h) = I + N_{T_{\mathbf{0}}^*}(h)$ acts only on qudit $\mathbf{0}$ with image $\spn\{e_{Z_{\mathbf{0}}}\}$ and kernel $e_{Z_{\mathbf{0}}}^\perp$; by Theorem~\ref{thm:struct}(3)--(4) (or direct check of $S(M D_g M^*) e_{Z_{\mathbf{0}}} = e_{Z_{\mathbf{0}}} + c [v, e_{Z_{\mathbf{0}}}] v \in e_{Z_{\mathbf{0}}}^\perp$), the transvection $I + c\, v v^T J$ preserves $K_{T_{\mathbf{0}}} = e_{Z_{\mathbf{0}}}^\perp$ and maps $I_{T_{\mathbf{0}}^*}$ into itself iff $[v, e_{Z_{\mathbf{0}}}] = 0$! Conversely, if $[v, e_{Z_{\mathbf{0}}}] = 0$, then $M Z_{\mathbf{0}} M^*$ commutes with $Z_{\mathbf{0}}$, so $M D_g M^*$ (a polynomial in $M Z_{\mathbf{0}} M^*$) commutes with $Z_{\mathbf{0}}$ and hence with $T_{\mathbf{0}}$ (which is a function of $Z_{\mathbf{0}}$), giving $T_{\mathbf{0}}^* (M D_g M^*) T_{\mathbf{0}} = M D_g M^* \in \cC^{(2)}_p(n)$ identically!
+
+(2)--(4) Because $A^{\otimes p^r}$ commutes with every qudit permutation $\SHIFT_j$, all $C_0, \dots, C_r$ pairwise commute and have order $p$, and therefore $U_0, \dots, U_r$ pairwise commute and have order $p$. For $a = (a_0, \dots, a_r) \in \F_p^{r+1}$, the product $U^a := \prod_{j=0}^r U_j^{a_j} = T_{\mathbf{0}}^* C^a T_{\mathbf{0}}$ has Clifford core $C^a = A^{a_0 \otimes p^r} \prod_{j=1}^r \SHIFT_j^{a_j - a_0}$, which maps $Z_{\mathbf{0}}$ to the single-qudit operator $(A^{a_0} Z A^{-a_0})_{(a_1 - a_0, \dots, a_r - a_0)}$ supported on qudit $(a_1 - a_0, \dots, a_r - a_0) \in \F_p^r$. If $a_j \neq a_0$ for at least one $j$, this operator sits on a qudit distinct from $\mathbf{0}$ and therefore commutes with $Z_{\mathbf{0}}$, so $U^a \in \cC^{(3)}_p(p^r)$ by~\eqref{eq:wire-crit}. If $a_0 = \cdots = a_r = 0$, then $U^a = I \in \cC^{(3)}_p(p^r)$. If $a_0 = \cdots = a_r \in \F_p^\times$, the operator sits on qudit $\mathbf{0}$ as $A^{a_0} Z_{\mathbf{0}} A^{-a_0}$; because $A$ has prime order $p$ and $[A Z A^*, Z] \neq 0$, we have $[A^{a_0} Z A^{-a_0}, Z] \neq 0$, so $U^a \notin \cC^{(3)}_p(p^r)$ by~\eqref{eq:wire-crit}. This proves (4) (exact count $p^{r+1} - (p - 1)$ passing tuples); specializing to $r = 1$ with $\CYC_{012}$ yields (2) ($W = U_1, U = U_0$, $W^* U = T_0^*(A^{\otimes 3} \CYC_{012}) T_0$ shifts $0 \mapsto 1 \neq 0$, whereas $W U = T_0^* A^{\otimes 3} T_0$ fixes qudit $0$), and tensoring with $Z_3, Z_3^*, I_3$ on a fourth qutrit yields (3) since $U_1 U_2 = W \otimes I_3$, $U_1 U_3 = (W^* U) \otimes Z_3$, $U_2 U_3 = (W^* U) \otimes Z_3^*$, and $U_1 U_2 U_3 = (W U) \otimes I_3$.
+
+(5) Using $J^T = -J$, $N_j^T J = -J N_j$, and $N_0 N_1 = N_1 N_0$, we compute
+\[
+  (J N_0 N_1)^T = N_1^T N_0^T J^T = -N_1^T N_0^T J = N_1^T J N_0 = -J N_1 N_0 = -J N_0 N_1.
+\]
+Hence $u^T J N_0 N_1 u = (u^T J N_0 N_1 u)^T = -u^T J N_0 N_1 u$, so $2\, u^T J N_0 N_1 u = 0$, forcing $u^T J N_0 N_1 u = 0$ over any odd prime field $\F_p$.
+\end{proof}
+
+Direct global embeddings $V_r = T_{\mathbf{0}}^* W_r T_{\mathbf{0}}$ and controlled wire-collision gates $\prod_j \ctrl_j(U_j)$ confirm this obstruction quantitatively: target Paulis suffer severe density collapse, dropping global $\mu_3$ to $\le 0.375$ on $4$ qubits ($96/256$ for $T_2^* V_0$, $48/256 = 0.1875$ for $T_2^* V_0 T_2$), $\approx 0.0469$ on $7$ qubits, and $\approx 0.0111$ on $5$ qutrits (Figure~\ref{fig:sep-wire}(b)). Alongside Theorem~\ref{thm:wire-refute}, two structurally distinct witnesses further sharpen the failure of local closure axioms:
+
+\begin{proposition}[Qubit $7$-qudit $(\star_3)$ witness $V_7$ and $p = 5$ simultaneously monomial refutation of Lemma~A \& square closure]
+\label{prop:extra-refute}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Qubit $(\star_3)$ refutation inside a global unitary ($d = 2, n = 7$):} Let $C \in \cC^{(2)}_2(4)$ be a $4$-qubit Clifford whose symplectic matrix (in $(x_0, x_1, x_2, x_3, z_0, z_1, z_2, z_3)$ coordinates) is
+  \[
+    S_C = \begin{pmatrix}
+      1 & 1 & 0 & 0 & 0 & 0 & 0 & 1 \\
+      0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 \\
+      0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+      0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 \\
+      0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+      0 & 0 & 0 & 0 & 1 & 1 & 0 & 1 \\
+      0 & 0 & 1 & 0 & 0 & 0 & 1 & 0 \\
+      0 & 0 & 0 & 0 & 0 & 0 & 0 & 1
+    \end{pmatrix} \in \Sp(8, \F_2),
+  \]
+  and let $Q_1 = S(\mathrm{CZ}_{x_0, x_1})$, $Q_2 = S(\mathrm{CZ}_{x_2, x_3})$. Then $\ord_{\Sp}(S_C) = \ord_{\Sp}(S_C Q_1) = \ord_{\Sp}(S_C Q_2) = 4$, whereas $\ord_{\Sp}(S_C Q_1 Q_2) = 8$. Consequently, the $7$-qubit unitary ($128 \times 128$)
+  \begin{equation}
+    V_7 := \ctrl_0(I_{y_0, y_1} \otimes C)\,\CCZ_{y_0, x_0, x_1}\,\CCZ_{y_1, x_2, x_3} \in U(128) \setminus \cC^{(4)}_2(7)
+    \label{eq:V7}
+  \end{equation}
+  maps all $6$ proper non-empty subsets of $\{X_0, X_{y_0}, X_{y_1}\}$ into $\cC^{(3)}_2(7)$ (density $7/8$ on $\langle X_0, X_{y_0}, X_{y_1}\rangle$), yet $V_7 (X_0 X_{y_0} X_{y_1}) V_7^* \notin \cC^{(3)}_2(7)$. Globally, $\CCZ$ coupling on target Paulis drops density to $\mu_3(V_7) = 0.53125 < 3/4$. (By contrast, for odd $p = 3$, $\ctrl_0(C) \in \cC^{(4)}_3$ forces $C^3 \in \cP_n(3)$, making $V X_{c_0} V^* = X_{c_0} \otimes C \in \cC^{(2)}_3$ Clifford and blocking any lift of $V_7$.)
+  \item \textbf{Simultaneously monomial $p = 5$ refutation of Lemma~A and square closure ($125 \times 125$):} On $3$ ququints ($p = 5$), there exist three simultaneously monomial ($\cA_Z$-preserving), commuting, exact order-$5$ gates $U_1, U_2, U_3 \in \cC^{(3)}_5(3)$ with $U_1 U_2, U_1 U_3, U_2 U_3 \in \cC^{(3)}_5(3)$ yet $U_1 U_2 U_3 \notin \cC^{(3)}_5(3)$. Moreover, the single monomial order-$5$ gate
+  \[
+    U_2 = M_{P_2}\,\Pi_{(0, x_0^2, 3 x_0^2)}\,\diag\bigl(\omega_5^{2 x_0^4 + 4 x_0^3 + 3 x_0^2 x_2}\bigr) \in \cC^{(3)}_5(3)
+  \]
+  carries a compensating quartic phase $2 x_0^4$ and satisfies $U_2^2 \notin \cC^{(3)}_5(3)$ (so even $1$-dimensional power closure fails for monomial gates in $\cC^{(3)}_5(3)$, and $V_4 := \ctrl_{c_0}(U_2) \in \sGSC_5(4)$ has $X_{c_0} \in S_3(V_4)$ yet $X_{c_0}^2 \notin S_3(V_4)$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Direct matrix exponentiation over $\F_2$ verifies $S_C^T J S_C = J$ and the exact orders $(4, 4, 4, 8)$ for $(S_C, S_C Q_1, S_C Q_2, S_C Q_1 Q_2)$, while $[S_C, Q_j]$ has order $2$. Because $V_7 X_{y_0} V_7^* = X_{y_0} \mathrm{CZ}_{x_0, x_1} \in \cC^{(2)}_2(7)$ and $V_7 X_{y_1} V_7^* = X_{y_1} \mathrm{CZ}_{x_2, x_3} \in \cC^{(2)}_2(7)$, for any $(a_0, a_1, a_2) \in \F_2^3$ with $a_0 = 1$, the conjugate $V_7 X_0 X_{y_0}^{a_1} X_{y_1}^{a_2} V_7^*$ is block-antidiagonal on qubit $0$ with off-diagonal Clifford block $C \mathrm{CZ}_{x_0, x_1}^{a_1} \mathrm{CZ}_{x_2, x_3}^{a_2}$, which lies in $\cC^{(3)}_2(7)$ iff the square of this Clifford is a Pauli (up to phase), i.e.\ iff $\ord_{\Sp}(S_C Q_1^{a_1} Q_2^{a_2}) \mid 4$. This holds for $(a_1, a_2) \in \{(0,0), (1,0), (0,1)\}$ and fails at $(1, 1)$. Exact $128 \times 128$ evaluation across all $2^{14}$ Paulis (and block factorization) confirms $\mu_3(V_7) = 0.53125$.
+
+(2) Verified explicitly on $\C^{125}$ in \texttt{scripts/verify\_all.py} (and Section~\ref{sec:verify}): all three $U_i = M_{P_i} D_i$ preserve $\cA_Z$, satisfy $U_i^5 = I$, $[U_i, U_j] = 0$, $U_i U_j \in \cC^{(3)}_5(3)$, and $U_1 U_2 U_3 \notin \cC^{(3)}_5(3)$, while the quartic term $2 x_0^4$ in $U_2$ cancels the cross-term of $x_2 \mapsto x_2 + 3 x_0^2$ acting on $3 x_0^2 x_2$ in $U_2$ itself yet fails to cancel in $U_2^2$.
+\end{proof}
+
+% =============================================================================
+\section{First Odd-Prime Refutation of De Silva's Conjecture at $k = 3$ and Sharp High-Density Witnesses}
+\label{sec:witnesses}
+% =============================================================================
+
+In BrightBurrow Labs~\cite{BBL26}, De Silva's $2n$-generator conjecture (\cite[Conj.~1]{dS21}, \cite[Conj.~21]{BBCvDH26}) was refuted for every prime $p \ge 2$ at $n \ge p + 2, k \ge p + 1$ (and completely for qubits at all $n \ge 3, k \ge 3$), leaving open the odd-prime boundary sliver $3 \le k \le p$. At $k = 3$, moreover, every previously tested qutrit family (including unconstrained GPU searches on $U(9)$ and $U(27)$) obeyed $\mu_3(V) \le 1/3$. We now shatter both barriers simultaneously, constructing sharp high-density non-$\cC^{(4)}_p$ witnesses across \emph{every} prime $p \ge 2$.
+
+\begin{theorem}[Sharp witnesses across all primes $p \ge 2$ and odd-prime $k = 3$ refutation of De Silva's conjecture]
+\label{thm:witnesses}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{(a) Minimal $3$-qutrit witness ($p = 3, n = 3$, $\mu_3 = 5/9$, adjoint asymmetry, and $k = 3$ generator refutation):} On $3$ qutrits $(x_0, x_1, x_2) \in \F_3^3$, let $F_3 = \frac{1}{\sqrt{3}}(\omega_3^{jk})_{j,k=0}^2$, $T_{3,1} = I \otimes \diag(1, \omega_9, \omega_9^{-1}) \otimes I$, and
+  \begin{equation}
+    V_{5/9} := \diag\bigl(\omega_3^{x_0^2 x_1}\bigr)\cdot F_3^{\otimes 3}\,\Bigl(T_{3,1}\,\diag\bigl(\omega_3^{x_0 x_2^2}\bigr)\Bigr)\,(F_3^{\otimes 3})^* \in \cP^{(3),2}_3(3) \cap \sGSC_3(3).
+    \label{eq:V59}
+  \end{equation}
+  Then:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item $S_3(V_{5/9}) = X_1^\perp \cup X_2^\perp = \{z_1 = 0\} \cup \{z_2 = 0\}$, so $\mu_3(V_{5/9}) = 405/729 = 5/9 > 1/3$;
+    \item all $6/6$ single-qutrit Pauli generators $X_0, X_1, X_2, Z_0, Z_1, Z_2$ conjugate into $\cC^{(3)}_3(3)$, yet $V_{5/9}(Z_1 Z_2)V_{5/9}^* \notin \cC^{(3)}_3(3)$---giving the first $3$-qutrit refutation of De Silva's conjecture at $k = 3, p = 3$;
+    \item $V_{5/9} \in \cC^{(5)}_3(3) \setminus \cC^{(4)}_3(3)$, $V_{5/9}$ preserves the Pauli MASA $\cA_L$ for $L = \langle Z_0, X_1, X_2 \rangle$, $S_1(V_{5/9}) = \langle X_2 \rangle$ is isotropic, $V_{5/9}$ exhibits strict odd-prime adjoint asymmetry ($S_3(V_{5/9}^*) = \{x_0 = 0\}$, $\mu_3(V_{5/9}^*) = 243/729 = 1/3 \neq 5/9$), and its exact fifth Pauli uniformity norm satisfies $\|\partial_h V_{5/9}\|_{P^4}^{16} = 41/81$ on all $324$ failing Paulis, yielding $\|V_{5/9}\|_{P^5}^{32} = 569/729 \approx 0.780521$ and $\|V_{5/9}\|_{P^5} \approx 0.992286$.
+  \end{itemize}
+  \item \textbf{(b) Universal $7$-qudit family for ALL odd primes $p \ge 3$ ($\mu_3 = \frac{2p-1}{p^2}$ and universal odd-prime $k = 3$ refutation of De Silva's conjecture):} For every odd prime $p \ge 3$, on $7$ qudits $(x_0, x_1, y_1, y_2, y_3, z, w) \in \F_p^7$, define $D_1, D_2 \in \cD^{(3)}_p(7)$ and $V_p^{(7)} \in \cP^{(3),2}_p(7) \cap \sGSC_p(7)$ by
+  \begin{equation}
+    D_1 := \diag\bigl(\omega_p^{y_1 x_0^2 + y_2 x_0 x_1 + y_3 x_1^2}\bigr),
+    \quad
+    D_2 := \diag\bigl(\omega_p^{w(y_1 y_3 - y_2^2) + x_0 z^2}\bigr),
+    \quad
+    V_p^{(7)} := D_1 F_p^{\otimes 7} D_2 (F_p^{\otimes 7})^*.
+    \label{eq:Vp7}
+  \end{equation}
+  Then $S_3(V_p^{(7)}) = X_z^\perp \cup X_w^\perp = \{b_z = 0\} \cup \{b_w = 0\}$, achieving exact density
+  \begin{equation}
+    \mu_3\bigl(V_p^{(7)}\bigr) = \frac{2p - 1}{p^2} > \frac{1}{p} \qquad (\forall\ \text{odd prime } p \ge 3).
+    \label{eq:Vp7-mu}
+  \end{equation}
+  All $14/14$ single-qudit Pauli generators conjugate into $\cC^{(3)}_p(7)$, whereas $V_p^{(7)}(Z_z Z_w)(V_p^{(7)})^* \notin \cC^{(3)}_p(7)$, refuting De Silva's $2n$-generator conjecture at $k = 3$ for \emph{every} odd prime $p \ge 3$ (and resolving the $k = 3$ base case of the odd-prime sliver in~\cite{BBL26}). Moreover, $V_p^{(7)}$ preserves the Pauli MASA $\cA_L$ for $L = \langle Z_{x_0}, Z_{x_1}, X_{y_1}, X_{y_2}, X_{y_3}, X_z, X_w \rangle$.
+  \item \textbf{(c) Sharp qubit witnesses achieving $\mu_3 = 3/4$ ($p = 2$):} Four structurally distinct qubit families achieve exact density $\mu_3 = 3/4$ outside $\cC^{(4)}_2(n)$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Minimal $2$-gate $3$-qubit witness (GPU-discovered):} $V_{\mathrm{tiny}} := \ctrl_0(\SWAP_{1,2} H_1)\, T_1 \in U(8) \setminus \cC^{(\infty)}_2(3)$ has exact $S_3(V_{\mathrm{tiny}}) = Z_0^\perp \cup Z_1^\perp$ ($\mu_3 = 48/64 = 3/4$) and sends all $6/6$ single-qubit generators into $\cC^{(3)}_2(3)$.
+    \item \emph{Minimal $3$-gate $3$-qubit generator-conjecture witness:} $V_{\mathrm{3q,new}} := \ctrl_0\bigl((H_1 \otimes H_2)\SWAP_{1,2}\bigr)\cdot(I_0 \otimes T_1 \otimes T_2) \in U(8) \setminus \cC^{(\infty)}_2(3)$ has exact $S_3(V_{\mathrm{3q,new}}) = Z_1^\perp \cup Z_2^\perp$ ($\mu_3 = 48/64 = 3/4$), sends all $6/6$ single-qubit generators into $\cC^{(3)}_2(3)$, and escapes $\cC^{(\infty)}_2(3)$ via an exact $2$-cycle on $R_0 = V_{\mathrm{3q,new}}(X_0 X_1 X_2) V_{\mathrm{3q,new}}^*$ under $X_0$-conjugation.
+    \item \emph{Minimal $5$-qubit purely monomial Sylow-$2$ GSC witness:} For $A = \bigl(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{smallmatrix}\bigr) \in \GL_3(\F_2)$ (order~$4$), the gate $V_5 := \ctrl_{c_0}(\Pi_{A^{-T}})\,\ctrl_{c_1}(\mathrm{CZ}_{0,1} S_2) \in U(32) \cap \sGSC_2(5) \setminus \cC^{(4)}_2(5)$ achieves exact $S_3(V_5) = \{a_0 = 0\} \cup \{a_1 = 0\}$ ($\mu_3 = 192/256 = 3/4$).
+    \item \emph{All-level rational orthogonal dihedral family:} The family $V^{(k)} = \ctrl_0(B_k)\,\ctrl_1(A_k)$ in $O(2^{2+2^{k-1}}) \cap (\cC^{(k+2)}_2 \setminus \cC^{(k+1)}_2)$ ($m = 2^{k-1}$, $A_k = H^{\otimes m}\Rev_m$, $B_k = \Cyc_m A_k$) from~\cite[Thm.~3]{BBL26} achieves exact $S_k(V^{(k)}) = Z_1^\perp \cup (Y^{\otimes m})^\perp$ and $\mu_k(V^{(k)}) = 3/4$ identically for \emph{every} $k \ge 3$ (e.g.\ $3072/4096 = 3/4$ for $V^{(3)} \in O(64)$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Write $V_{5/9} = D_1 U_2$ where $D_1 = \diag(\omega_3^{x_0^2 x_1})$ and $U_2 = F_3^{\otimes 3} \widetilde{D}_2 (F_3^{\otimes 3})^*$ with $\widetilde{D}_2 = T_{3,1} \diag(\omega_3^{x_0 x_2^2}) \in \cD^{(3)}_3(3)$. Since $F_3 X F_3^* = Z$ and $F_3 Z F_3^* = X^{-1}$, conjugating $W_{(b, a)} \propto Z^b X^a$ by $U_2$ yields
+\[
+  U_2 (Z^b X^a) U_2^* \propto Z^b X^a \cdot F_3^{\otimes 3}\bigl(\widetilde{D}_2 X^b \widetilde{D}_2^* X^{-b}\bigr)(F_3^{\otimes 3})^*.
+\]
+For $T_{3,1} = \diag(1, \omega_9, \omega_9^{-1})$, the shift phase $t_3(x_1 - b_1) - t_3(x_1) \pmod 9$ equals $0$ ($b_1 = 0$), $-1 + 3(2 x_1^2 + x_1)$ ($b_1 = 1$), and $1 + 3(x_1^2 + x_1)$ ($b_1 = 2$), giving quadratic coefficient $2 b_1 x_1^2 \pmod 3$ (Hessian entry $4 b_1 \equiv b_1 \pmod 3$). For $\diag(\omega_3^{x_0 x_2^2})$, $(x_0 - b_0)(x_2 - b_2)^2 - x_0 x_2^2 = 2 b_0 x_2^2 + b_2 x_0 x_2 + (\deg \le 1)$, giving Hessian entries $b_0$ on $(2,2)$ and $b_2$ on $(0,2), (2,0)$. Conjugating by $F_3^{\otimes 3}$ produces a pure $X$-shear $M_{S(b)}$ with symmetric matrix (up to global sign)
+\[
+  B(b) = \begin{pmatrix} 0 & 0 & b_2 \\ 0 & b_1 & 0 \\ b_2 & 0 & b_0 \end{pmatrix} \in M_3(\F_3).
+\]
+Because $D_1 (Z^b X^a) D_1^* \in \cC^{(2)}_3(3)$ and $\cC^{(3)}_3(3)$ is left Clifford-invariant, $(b, a) \in S_3(V_{5/9})$ holds iff $D_1 M_{S(b)} D_1^* \in \cC^{(3)}_3(3)$. By Corollary~\ref{cor:xshear}, this is equivalent to requiring, for every $g \in \F_3^3$, that $\im(B(b) Q_1(g) B(b)) \subseteq \rad(T_1)$ and $L_1(B(b) Q_1(g); T_1) = 0$, $L_2(B(b) Q_1(g); T_1) = 0$. Here $f_1(x) = x_0^2 x_1$ has symmetric trilinear form $T_1(e_0, e_0, e_1) = 2$ (and permutations, all other triples $0$), $\rad(T_1) = \langle e_2 \rangle$, and
+\[
+  Q_1(g) = \begin{pmatrix} 2 g_1 & 2 g_0 & 0 \\ 2 g_0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+Setting $M := B(b) Q_1(g)$, row~$0$ of $M$ vanishes identically, row~$1$ is $(2 b_1 g_0, 0, 0)$, and row~$2$ lies in $\rad(T_1) = \langle e_2 \rangle$. Thus modulo $\rad(T_1)$, $M$ kills $e_1, e_2$ and maps $e_0 \mapsto 2 b_1 g_0 e_1$. Because $T_1$ is nonzero only on permutations of $(e_0, e_0, e_1)$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item $L_1(M)(e_0, e_0, e_0) = 3\, T_1(M e_0, e_0, e_0) \equiv 0 \pmod 3$, and all other triples vanish identically, so $L_1(M; T_1) \equiv 0$;
+  \item $\im(M) \subseteq \langle e_1 \rangle + \rad(T_1)$ and $T_1(e_1, e_1, \cdot) = 0$, so $L_2(M; T_1) \equiv 0$ identically;
+  \item row~$1$ of $B(b) Q_1(g) B(b)$ equals $(0, 0, 2 b_1 b_2 g_0)$, so $\im(B(b) Q_1(g) B(b)) \subseteq \langle e_2 \rangle$ for all $g \iff b_1 b_2 = 0 \pmod 3$.
+\end{itemize}
+Therefore $S_3(V_{5/9}) = \{b_1 = 0\} \cup \{b_2 = 0\} = X_1^\perp \cup X_2^\perp$, of exact size $(3^2 - 2^2) \cdot 3^4 = 5 \cdot 81 = 405$ out of $729$ ($\mu_3 = 5/9$). Every single-qutrit generator $X_j, Z_j$ has at most one nonzero $b$-coordinate, hence $b_1 b_2 = 0$, so $6/6$ generators lie in $\cC^{(3)}_3(3)$, while $Z_1 Z_2$ has $b_1 = b_2 = 1 \implies V_{5/9}(Z_1 Z_2)V_{5/9}^* \notin \cC^{(3)}_3(3)$.
+
+For the adjoint $V_{5/9}^* \sim_C \widetilde{D}_2^* (F_3^{\otimes 3})^* D_1^* F_3^{\otimes 3}$, swapping $D_1$ and $\widetilde{D}_2$ yields pure $X$-shear $B_1(a) = Q_1(a)$ acting on $T_2$ with full-rank Hessian $Q_2(g) = B(g)$ ($\rad(T_2) = \{0\}$). The $(0,0)$ entry of $B_1(a) Q_2(g) B_1(a)$ equals $(2 a_0 g_1)(2 a_0) = a_0^2 g_1$, which vanishes for all $g$ iff $a_0 = 0$; when $a_0 = 0$, $B_1(a) = 2 a_1 E_{0,0}$ kills $Q_2(g) e_0 = g_2 e_2$, giving $B_1(a) Q_2(g) B_1(a) = 0$, $L_1 \equiv 0 \pmod 3$, and $L_2 \equiv 0$. Thus $S_3(V_{5/9}^*) = \{a_0 = 0\}$ has exact density $243/729 = 1/3$. For the Pauli MASA $\cA_L$ with $L = \langle Z_0, X_1, X_2 \rangle$, note that $U_2 = F_3^{\otimes 3} \widetilde{D}_2 (F_3^{\otimes 3})^*$ is diagonal in the $X$-basis while $D_1 = \diag(\omega_3^{x_0^2 x_1})$ is independent of $x_2$: hence $V_{5/9} X_2 V_{5/9}^* = X_2$ ($S_1(V_{5/9}) = \langle X_2 \rangle$), $V_{5/9} X_1 V_{5/9}^* = D_1 X_1 D_1^* = X_1 \diag(\omega_3^{-x_0^2}) \in \cA_L$, and $V_{5/9} Z_0 V_{5/9}^* = D_1 (Z_0 g(X_2)) D_1^* = Z_0 g(X_2) \in \cA_L$ (where $g(X_2) = F_3^{\otimes 3}\diag(\omega_3^{-x_2^2})(F_3^{\otimes 3})^*$ depends only on $X_2$), proving $V_{5/9} \cA_L V_{5/9}^* = \cA_L$ and $V_{5/9} \in \sGSC_3(3)$. Exhaustive verification across all $27$ $b$-slices $\times 729$ Paulis confirms $V_{5/9} \in \cC^{(5)}_3(3) \setminus \cC^{(4)}_3(3)$.
+
+\emph{Proof of (b).} Fix any odd prime $p \ge 3$ and write $X = \langle e_{x_0}, e_{x_1} \rangle$, $Y = \langle e_{y_1}, e_{y_2}, e_{y_3} \rangle$. For $f_1 = y_1 x_0^2 + y_2 x_0 x_1 + y_3 x_1^2$, the symmetric trilinear form $T_1 = \nabla^3 f_1$ is supported on permutations of $(e_{y_1}, e_{x_0}, e_{x_0}) \mapsto 2$, $(e_{y_2}, e_{x_0}, e_{x_1}) \mapsto 1$, and $(e_{y_3}, e_{x_1}, e_{x_1}) \mapsto 2$, with $\rad(T_1) = \langle e_z, e_w \rangle$. Its Hessian $Q_1(g)$ satisfies $Q_1(g)(e_z) = Q_1(g)(e_w) = 0$, $Q_1(g)(Y) \subseteq X$, and on $X \to Y$:
+\[
+  Q_1(g) e_{x_0}\big|_Y = 2 g_{x_0} e_{y_1} + g_{x_1} e_{y_2},
+  \qquad
+  Q_1(g) e_{x_1}\big|_Y = g_{x_0} e_{y_2} + 2 g_{x_1} e_{y_3}.
+\]
+Because $f_2 = w(y_1 y_3 - y_2^2) + x_0 z^2$ has degree at most $2$ in every individual variable, its shift Hessian $B(b) := \Hess(\partial_b f_2)$ is well-defined uniformly over $\Z$ for every odd prime $p \ge 3$:
+\[
+  B(b) = b_w B_1 + 2 b_z B_2 + R(b),
+  \qquad
+  B_1 := E_{y_1, y_3} + E_{y_3, y_1} - 2 E_{y_2, y_2},
+  \qquad
+  B_2 := E_{x_0, z} + E_{z, x_0},
+\]
+where $R(b)$ maps $X \oplus Y \to \rad(T_1) = \langle e_z, e_w \rangle$. Set $M(b, g) := B(b) Q_1(g)$. Modulo $\rad(T_1)$, $B(b)$ maps $X \to 0$ and acts on $Y$ as $b_w B_1$, so $M(b, g) \equiv b_w B_1 Q_1(g) \pmod{\rad(T_1)}$ kills $Y \oplus \rad(T_1)$ and maps $X \to Y$ via
+\[
+  M(b, g) e_{x_0} \equiv b_w (2 g_{x_0} e_{y_3} - 2 g_{x_1} e_{y_2}),
+  \qquad
+  M(b, g) e_{x_1} \equiv b_w (-2 g_{x_0} e_{y_2} + 2 g_{x_1} e_{y_1})
+  \pmod{\rad(T_1)}.
+\]
+By Corollary~\ref{cor:xshear}, $(b, a) \in S_3(V_p^{(7)})$ holds iff for all $g \in \F_p^7$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{$L_1(M(b, g); T_1) \equiv 0$ identically over $\Z$:} Since $M$ kills $Y$ and maps $X \to Y$ modulo $\rad(T_1)$, $L_1(M)(u, v, t)$ can be nonzero only on $X^3$. On $(e_{x_0}, e_{x_0}, e_{x_0})$ and $(e_{x_1}, e_{x_1}, e_{x_1})$, the evaluations $T_1(M e_{x_0}, e_{x_0}, e_{x_0})$ and $T_1(M e_{x_1}, e_{x_1}, e_{x_1})$ vanish trivially. On the two mixed triples:
+  \begin{align*}
+    L_1(M)(e_{x_0}, e_{x_0}, e_{x_1}) &= b_w\bigl(2(-2 g_{x_1}) \cdot 1 + 2 g_{x_1} \cdot 2\bigr) = 0, \\
+    L_1(M)(e_{x_0}, e_{x_1}, e_{x_1}) &= b_w\bigl(2 g_{x_0} \cdot 2 + 2(-2 g_{x_0}) \cdot 1\bigr) = 0.
+  \end{align*}
+  (Conceptually, this is the rank-$1$ quadratic syzygy $(\partial_{y_1} f_1)(\partial_{y_3} f_1) - (\partial_{y_2} f_1)^2 = x_0^2 x_1^2 - (x_0 x_1)^2 \equiv 0$.)
+  \item \emph{$L_2(M(b, g); T_1) \equiv 0$ identically over $\Z$:} $\im(M) \subseteq Y + \rad(T_1)$ and $T_1(Y, Y, \cdot) = 0$.
+  \item \emph{Quadratic condition $\im(B(b) Q_1(g) B(b)) \subseteq \rad(T_1)$:} Working modulo $\rad(T_1)$, we obtain $B(b) Q_1(g) B(b) \equiv b_w B_1 Q_1(g) B(b)$. Since $B_1 Q_1(g)$ depends only on the $X$-coordinates of its input and the unique column of $B(b)$ with nonzero $X$-component is $B(b) e_z = 2 b_z e_{x_0} + 2 b_{x_0} e_z$, we obtain
+  \[
+    B(b) Q_1(g) B(b) e_z \equiv 4 b_w b_z \bigl(g_{x_0} e_{y_3} - g_{x_1} e_{y_2}\bigr) \pmod{\rad(T_1)},
+  \]
+  and $B(b) Q_1(g) B(b) e_j \in \rad(T_1)$ for all $j \neq z$. Since $4 \in \F_p^\times$, this vanishes for all $g \in \F_p^7$ \emph{if and only if} $b_w b_z = 0 \pmod p$.
+\end{enumerate}
+Hence $S_3(V_p^{(7)}) = \{b_z = 0\} \cup \{b_w = 0\} = X_z^\perp \cup X_w^\perp$, with exact density $(p^2 - (p - 1)^2)/p^2 = (2p - 1)/p^2$. Every single-qudit Pauli generator satisfies $b_z b_w = 0$ ($14/14$ pass), while $Z_z Z_w$ has $b_z = b_w = 1$ (fails). Finally, for $L = \langle Z_{x_0}, Z_{x_1}, X_{y_1}, X_{y_2}, X_{y_3}, X_z, X_w \rangle$: the $X$-diagonal gate $U_2 = F_p^{\otimes 7} D_2 (F_p^{\otimes 7})^*$ commutes with $X_{y_1}, X_{y_2}, X_{y_3}, X_z, X_w$ and $Z_{x_1}$ (since $x_1$ does not appear in $f_2$) and conjugates $Z_{x_0}$ by a function of $X_z$ alone, while $D_1$ commutes with $Z_{x_0}, Z_{x_1}, X_z, X_w$ and conjugates each $X_{y_j}$ by a function of $Z_{x_0}, Z_{x_1}$ alone. Thus $V_p^{(7)} \cA_L (V_p^{(7)})^* = \cA_L$, proving $V_p^{(7)} \in \sGSC_p(7)$ (with $S_1(V_p^{(7)}) \supseteq \langle Z_{x_1}, X_z, X_w \rangle$).
+
+\emph{Proof of (c).}
+\emph{($V_{\mathrm{tiny}}$ and $V_{\mathrm{3q,new}}$):} For $V = \ctrl_0(C)(I_0 \otimes W_1)$ with $C \in \cC^{(2)}_2(2)$, $W_1 \in \cD^{(3)}_2(2)$, write $S_{W_1}(v) = I + N(v)$ and $A_k(v) := S(C)^k N(v) S(C)^{-k}$. By Theorem~\ref{thm:four-families}(2) below, $(a_0 = 0, v) \in S_3(V) \iff A_1(v) A_0(v) = A_0(v) A_1(v)$ and $(a_0 = 1, v) \in S_3(V) \iff (I + A_{-3})(I + A_{-2}) = S(C)^{-4}(I + A_0)(I + A_{-1})$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item For $V_{\mathrm{tiny}} = \ctrl_0(\SWAP_{1,2} H_1)\, T_1$: $C = \SWAP_{1,2} H_1$ has $\ord_{\Sp}(S(C)) = 4$ ($C^2 = H_1 H_2$, $C^4 = I$) and $N(v) = a_1 E_{z_1, x_1}$. On Sector~$1$ ($a_0 = 0$), $S(C) e_{z_1} = e_{x_2}$ and $S(C) e_{x_1} = e_{z_2}$ sit on qubit~$2$, completely disjoint from qubit~$1$, so $A_1 A_0 = A_0 A_1 = 0$ identically (all $32/32$ pass). On Sector~$2$ ($a_0 = 1$), $a_1 = 0$ gives $N = 0$ (all $16/16$ pass since $C^4 = I$), while $a_1 = 1$ gives $S(C) S_1$ with characteristic polynomial $(t^2 + t + 1)^2$ of order $3$ or $6 \nmid 4$ (all $16/16$ fail). Thus $S_3(V_{\mathrm{tiny}}) = \{a_0 = 0\} \cup \{a_1 = 0\} = Z_0^\perp \cup Z_1^\perp$ ($48/64 = 3/4$).
+  \item For $V_{\mathrm{3q,new}} = \ctrl_0((H_1 \otimes H_2)\SWAP_{1,2})(I_0 \otimes T_1 \otimes T_2)$: $C = (H_1 \otimes H_2)\SWAP_{1,2}$ is an involution ($C^2 = I$) swapping $X_1 \leftrightarrow Z_2$ and $X_2 \leftrightarrow Z_1$, while $N(v) = a_1 E_{z_1, x_1} + a_2 E_{z_2, x_2}$. Here $A_1(v) = a_1 E_{x_2, z_2} + a_2 E_{x_1, z_1}$, so $A_1 A_0 = a_1 a_2 (E_{x_2, x_2} + E_{x_1, x_1})$ while $A_0 A_1 = a_1 a_2 (E_{z_1, z_1} + E_{z_2, z_2})$. Thus $A_1 A_0 = A_0 A_1 \iff a_1 a_2 = 0$ (Sector~$1$), and on Sector~$2$, $\ord_{\Sp}(S(C)(I + N(v))) = (2, 4, 4, 6)$ for $(a_1, a_2) = (0,0), (1,0), (0,1), (1,1)$ respectively, which divides $4$ iff $a_1 a_2 = 0$. Hence $S_3(V_{\mathrm{3q,new}}) = \{a_1 = 0\} \cup \{a_2 = 0\} = Z_1^\perp \cup Z_2^\perp$ ($48/64 = 3/4$), all $6/6$ single-qubit generators pass, and on $R_0 := V_{\mathrm{3q,new}}(X_0 X_1 X_2)V_{\mathrm{3q,new}}^*$ the off-diagonal block $C S_1 S_2$ has order $6$ ($((C S_1 S_2)^2)^3 = I$ with $(C S_1 S_2)^2 \notin \cP_2$), yielding an exact $2$-cycle $R_1 = R_0 X_0 R_0^*$, $R_2 = R_1 X_0 R_1^*$, $R_2 X_0 R_2^* \propto R_1$ ($R_1, R_2 \notin \cC^{(1)}_2(3)$) proving $V_{\mathrm{3q,new}} \notin \cC^{(\infty)}_2(3)$.
+\end{itemize}
+\emph{($V_5$):} Because $W_0 = \Pi_{A^{-T}}$ and $W_1 = \mathrm{CZ}_{0,1} S_2$ are monomial (preserving $\cA_Z$), $V_5 \in \sGSC_2(5)$ lies in the Sylow $2$-subgroup of $\Sp(6, \F_2)$ on the $3$ targets and commutes with $Z_{c_0}, Z_{c_1}$. One checks directly that $W_0^4 = I$, $W_1^4 = I$, $[W_0, W_1] \in \cC^{(2)}_2(3)$ has order $4$ with $(W_0 W_1)^4 \notin \cP_3$ (order $8$ in $\Sp(6, \F_2)$), giving passing density $64/64$ on $(a_0, a_1) \in \{(0,0), (0,1), (1,0)\}$ and $0/64$ on $(1, 1)$, i.e.\ $S_3(V_5) = \{a_0 = 0\} \cup \{a_1 = 0\}$ ($\mu_3 = 192/256 = 3/4$).
+
+\emph{($V^{(k)}$):} For $V^{(k)} = \ctrl_0(B_k)\ctrl_1(A_k)$ ($m = 2^{k-1}$), the dihedral group $\langle A_k, B_k \rangle \cong D_{2^k}$ acts on target Paulis $v_{\mathrm{tgt}} \in \F_2^{2m}$ by signed permutation matrices whose group sum $\Sigma_k := \sum_{g \in D_{2^k}} g \pmod 2$ equals the all-ones matrix $\mathbf{1}_{2m}\mathbf{1}_{2m}^T$ of \emph{exact rank~$1$} (every $x_j$ and $z_j$ orbit covers all $2m$ coordinates once). By the dihedral commutator recursion of~\cite[Thm.~3]{BBL26}, a Pauli $(a_0, a_1; v_{\mathrm{tgt}})$ fails $\cC^{(k)}_2$ iff $a_1 = 1$ and $\Sigma_k v_{\mathrm{tgt}} \neq 0$, i.e.\ $a_1 = 1$ and $[v_{\mathrm{tgt}}, e_{Y^{\otimes m}}] = 1$. Thus $S_k(V^{(k)}) = Z_1^\perp \cup (Y^{\otimes m})^\perp$ and $\mu_k(V^{(k)}) = 3/4$ for every $k \ge 3$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_density_landscape.pdf}
+  \caption{\textbf{Prime-dependent good-Pauli density landscape $\mu_3(V)$ across primes $p \in \{2, 3, 5, 7, 11, 13\}$.} Shown are the sharp semi-Clifford ceiling $1/p$ (Theorem~\ref{thm:four-families}(1)), the sharp non-$\cC^{(4)}_p$ witnesses attaining $3/4$ for $p = 2$ ($V_{\mathrm{tiny}}, V_{\mathrm{3q,new}}, V_5, V^{(3)}$) and $(2p-1)/p^2$ for all odd primes $p \ge 3$ ($V_{5/9}, V_p^{(7)}$, Theorem~\ref{thm:witnesses}), the proved unconditional $\cP^{(3),2}_p$ ceilings ($8/9, 4/5, 4/p$, Theorem~\ref{thm:four-families}(3)), the universal block-diagonalization threshold $\tau_p$ (Theorem~\ref{thm:global-bd}), and the CUDA Tesla T4 GPU empirical vacuum above $3/4$ for qubits.}
+  \label{fig:density-landscape}
+\end{figure}
+
+\begin{remark}[Why $V_{\mathrm{tiny}}$ fails to lift to odd primes and degree-conservation for qubit monomials]
+\label{rem:vtiny-deg}
+Replacing $T_1$ in $V_{\mathrm{tiny}}$ by $T_{3,1}$ on $3$ or $4$ qutrits collapses $\mu_3$ to $\le 1/3$: the quadratic shift phase $\omega_3^{x_1^2 - 2 x_1}$ of $T_{3,1} X_1 T_{3,1}^*$, conjugated by $\mathrm{CNOT}_{2 \to 1}^{c_0}$ ($x_1 \mapsto x_1 + c_0 x_2$), produces the \emph{degree-$4$} term $\omega_3^{c_0^2 x_2^2} \notin \cC^{(3)}_3$ on Sector $a_0 = 0$. At $p = 2$, $c_0^2 = c_0$ and $x_2^2 = x_2$ reduce this to degree $2$, permitting $V_{\mathrm{tiny}}$ to hit $3/4$; for every odd $p \ge 3$, $c_0^2 \neq c_0$ kills the second hyperplane unconditionally. On qubits, for monomial $\Pi D$ with $\Pi \in \cC^{(4)}_2$ substituting $x_{\mathrm{tgt}} \mapsto x_{\mathrm{tgt}} \oplus h(x)$ ($\deg h \le 3$) and $D = \diag((-1)^{g(x) x_{\mathrm{tgt}}})$ ($\deg g \le 3$), sharing $k$ variables with complementary polarities $(1 + x_i)$ vs.\ $x_i$ produces a collapse factor $s_0 \cdots s_{k-1}$ multiplying a polynomial of degree at most $6 - k$; escaping $\cC^{(3)}_2$ requires degree $\ge 4$, forcing $6 - k \ge 4 \iff k \le 2$ (a codimension-$2$ failing coset, capping density at $3/4$).
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_separation_and_wire_collision.pdf}
+  \caption{\textbf{Uniform $\cP^{(3),m}$ separation and wire-collision localization.} \textbf{(a)}~Minimum nonzero projective Hilbert--Schmidt distance $\operatorname{dist}_2(U, \T I)$ across $m \in \{1, 2, 4, 6\}$ for qubits ($n = 1..9$) and qutrits ($n = 1..4$), exhibiting zero $n$-decay alongside our non-adjoint analytic separation bounds $2^{-3/2}$ and $2^{-5/2}$ (Theorems~\ref{thm:sep-pk}--\ref{thm:bypass}). \textbf{(b)}~Local subgroup passing density $1 - (p-1)/p^{r+1} \to 1$ of the wire-collision $(\star_m)$-refutation family (Theorem~\ref{thm:wire-refute}(4)) contrasted with the severe global density collapse of direct embeddings ($\le 0.375$ qubits, $\le 0.0111$ qutrits) enforced by the Symplectic Parity Obstruction (Theorem~\ref{thm:wire-refute}(5)).}
+  \label{fig:sep-wire}
+\end{figure}
+
+% =============================================================================
+\section{Unconditional Global Dense-Subset Closure for Four Major Non-Group Families}
+\label{sec:four-families}
+% =============================================================================
+
+We now establish dimension-independent global ceilings $\mu_3(V) < 1$ across four large, genuinely non-group classes of unitaries, culminating in $100\%$ of arbitrary $k$-block-Clifford unitaries in odd prime dimension. We begin with two elementary lemmas of independent utility.
+
+\begin{lemma}[Universal Discrete-Derivative Zero-Set Lemma]
+\label{lem:discrete-deriv}
+Let $G$ be a finite abelian group, $H$ an arbitrary abelian group, and $\Phi : G \to H$ a function annihilated by all $(D + 1)$-fold discrete derivatives: $\Delta_{u_1}\Delta_{u_2}\cdots\Delta_{u_{D+1}}\Phi \equiv 0$ for all $u_1, \dots, u_{D+1} \in G$ (where $(\Delta_u \Phi)(x) := \Phi(x + u) - \Phi(x)$). If $\Phi \not\equiv 0$, then
+\begin{equation}
+  \Pr_{x \in G}\bigl[\Phi(x) = 0\bigr] \le 1 - 2^{-D}.
+  \label{eq:discrete-zero}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We induct on $D \ge 0$. For $D = 0$, $\Delta_u \Phi \equiv 0$ means $\Phi$ is a nonzero constant, so $\Pr[\Phi = 0] = 0 = 1 - 2^0$. For $D \ge 1$, if $\Phi$ is constant then $\Pr[\Phi = 0] = 0 \le 1 - 2^{-D}$; otherwise pick $u \in G$ such that $\Delta_u \Phi \not\equiv 0$. Since $\Delta_u \Phi$ is annihilated by all $D$-fold discrete derivatives, the induction hypothesis yields $\Pr_x[\Delta_u \Phi(x) = 0] \le 1 - 2^{-(D-1)}$. Set $\varepsilon := \Pr_x[\Phi(x) \neq 0]$. By the union bound, $\Pr_x[\Phi(x) = 0 \text{ and } \Phi(x + u) = 0] \ge 1 - 2\varepsilon$, and whenever both vanish we have $\Delta_u \Phi(x) = 0$. Therefore $1 - 2\varepsilon \le 1 - 2^{-(D-1)}$, i.e.\ $\varepsilon \ge 2^{-D}$.
+\end{proof}
+
+\begin{lemma}[Exact Block-Diagonal Clifford Criterion, $\forall p \ge 3$ odd]
+\label{lem:bd-clifford}
+Fix an odd prime $p \ge 3$ and $k, m \ge 1$, with symmetric Weyl operators $w(u) w(v) = \omega_p^{2^{-1}[u, v]} w(u+v)$ and genuine linear Weil metaplectic representation $S \mapsto M_S \in \cC^{(2)}_p(m)$ ($M_{S_1} M_{S_2} = M_{S_1 S_2}$, $M_S w(v) M_S^* = w(S v)$). A block-diagonal Clifford operator
+\[
+  K = \bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes \Bigl(e^{i\psi(z)} w\bigl(u(z)\bigr) M_{R(z)}\Bigr)
+\]
+belongs to $\cC^{(2)}_p(k + m)$ \textbf{if and only if}:
+\begin{enumerate}[leftmargin=2.4em,label=\textbf{(C\arabic*)},itemsep=1pt]
+  \item $R(z) \equiv R_0$ is constant in $z \in \F_p^k$;
+  \item $u(z) = u_0 + L z$ is affine-linear in $z \in \F_p^k$ ($\Delta_{e_1}\Delta_{e_2} u(z) = 0$ for all $z, e_1, e_2 \in \F_p^k$);
+  \item $\diag(e^{i\psi(z)}) \in \cD^{(2)}_p(k)$, equivalently $\Delta_{e_1}\Delta_{e_2}\Delta_{e_3}\psi(z) \equiv 0 \pmod{2\pi}$ for all $z, e_1, e_2, e_3 \in \F_p^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$K$ commutes with $Z^b \otimes I_m$. Conjugating $I_k \otimes w(g)$ ($g \in V_m$) gives
+\[
+  K(I_k \otimes w(g)) K^* = \bigoplus_{z \in \F_p^k} \omega_p^{[u(z), R(z) g]} |z\rangle\langle z| \otimes w(R(z) g),
+\]
+which lies in $\T \cP_{k+m}(p)$ for all $g \in V_m$ iff $R(z) \equiv R_0$ is constant and $z \mapsto [u(z), R_0 g]$ is affine-linear in $z$ for all $g$, which by non-degeneracy of $[\cdot, \cdot]$ is precisely (C1)--(C2). Under (C1)--(C2), conjugating $X^e \otimes I_m$ ($e \in \F_p^k$) gives
+\[
+  K(X^e \otimes I_m) K^* = (X^e \otimes I_m) \bigoplus_{z \in \F_p^k} e^{i\Delta_e \psi(z)} \omega_p^{2^{-1}[u(z+e), -u(z)]} |z\rangle\langle z| \otimes w(L e).
+\]
+Because $u(z) = u_0 + L z$, $[u(z+e), -u(z)] = -[L e, u_0] - [L e, L z]$ is already affine-linear in $z$. Hence $K(X^e \otimes I_m) K^* \in \T \cP_{k+m}(p)$ for all $e \in \F_p^k$ iff $\Delta_e \psi(z) \equiv \frac{2\pi}{p}(d_e \cdot z) + \gamma_e \pmod{2\pi}$ for all $e \in \F_p^k$, i.e.\ $\diag(e^{i\psi(z)}) \in \cD^{(2)}_p(k)$. To check equivalence with $\Delta_{e_1}\Delta_{e_2}\Delta_{e_3}\psi \equiv 0 \pmod{2\pi}$: necessity is immediate; conversely, if $\Delta_{e_3}(\Delta_{e_2}\Delta_{e_1}\psi) \equiv 0$, then $c(e_1, e_2) := \Delta_{e_2}\Delta_{e_1}\psi(z)$ is independent of $z$. Summing $\Delta_{e_2}\Delta_{e_1}\psi(z + j e_2)$ over $j = 0, \dots, p-1$ telescopes to $p\cdot c(e_1, e_2) \equiv 0 \pmod{2\pi}$, so $c(e_1, e_2) \equiv \frac{2\pi}{p} B(e_1, e_2) \pmod{2\pi}$ for an $\F_p$-linear map $B(e_1, \cdot)$ (by $\Delta_{u+v} f(z) = \Delta_u f(z+v) + \Delta_v f(z)$), writing $B(e_1, e_2) = d_{e_1} \cdot e_2$ and yielding $\Delta_{e_1}\psi(z) \equiv \Delta_{e_1}\psi(0) + \frac{2\pi}{p}(d_{e_1}\cdot z) \pmod{2\pi}$ (moreover summing over $z \in \langle e_1 \rangle$ uses $p \mid \binom{p}{2}$ to force $p\Delta_{e_1}\psi(0) \equiv 0 \pmod{2\pi}$ as well).
+\end{proof}
+
+\begin{theorem}[Unconditional global dense-subset closure for four major non-group families]
+\label{thm:four-families}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Semi-Clifford unitaries ($\forall p \ge 2, \forall n \ge 1, \forall k \ge 1$):} If $V \in \sSC_p(n) \setminus \cC^{(k+1)}_p(n)$, then $S_k(V)$ is a proper subgroup of $V_n$, hence $\mu_k(V) \le 1/p$ (sharp).
+  \item \textbf{All $1$-control qubit unitaries ($\forall m \ge 1$):} Let $V = \ctrl_0(C)(I_0 \otimes W_1) \in U(2^{m+1}) \setminus \cC^{(4)}_2(m + 1)$ with $C \in \cC^{(2)}_2(m)$ and inverse-closed $W_1 \in \cC^{(3)}_2(m)$. Then both Sector~$1$ ($a_0 = 0$) and Sector~$2$ ($a_0 = 1$) of $S_3(V)$ are cut out by polynomials of degree $\le 2$ over $\F_2^{2m}$, unconditionally proving $4$-cube closure $(\star_4)$ and $\mu_3(V) \le 7/8$. (For $1$-control qutrit gates $\ctrl_0(C)(I_0 \otimes D_f)$ with $S(C)^3 = I$, $S_3(V)$ is a proper subspace and $\mu_3(V) \le 1/3$. Moreover, for every qubit permutation $\pi \in \cC^{(3)}_2(n)$ and $C \in \cC^{(2)}_2(n)$, $T_0^* C \pi \in \cC^{(4)}_2(n)$ identically.)
+  \item \textbf{All $\cP^{(3),2}_p$ products ($\forall p \ge 3$ odd and inverse-closed $p = 2$, $\forall n \ge 1$):} Let $V = U_1 U_2 \in \cP^{(3),2}_p(n) \setminus \cC^{(4)}_p(n)$ with $U_1, U_2 \in \cC^{(3)}_p(n)$.
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item For every odd prime $p \ge 3$, $S_3(V)$ is the zero locus of degree-$\le 4$ polynomials over $\F_p^{2n}$, proving
+    \begin{equation}
+      \mu_3(U_1 U_2) \le \begin{cases} 8/9 & (p = 3), \\ 4/5 & (p = 5), \\ 4/p & (p \ge 7), \end{cases}
+      \label{eq:p32-bound}
+    \end{equation}
+    and for pure $X$-shear products $V = D_1 F_p^{\otimes n} D_2 (F_p^{\otimes n})^*$ ($D_1, D_2 \in \cD^{(3)}_p(n)$), the degree drops to $\le 2$, yielding the \emph{exact sharp ceiling} $\mu_3(V) \le \frac{2p - 1}{p^2}$ (attained by $V_{5/9}$ and $V_p^{(7)}$ of Theorem~\ref{thm:witnesses}).
+    \item For $p = 2$ with $U_1, U_2 \in \sSC_2(n) \cap \cC^{(3)}_2(n)$ (equivalently, inverse-closed), degree $\le 6$ gives $\mu_3(U_1 U_2) \le 63/64$.
+  \end{itemize}
+  \item \textbf{$100\%$ of arbitrary $k$-block-Clifford unitaries $\cF_2(k, m)$ ($\forall p \ge 3$ odd, $\forall k, m \ge 1$):} Let $p \ge 3$ be any odd prime, $k, m \ge 1$, and
+  \begin{equation}
+    V := C_{\mathrm{L}} \Bigl(\bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes C_z\Bigr) C_{\mathrm{R}} \in \cF_2(k, m) \setminus \cC^{(4)}_p(k + m)
+    \label{eq:F2km}
+  \end{equation}
+  with $C_{\mathrm{L}}, C_{\mathrm{R}} \in \cC^{(2)}_p(k + m)$ and \emph{completely arbitrary} $z \mapsto C_z = e^{i\theta(z)} w(q_z) M_{S_z} \in \cC^{(2)}_p(m)$ (no commutativity, group, degree, or GSC assumption). Then unconditionally, independently of $k, m$, and $p$,
+  \begin{equation}
+    \mu_3(V) \le 1 - 2^{-18} < 1.
+    \label{eq:F2km-bound}
+  \end{equation}
+  (In particular, whenever $\mu_3(V) > \frac{p+1}{2p}$, one has $\deg_z(S_z) \le 2$, $\deg_z(q_z) \le 7$, and $\Delta_{u_1}\cdots\Delta_{u_{17}}\theta(z) \equiv 0 \pmod{2\pi}$ everywhere on $\F_p^k$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1).} By Clifford invariance of $\mu_k$, we may assume $V = D$ is diagonal. For every $(t, s) \in V_n$, $D (Z^t X^s) D^* = Z^t X^s D_s$ with $D_s := X^{-s} D X^s D^*$ diagonal, so $(t, s) \in S_k(D) \iff D_s \in \cD^{(k)}_p(n)$, independently of $t \in \F_p^n$. Since $D_{s_1 + s_2} = (X^{-s_2} D_{s_1} X^{s_2}) D_{s_2}$ and $\cD^{(k)}_p(n)$ is a translation-invariant group~\cite{CGK17}, $\{s : D_s \in \cD^{(k)}_p(n)\}$ is a proper subgroup of $\F_p^n$, so $\mu_k(V) \le 1/p$.
+
+\emph{Proof of (2).} By Theorem~\ref{thm:struct}(1), $S_{W_1}(v) = I + N(v)$ is $\F_2$-linear with $N(v)^2 = 0$. Define $A_k(v) := S(C)^k N(v) S(C)^{-k}$; since $A_k^2 = 0$ over $\F_2$, every $I + A_k$ is an involution: $(I + A_k)^{-1} = I + A_k$. Conjugating $I_0 \otimes W_v$ ($a_0 = 0$) by $V = \ctrl_0(C)(I_0 \otimes W_1)$ produces $\diag(W_1 W_v W_1^*,\, C W_1 W_v W_1^* C^*)$, which lies in $\cC^{(3)}_2(m+1)$ iff the product of the two block Cliffords' symplectic matrices has order dividing $2$ (relative square is identity), i.e.
+\[
+  \bigl((I + A_1)(I + A_0)\bigr)^2 = I \iff (I + A_1)(I + A_0) = (I + A_0)(I + A_1) \iff A_1 A_0 = A_0 A_1,
+\]
+an exact degree-$\le 2$ polynomial equation in $v \in \F_2^{2m}$! Conjugating $X_0 \otimes W_v$ ($a_0 = 1$) produces an antidiagonal block matrix with blocks $C W_1 W_v W_1^*$ and $W_1 W_v W_1^* C^*$, which lies in $\cC^{(3)}_2(m+1)$ iff $(S(C)(I + A_0))^4 = I$ (without even assuming $S(C)^4 = I$!). Moving all four $S(C)$ factors to the left yields $S(C)^4 (I + A_{-3})(I + A_{-2})(I + A_{-1})(I + A_0) = I$; right-multiplying by the involutions $(I + A_0)$ and $(I + A_{-1})$ and left-multiplying by $S(C)^{-4}$ yields
+\[
+  (I + A_{-3})(I + A_{-2}) = S(C)^{-4}(I + A_0)(I + A_{-1}),
+\]
+again an exact degree-$\le 2$ polynomial system in $v \in \F_2^{2m}$! By the DeMillo--Lipton--Schwartz--Zippel / Reed--Muller bound over $\F_2$~\cite{DL78,Zip79,Sch80}, any non-identically-zero quadratic polynomial over $\F_2^{2m}$ is nonzero on at least $1/4$ of $\F_2^{2m}$. Since $V \notin \cC^{(4)}_2(m+1)$, at least one of the two sectors (each of weight $1/2$) fails, so $\mu_3(V) \le 1 - \frac{1}{2}\cdot\frac{1}{4} = 7/8$. Moreover, every degree-$\le 2$ polynomial has vanishing $4$-fold discrete derivative, proving $(\star_4)$ across both sectors. (For $1$-control qutrit gates with $S(C)^3 = I$, setting $X_j := S(C)^j N(v) S(C)^{-j}$ ($X_j^2 = 0$), both Sector~$0$ and Sector~$1$ collapse over $\F_3$ to the linear subspace $X_0 + X_1 + X_2 = 0$, giving $\mu_3 \le 1/3$. For $T_0^* C \pi$ with $\pi \in \cC^{(3)}_2(n)$, the quadratic wire-collision form $(S_\pi(a, b) v)^T J v$ reduces to $b \cdot (\pi(a) \cdot x^2) = 0 \pmod 2$ identically, giving $T_0^* C \pi \in \cC^{(4)}_2(n)$.)
+
+\emph{Proof of (3).} First let $p \ge 3$ be odd. By Aftab~\cite[Thm.~5.6]{Aft26} and Clifford invariance of $\mu_3$, we may assume $U_1 = D \in \cD^{(3)}_p(n)$ is pure odd. By Theorem~\ref{thm:odd-struct}(3), $U_2 w(h) U_2^* = \alpha_h w(q(h)) M_{I + A(h)}$ where $A(h) := N_{U_2}^{\mathrm{aff}}(P_{U_2} h)$ is $\F_p$-linear in $h$ with $A(h)^2 = 0$. Since $D w(q(h)) D^* \in \cC^{(2)}_p(n)$, left Clifford-invariance of $\cC^{(3)}_p(n)$ gives
+\begin{align*}
+  h \in S_3(D U_2)
+  &\iff D M_{I + A(h)} D^* \in \cC^{(3)}_p(n) \\
+  &\iff \forall g \in V_n,\;\; (I + A(h))(I - N_D(g))(I - A(h)) \in \Aut_{\Sp}(T_D).
+\end{align*}
+Write $(I + A(h))(I - N_D(g))(I - A(h)) = I - M(h, g)$, where
+\[
+  M(h, g) := N_D(g) + \bigl[A(h),\, N_D(g)\bigr] - A(h) N_D(g) A(h)
+\]
+has total degree $\le 2$ in $h$, obeys $M(h, g)^2 = 0$ identically (as conjugate of $N_D(g)^2 = 0$), and satisfies $M(h, -g) = -M(h, g)$. Quantifying over $g \in V_n$ enforces $I \pm M(h, g) \in \Aut_{\Sp}(T_D)$ simultaneously. By Theorem~\ref{thm:odd-struct}(4) (Degree-$2$ Collapse), this holds iff $L_1(M(h, g); T_D) = 0$ (degree $\le 2$ in $h$) and $L_2(M(h, g); T_D) = 0$ (degree $\le 4$ in $h$) for all $g \in V_n$. Because $V \notin \cC^{(4)}_p(n)$, at least one reduced polynomial $F(h) \in \F_p[h_1, \dots, h_{2n}]$ of total degree $d \le 4$ is not identically zero. By the Ore--DeMillo--Lipton--Schwartz--Zippel minimum-weight bound over $\F_p$~\cite{DL78,Zip79,Sch80}---writing $d = q(p - 1) + r$ ($0 \le r < p - 1$), a nonzero reduced polynomial of degree $d$ has zero-density at most $1 - p^{-q}(1 - r/p)$---we obtain: for $p = 3$ ($d \le 4 = 2\cdot 2 + 0$), $\mu_3 \le 1 - 3^{-2} = 8/9$; for $p = 5$ ($d \le 4 = 1\cdot 4 + 0$), $\mu_3 \le 1 - 5^{-1} = 4/5$; for $p \ge 7$ ($d \le 4 < p - 1$), $\mu_3 \le 4/p$. When $U_2 = F_p^{\otimes n} D_2 (F_p^{\otimes n})^*$ is a pure $X$-shear, Corollary~\ref{cor:xshear} drops the degree to $d \le 2$, whose maximum zero-density over $\F_p$ is $1 - (1 - 1/p)^2 = (2p - 1)/p^2$ (attained by a split quadratic $\ell_1(h)\ell_2(h) = 0$). For $p = 2$ with $U_1, U_2 \in \sSC_2(n) \cap \cC^{(3)}_2(n)$, $I + M(h, g) \in \Aut(T_{D_1})$ requires $L_1 = L_2 = L_3 = 0$, giving total degree $\le 6$ in $h$ and $\mu_3 \le 1 - 2^{-6} = 63/64$.
+
+\emph{Proof of (4).} By Clifford invariance of $\mu_3$, drop $C_{\mathrm{L}}, C_{\mathrm{R}}$ and write $V = \bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes C_z$ with $C_z = e^{i\theta(z)} w(q_z) M_{S_z} \in \cC^{(2)}_p(m)$. If $\mu_3(V) \le \frac{p+1}{2p} \le \frac{2}{3}$, then~\eqref{eq:F2km-bound} holds immediately; assume $\mu_3(V) > \frac{p+1}{2p}$.
+
+Conjugating $Z^b X^a \otimes w(h)$ by $V$ gives (up to scalar phase) $(Z^b X^a \otimes I_m)\, U(a, h)$, where
+\[
+  U(a, h) := \bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes M_{a, h}(z),
+  \qquad
+  M_{a, h}(z) := C_{z+a} w(h) C_z^* \in \cC^{(2)}_p(m).
+\]
+Hence $(b, a; h) \in S_3(V)$ is independent of $b \in \F_p^k$ and holds iff $(a, h) \in A_0 := \{(a, h) \in \F_p^k \times V_m : U(a, h) \in \cC^{(3)}_p(k + m)\}$, so $\mu_3(V) = |A_0|/p^{k + 2m}$. For each $a \in \F_p^k$, let $A_a := \{h \in V_m : (a, h) \in A_0\}$, $\mu(a) := |A_a|/p^{2m}$, and $S_{\mathrm{good}} := \{a \in \F_p^k : \mu(a) > 1/p\}$. From $\frac{p+1}{2p} < \E_a[\mu(a)] \le \frac{|S_{\mathrm{good}}|}{p^k} + \bigl(1 - \frac{|S_{\mathrm{good}}|}{p^k}\bigr)\frac{1}{p}$, we obtain $|S_{\mathrm{good}}| > \frac{1}{2} p^k$, so $S_{\mathrm{good}}$ spans $\F_p^k$.
+
+\emph{Step 1 ($\deg_z(S_z) \le 2$).} Pick any $a_0 \in S_{\mathrm{good}}$ and $h_0 \in A_{a_0}$. For every $h \in A_{a_0}$ and $g \in V_m$, $P_h(g) := U(a_0, h)(I_k \otimes w(g)) U(a_0, h)^* \in \cC^{(2)}_p(k + m)$ has $z$-block
+\[
+  M_{a_0, h}(z) w(g) M_{a_0, h}(z)^* = \omega_p^{[S_z h, g]}\, (C_{z+a_0} C_z^*) w(g) (C_{z+a_0} C_z^*)^*
+\]
+(using $C_z w(h) C_z^* = \omega_p^{[q_z, S_z h]} w(S_z h)$ and $w(S_z h) w(g) w(S_z h)^* = \omega_p^{[S_z h, g]} w(g)$). Multiplying $P_h(g)$ and $P_{h_0}(g)^*$ in $\cC^{(2)}_p(k + m)$ cancels $(C_{z+a_0} C_z^*) w(g) (C_{z+a_0} C_z^*)^*$ identically, leaving
+\[
+  P_h(g) P_{h_0}(g)^* = \bigoplus_{z \in \F_p^k} \omega_p^{[S_z(h - h_0), g]} |z\rangle\langle z| \otimes I_m \in \cC^{(2)}_p(k + m).
+\]
+By Lemma~\ref{lem:bd-clifford}(C3), $\deg_z([S_z(h - h_0), g]) \le 2$ for every $h \in A_{a_0}$ and $g \in V_m$. Since $|A_{a_0} - h_0| > p^{2m - 1}$, $A_{a_0} - h_0$ spans $V_m$, forcing $\deg_z(S_z) \le 2$ and $\deg_z(S_z^{-1}) = \deg_z(-J S_z^T J) \le 2$.
+
+\emph{Step 2 ($\deg_z(q_z) \le 7$).} Put $\widetilde{q}_z := S_z^{-1} q_z$, so that $C_z^* = e^{-i\theta(z)} M_{S_z^{-1}} w(-q_z) = e^{-i\theta(z)} w(-\widetilde{q}_z) M_{S_z^{-1}}$. Using $M_{S_1} M_{S_2} = M_{S_1 S_2}$ and $M_S w(v) M_S^* = w(Sv)$, direct expansion yields
+\begin{align}
+  M_{a, h}(z) &= e^{i\Delta_a \theta(z)} w(q_{z+a}) M_{S_{z+a}} w(h) w(-\widetilde{q}_z) M_{S_z^{-1}} \nonumber \\
+  &= e^{i\Delta_a \theta(z)}\, \omega_p^{\gamma(z; a, h)}\, w\bigl(u(z; a, h)\bigr)\, M_{R(z; a)},
+  \label{eq:Mah-exact}
+\end{align}
+where $R(z; a) := S_{z+a} S_z^{-1}$, $u(z; a, h) := q_{z+a} + S_{z+a}(h - \widetilde{q}_z) = S_{z+a}(\widetilde{q}_{z+a} + h - \widetilde{q}_z)$, and invariance of $[\cdot, \cdot]$ under $S_{z+a} \in \Sp(V_m)$ cancels \emph{every} $S_{z+a}$ factor out of the Weyl phase $\gamma$:
+\begin{equation}
+  \gamma(z; a, h) = 2^{-1}\bigl([q_{z+a}, S_{z+a}(h - \widetilde{q}_z)] - [h, \widetilde{q}_z]\bigr)
+  = 2^{-1}\bigl([\widetilde{q}_{z+a}, h] - [\widetilde{q}_{z+a}, \widetilde{q}_z] - [h, \widetilde{q}_z]\bigr).
+  \label{eq:weil-Scancel}
+\end{equation}
+Similarly, conjugating $w(g)$ by $M_{a, h}(z)$ and applying $S_{z+a} \in \Sp(V_m)$ to $[u(z; a, h), R(z; a) g]$ gives
+\begin{equation}
+  M_{a, h}(z) w(g) M_{a, h}(z)^* = \omega_p^{[S_z h + S_z \widetilde{q}_{z+a} - q_z, g]}\, w\bigl(R(z; a) g\bigr).
+  \label{eq:Phg-exact}
+\end{equation}
+For any $a_0 \in S_{\mathrm{good}}$ and $h_0 \in A_{a_0}$, Lemma~\ref{lem:bd-clifford}(C3) applied to $P_{h_0}(g) \in \cC^{(2)}_p(k + m)$ together with Step~1 ($\deg_z(S_z h_0) \le 2$) forces $\deg_z(S_z(\widetilde{q}_{z+a_0} - \widetilde{q}_z)) \le 2$. Left-multiplying by $S_z^{-1}$ ($\deg_z \le 2$) yields $\deg_z(\Delta_{a_0}\widetilde{q}_z) \le 4$ for every $a_0 \in S_{\mathrm{good}}$. Because $\{a \in \F_p^k : \deg_z(\Delta_a \widetilde{q}_z) \le 4\}$ is a subspace containing the spanning set $S_{\mathrm{good}}$, it equals $\F_p^k$. For any reduced polynomial $f : \F_p^k \to \F_p$ of degree $d \ge 6$ (individual exponents $\le p - 1$), picking a top-degree monomial $z^\alpha$ ($|\alpha| = d$) and an index $j$ with $1 \le \alpha_j \le p - 1$ makes the coefficient of $z^{\alpha - e_j}$ in $\Delta_{e_j} f$ equal to $\alpha_j c_\alpha \not\equiv 0 \pmod p$, so $\deg(\Delta_{e_j} f) \ge d - 1 \ge 5$, contradiction. Hence $\deg_z(\widetilde{q}_z) \le 5$ and $\deg_z(q_z) = \deg_z(S_z \widetilde{q}_z) \le 7$.
+
+\emph{Step 3 ($\Delta_{u_1}\cdots\Delta_{u_{17}}\theta \equiv 0 \pmod{2\pi}$).} For any $c \in \F_p^k$, $U(a, h)(X^c \otimes I_m) U(a, h)^* = (X^c \otimes I_m) R_h(c)$, where $R_h(c) := \bigoplus_z |z\rangle\langle z| \otimes \bigl(M_{a, h}(z + c) M_{a, h}(z)^*\bigr)$. Expanding via~\eqref{eq:Mah-exact} gives
+\[
+  M_{a, h}(z + c) M_{a, h}(z)^* = e^{i\psi_c(z; a, h)}\, w\bigl(v_c(z; a, h)\bigr)\, M_{R_c(z; a)},
+\]
+where $R_c(z; a) := R(z + c; a) R(z; a)^{-1}$, $v_c(z; a, h) := u(z + c; a, h) - R_c(z; a) u(z; a, h)$, and
+\begin{multline}
+  \psi_c(z; a, h) \equiv \Delta_c\Delta_a\theta(z) + \frac{2\pi}{p}\Bigl(\gamma(z+c; a, h) - \gamma(z; a, h) \\
+  + 2^{-1}\bigl[u(z+c; a, h),\, -R_c(z; a) u(z; a, h)\bigr]\Bigr) \pmod{2\pi}.
+  \label{eq:psic-exact}
+\end{multline}
+Fix $a_0 \in S_{\mathrm{good}}$ and $h_0 \in A_{a_0}$. Because $R_{h_0}(c) \in \cC^{(2)}_p(k + m)$, Lemma~\ref{lem:bd-clifford}(C1) ensures $R_c(z; a_0)$ is \emph{constant} in $z$. By Steps~1--2, $\deg_z(u(z; a_0, h_0)) \le 7$ and $\deg_z(\gamma(z; a_0, h_0)) \le 10$, so the $\frac{2\pi}{p}(\cdots)$ polynomial in~\eqref{eq:psic-exact} has total degree $\le \max(10, 7 + 7) = 14$ in $z$. Meanwhile $\psi_c(\cdot; a_0, h_0) \in \cD^{(2)}_p(k)$ is annihilated by $3$-fold $z$-differences. Applying any $15$-fold $z$-derivative $\Delta_{e_1}\cdots\Delta_{e_{15}}$ therefore kills both $\psi_c$ and the degree-$\le 14$ polynomial, leaving $\Delta_{e_1}\cdots\Delta_{e_{15}}\Delta_c\Delta_{a_0}\theta(z) \equiv 0 \pmod{2\pi}$ for all $a_0 \in S_{\mathrm{good}}$. Because $\{a \in \F_p^k : \Delta_a(\Delta_{e_1}\cdots\Delta_{e_{15}}\Delta_c \theta) \equiv 0 \pmod{2\pi}\}$ is a subgroup containing the spanning set $S_{\mathrm{good}}$, it equals $\F_p^k$, proving $\Delta_{u_1}\cdots\Delta_{u_{17}}\theta(z) \equiv 0 \pmod{2\pi}$ for all $u_1, \dots, u_{17}, z \in \F_p^k$.
+
+\emph{Step 4 (Bounded-order cutout and ceiling).} Since $U(a, h)$ commutes with $Z^b \otimes I_m$, we have $(a, h) \in A_0 \iff P_h(g) \in \cC^{(2)}_p(k + m)$ for all $g \in V_m$ and $R_h(c) \in \cC^{(2)}_p(k + m)$ for all $c \in \F_p^k$. By Lemma~\ref{lem:bd-clifford}, this is equivalent to the simultaneous vanishing of the following globally defined maps $\mathcal{E} : \F_p^k \times V_m \to H$ ($H \in \{\F_p, \R/2\pi\Z\}$), indexed by fixed $z, e_1, e_2, e_3, c \in \F_p^k$ and $g \in V_m$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item For $P_h(g)$: (C2) $\Delta^{(z)}_{e_1}\Delta^{(z)}_{e_2} R(z; a) g = 0$ ($\deg_{(a, h)} \le 2$); (C3) $\Delta^{(z)}_{e_1}\Delta^{(z)}_{e_2}\Delta^{(z)}_{e_3}[S_z h + S_z \widetilde{q}_{z+a} - q_z, g] = 0$ ($\deg_{(a, h)} \le 5$).
+  \item For $R_h(c)$: (C1) $R_c(z; a) - R_c(0; a) = 0$ ($\deg_{(a, h)} \le 4$); (C2) $\Delta^{(z)}_{e_1}\Delta^{(z)}_{e_2} v_c(z; a, h) = 0$ ($\deg_{(a, h)} \le 11$); (C3) $\Delta^{(z)}_{e_1}\Delta^{(z)}_{e_2}\Delta^{(z)}_{e_3}\psi_c(z; a, h) \equiv 0 \pmod{2\pi}$. In~\eqref{eq:psic-exact}, $\Delta_{e_1}\Delta_{e_2}\Delta_{e_3}\Delta_c\Delta_a\theta(z)$ is annihilated by $13$-fold $a$-differences ($13 + 4 = 17$), $\gamma$ has $\deg_{(a, h)} \le 6$, and $[u(z+c; a, h), -R_c(z; a) u(z; a, h)]$ has $\deg_{(a, h)} \le 7 + 11 = 18$.
+\end{itemize}
+Every $\F_p$-polynomial of total degree $\le 18$ is annihilated by all $19$-fold discrete derivatives in $(a, h)$, so \emph{every} defining equation $\mathcal{E}(a, h) = 0$ of $A_0$ is annihilated by all $19$-fold discrete derivatives ($D \le 18$). Since $V \notin \cC^{(4)}_p(k + m)$, at least one $\mathcal{E} \not\equiv 0$ vanishes on all of $A_0$, and Lemma~\ref{lem:discrete-deriv} gives $\mu_3(V) = |A_0|/p^{k + 2m} \le \Pr[\mathcal{E}(a, h) = 0] \le 1 - 2^{-18}$.
+\end{proof}
+
+\begin{remark}[Qubit extension of Theorem~\ref{thm:four-families}(4) and large-$p$ bound]
+\label{rem:F2-p2}
+Steps~1--2 of Theorem~\ref{thm:four-families}(4) hold verbatim for qubits ($p = 2$), giving $\deg_z(S_z) \le 2$, $\deg_z(\ell_z) \le 9$, and $\mu_3(V) \le 1 - 2^{-18}$ whenever any symplectic or Weyl-shift condition fails; closing the $\mu_8$-valued projective $2$-cocycle of $\Sp(2m, \F_2)$ is the sole distinction from odd primes. In addition, an independent Ore--DeMillo--Lipton--Schwartz--Zippel polynomial-bootstrap proof over $\F_p$ (eliminating $h$ and telescoping $F(z+a) - F(z)$ via $y \in G_{\mathrm{nonempty}} \cap (a - G_{\mathrm{nonempty}})$) gives $\mu_3(V) \le 1 - \frac{4}{9} p^{-\lceil 35/(p-1) \rceil}$, which beats $1 - 2^{-18}$ for all primes $p \ge 7$ (approaching $5/9$ as $p \to \infty$).
+\end{remark}
+
+We also record a structural reduction for arbitrary generalized semi-Clifford gates $V \in \sGSC_p(n)$:
+
+\begin{proposition}[Global GSC slice and bounded-degree permutation reduction, $\forall p \ge 2$]
+\label{prop:gsc-slice}
+Let $p \ge 2$ be prime and $V = C_1 \Pi D C_2 \in \sGSC_p(n) \setminus \cC^{(4)}_p(n)$ ($\Pi|x\rangle = |\pi(x)\rangle$, $D$ diagonal) with $\mu_3(V) = 1 - \eta$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For every fixed $s \in \F_p^n$, the $X$-slice $T_s := \{t \in \F_p^n : (t, s) \in S_3(\Pi D)\}$ is either empty (always when $P_{\sigma_s} := \Pi X^s \Pi^* \notin \cC^{(3)}_p(n)$) or an affine subspace of $\F_p^n$. Consequently, $S_{\mathrm{full}} := \{s \in \F_p^n : T_s = \F_p^n\}$ has density $\ge 1 - \frac{p}{p-1}\eta$.
+  \item If $\mu_3(V) > 1 - \frac{p-1}{2p}$, then $S' := S_{\mathrm{full}} \cap (-S_{\mathrm{full}})$ has density $\ge 1 - \frac{2p}{p-1}\eta > 0$, every $s \in S'$ yields an inverse-closed permutation $P_{\sigma_s} \in \cC^{(3)}_p(n)$ with $\deg_{\F_p}(\sigma_s) \le 2$ (by~\cite[Thm.~5.12]{Aft26} for odd $p$, and by Theorem~\ref{thm:struct}(3) for $p = 2$), forcing $\deg_{\F_p}(\Delta_a \pi^{-1}) \le 4$ for all $a \in \F_p^n$ and hence $\deg_{\F_p}(\pi^{-1}) \le 5$ unconditionally (and $\deg_{\F_p}(\pi^{-1}) \le 3$ whenever $0 \in S_{\mathrm{full}}$).
+  \item Whenever $\Pi \in \cC^{(4)}_p(n)$ (for any prime $p \ge 2$), $S_3(\Pi D) = \F_p^n \times S(\Pi, D)$ is completely independent of the $Z$-coordinate $t$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Fix $s, t \in \F_p^n$. We have $(\Pi D)(Z^t X^s)(\Pi D)^* = Z_t^\pi P_{\sigma_s} \widetilde{D}_s$, where $Z_t^\pi := \Pi Z^t \Pi^* = \diag(\omega_p^{t \cdot \pi^{-1}(w)})$ and $\widetilde{D}_s := \Pi(X^{-s} D X^s D^*)\Pi^*$ are diagonal and $P_{\sigma_s} |w\rangle = |\sigma_s(w)\rangle$ with $\sigma_s(w) := \pi(\pi^{-1}(w) + s)$. If $t_0 \in T_s$, then $U_{t_0} := Z_{t_0}^\pi P_{\sigma_s} \widetilde{D}_s \in \cC^{(3)}_p(n)$. First, for every $u \in \F_p^n$, $P_{\sigma_s} Z^u P_{\sigma_s}^* = U_{t_0} Z^u U_{t_0}^* \in \cC^{(2)}_p(n)$; second, for every $a \in \F_p^n$, $U_{t_0} X^a U_{t_0}^* = (P_{\sigma_s} X^a P_{\sigma_s}^*) \widehat{D}_{s, a, t_0} \in \cC^{(2)}_p(n)$ is a monomial Clifford gate, so its permutation part $P_{\sigma_s} X^a P_{\sigma_s}^*$ lies in $\cC^{(2)}_p(n)$. Thus $T_s \neq \emptyset \implies P_{\sigma_s} \in \cC^{(3)}_p(n)$. Moreover, $Z_t^\pi P_{\sigma_s} \widetilde{D}_s = Z_{t - t_0}^\pi U_{t_0} \in \cC^{(3)}_p(n)$ iff conjugation by $Z_{t - t_0}^\pi$ maps $U_{t_0} \cP_n(p) U_{t_0}^*$ into $\cC^{(2)}_p(n)$, which is additive in $t - t_0$ since $Z_{t_1}^\pi Z_{t_2}^\pi = Z_{t_1 + t_2}^\pi$ and $\cC^{(2)}_p(n)$ is a group. Hence $T_s$ is empty or an affine subspace (density in $\{0, 1, p^{-1}, p^{-2}, \dots\}$), so $1 - \eta = \E_s[|T_s|/p^n] \le |S_{\mathrm{full}}|/p^n + (1 - |S_{\mathrm{full}}|/p^n)/p$, giving $|S_{\mathrm{full}}|/p^n \ge 1 - \frac{p}{p-1}\eta$.
+
+(2) Under $\mu_3(V) > 1 - \frac{p-1}{2p}$, $|S'|/p^n \ge 1 - \frac{2p}{p-1}\eta > 0$; fix $s \in S'$. Both $P_{\sigma_s}$ and $P_{\sigma_s}^* = P_{\sigma_{-s}}$ lie in $\cC^{(3)}_p(n)$, so $P_{\sigma_s}$ is semi-Clifford (Theorem~\ref{thm:struct}(3) for $p = 2$;~\cite[Thm.~5.12]{Aft26} for odd $p$), hence $\deg_{\F_p}(\sigma_s) \le 2$ and $\deg_{\F_p}(\sigma_s^{-1}) \le 2$. Since $T_s = \F_p^n$, both $U_t = Z_t^\pi P_{\sigma_s} \widetilde{D}_s$ and $U_0 = P_{\sigma_s} \widetilde{D}_s$ lie in $\cC^{(3)}_p(n)$ for all $t \in \F_p^n$. For every $a \in \F_p^n$, $M_a := U_0 X^a U_0^* \in \cC^{(2)}_p(n)$ has permutation part $w \mapsto \tau_{s, a}(w) := \sigma_s(\sigma_s^{-1}(w) + a)$, so
+\[
+  (U_t X^a U_t^*) M_a^* = Z_t^\pi M_a (Z_t^\pi)^* M_a^* = \diag\Bigl(\omega_p^{t \cdot (\pi^{-1}(w) - \pi^{-1}(\tau_{s, -a}(w)))}\Bigr) \in \cD^{(2)}_p(n).
+\]
+Since $\pi^{-1}(\tau_{s, a}(w)) = \pi^{-1}(\sigma_s(\sigma_s^{-1}(w) + a)) = \pi^{-1}(\sigma_s^{-1}(w) + a) + s$, we obtain $\deg_w(\pi^{-1}(\sigma_s^{-1}(w) + a) - \pi^{-1}(w)) \le 2$ for every $a \in \F_p^n$. Substituting $w = \sigma_s(y)$ ($\deg_y(\sigma_s) \le 2$) turns this into $\Delta_a \pi^{-1}(y) - s$, yielding $\deg_y(\Delta_a \pi^{-1}(y)) \le 4$ for all $a \in \F_p^n$ and hence $\deg_{\F_p}(\pi^{-1}) \le 5$ (and if $0 \in S_{\mathrm{full}}$, then $Z_t^\pi \in \cD^{(3)}_p(n)$ directly forces $\deg_{\F_p}(\pi^{-1}) \le 3$).
+
+(3) If $\Pi \in \cC^{(4)}_p(n)$, then for all $s, t \in \F_p^n$, both $Z_t^\pi P_{\sigma_s} = \Pi (Z^t X^s) \Pi^*$ and $P_{\sigma_s} = \Pi X^s \Pi^*$ lie in $\cC^{(3)}_p(n)$. Hence for every $a \in \F_p^n$,
+\[
+  K_{s, t, a} := \bigl((Z_t^\pi P_{\sigma_s}) X^a (Z_t^\pi P_{\sigma_s})^*\bigr)(P_{\sigma_s} X^a P_{\sigma_s}^*)^*
+  = Z_t^\pi (P_{\sigma_s} X^a P_{\sigma_s}^*) (Z_t^\pi)^* (P_{\sigma_s} X^a P_{\sigma_s}^*)^*
+\]
+belongs to $\cD^{(2)}_p(n) \subset \cC^{(2)}_p(n)$. Since $(Z_t^\pi P_{\sigma_s} \widetilde{D}_s) X^a (Z_t^\pi P_{\sigma_s} \widetilde{D}_s)^* = K_{s, t, a} \cdot (P_{\sigma_s} \widetilde{D}_s) X^a (P_{\sigma_s} \widetilde{D}_s)^*$ and $\cC^{(2)}_p(n)$ is a group, membership $(t, s) \in S_3(\Pi D)$ is independent of $t$.
+\end{proof}
+
+% =============================================================================
+\section{Universal Global Non-Pauli-Generation and Maximal $k$-Block-Diagonal Reduction}
+\label{sec:global-bd}
+% =============================================================================
+
+We now remove \emph{every} structural assumption on $V \in U(p^n)$ and prove a universal reduction valid across all primes $p \ge 2$ and all $n \ge 1$. Define the prime-dependent threshold
+\begin{equation}
+  \tau_2 := \frac{7}{8} = 0.875,
+  \quad
+  \tau_3 := \frac{5}{6} \approx 0.8333,
+  \quad
+  \tau_5 := \frac{11 + \sqrt{17}}{20} \approx 0.7562,
+  \quad
+  \tau_p := \frac{3}{4} = 0.75 \;\; (p \ge 7).
+  \label{eq:tau-p}
+\end{equation}
+
+\begin{theorem}[Universal Non-Pauli-Generation and Maximal $k$-Block-Diagonal Reduction]
+\label{thm:global-bd}
+Let $p \ge 2$ be \textbf{any} prime, $n \ge 1$, and $V \in U(p^n) \setminus \cC^{(4)}_p(n)$ with $A := S_3(V)$ of density $\mu_3(V) = 1 - \eta$. Write $B_h := V W_h V^*$ (Hermitian Paulis for $p = 2$, symmetric order-$p$ Weyl operators for odd $p \ge 3$).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Non-Pauli-Generation (all $\eta \in (0, 1)$):} For every $x \in V_n \setminus A$, set $D_x := A \cap (A - x)$ (density $\ge 1 - 2\eta$) and $G_{D_x} := \langle B_a \cP_n(p) B_a^* / \T : a \in D_x \rangle \le \overline{\cC^{(2)}_p(n)}$. Then
+  \[
+    \overline{\cP}_n(p) \not\le G_{D_x},
+    \qquad
+    R_x := G_{D_x} \cap \overline{\cP}_n(p) \subsetneq V_n,
+    \qquad
+    R_x^\perp \neq \{0\}.
+  \]
+  For every $v_x \in R_x^\perp \setminus \{0\}$ and every $a \in D_x$, $v_x \in I_{B_a} \subseteq I_{B_a}^\perp = K_{B_a^*}$, so there exist $w_a \in V_n$ and $\alpha_a \in \T$ such that, setting $Q_x := V^* W_{v_x} V$,
+  \begin{equation}
+    B_a^* W_{v_x} B_a = \alpha_a W_{w_a}
+    \quad \Longleftrightarrow \quad
+    W_a^* Q_x W_a = \alpha_a V^* W_{w_a} V
+    \qquad (\forall a \in D_x).
+    \label{eq:Qx-orbit}
+  \end{equation}
+  \item \textbf{Flat-Spectrum Commutative Isotropic Algebra ($\mu_3(V) > \max\bigl(\tfrac{3}{4}, \tfrac{2p+1}{3p}\bigr)$):} Let $H := Z(Q_x) := \{h \in V_n : W_h^* Q_x W_h \in \T Q_x\}$ and $r := \dim(H^\perp) = 2n - \dim(H)$. Then:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item $\supp(\widehat{Q}_x) = u_0 + H^\perp$ with constant Fourier modulus $|\widehat{Q}_x(u)| = p^{-r/2}$ on $u_0 + H^\perp$;
+    \item setting $S_w := \{w_a : a \in D_x\}$ and $W := \spn_{\F_p}(S_w - S_w)$, we have $|W| = p^r$ and $V^* \spn_{\C}\{W_w : w \in W\} V = \spn_{\C}\{W_u : u \in H^\perp\} =: \cA$;
+    \item \emph{both $H^\perp$ and $W$ are isotropic} ($r \le n$, $u_0 \in H$), so $\cA$ is a commutative $p^r$-dimensional subalgebra of $M_{p^n}(\C)$ (Clifford-conjugate to diagonal matrices on $r$ qudits) commuting with $Q_x$.
+  \end{itemize}
+  \item \textbf{Global Non-Trivial Pauli-Invariance \& Maximal $k$-Block-Diagonal Normal Form ($\mu_3(V) > \tau_p$):} Whenever $\mu_3(V) > \tau_p$, every $W_g$ ($g \in V_n$) normalizes the finite group $\cG := \{V^* W_w V : w \in W\}/\T$, inducing a linear $p$-group action $g \mapsto \psi_g \in \GL(W)$. By the $p$-Group Fixed-Point Theorem,
+  \begin{equation}
+    S_1(V) := \bigl\{u \in V_n : V W_u V^* \in \T \cP_n(p)\bigr\} \neq \{0\}.
+    \label{eq:S1-nonempty}
+  \end{equation}
+  Factoring out every symplectic pair in $S_1(V)$ (producing $V \sim_C I \otimes V'$ with \emph{zero loss} in $\mu_3(V)$) and conjugating left and right by Cliffords unconditionally reduces $V$ to a \textbf{maximal $k$-block-diagonal normal form}:
+  \begin{equation}
+    V = \bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes V_z \qquad (1 \le k \le n - 1),
+    \qquad
+    S_1(V) = \spn\{Z_0, \dots, Z_{k-1}\},
+    \label{eq:max-bd}
+  \end{equation}
+  where $k = n$ is impossible (diagonal gates obey $\mu_3 \le 1/p < \tau_p$), and every block ratio satisfies $V_{z+a} V_z^* \in \cP^{(3),2}_p(n - k)$ for all $z, a \in \F_p^k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1).} For every $a \in D_x$, $a + x \in A$, so $B_x(B_a \overline{\cP}_n(p) B_a^*)B_x^* = B_{a+x}\overline{\cP}_n(p) B_{a+x}^* \le \overline{\cC^{(2)}_p(n)}$. Since $\overline{\cC^{(2)}_p(n)}$ is a group, $B_x G_{D_x} B_x^* \le \overline{\cC^{(2)}_p(n)}$. If $\overline{\cP}_n(p) \le G_{D_x}$, then $B_x \overline{\cP}_n(p) B_x^* \le \overline{\cC^{(2)}_p(n)}$, whence $B_x \in \cC^{(3)}_p(n)$, contradicting $x \notin A$. Thus $R_x \subsetneq V_n$ and $R_x^\perp \neq \{0\}$. Now pick any $v_x \in R_x^\perp \setminus \{0\}$ and any $a \in D_x$. Because $B_a$ is inverse-closed in $\cC^{(3)}_p(n)$ ($B_a^* = B_a$ for $p = 2$, and $\cC^{(3)}_p(n)$ is inverse-closed for odd $p \ge 3$ by~\cite[Thm.~5.6]{Aft26}), Theorem~\ref{thm:struct}(1)--(3) gives $K_{B_a^*} = (B_a \cP_n(p) B_a^* \cap \cP_n(p))/\T \subseteq R_x \subseteq v_x^\perp$. Taking symplectic complements yields $v_x \in R_x^\perp \subseteq K_{B_a^*}^\perp = I_{B_a} \subseteq I_{B_a}^\perp = K_{B_a^*}$. Therefore $B_a^* W_{v_x} B_a = \alpha_a W_{w_a}$ for some $w_a \in V_n$ and $\alpha_a \in \T$; conjugating by $V^*$ yields~\eqref{eq:Qx-orbit}.
+
+\emph{Proof of (2).} Because $\mu_3(V) > 3/4$, $|D_x| \ge (1 - 2\eta)p^{2n} > \frac{1}{2} p^{2n}$, so $D_x - D_x = V_n$. Writing any $h \in V_n$ as $h = a - b$ ($a, b \in D_x$) and invoking~\eqref{eq:Qx-orbit},
+\[
+  \Bigl|\frac{1}{p^n}\Tr\bigl(Q_x^* W_h^* Q_x W_h\bigr)\Bigr|
+  = \Bigl|\frac{1}{p^n}\Tr\bigl((W_b^* Q_x W_b)^*(W_a^* Q_x W_a)\bigr)\Bigr|
+  = \Bigl|\frac{1}{p^n}\Tr\bigl(W_{w_b}^* W_{w_a}\bigr)\Bigr|
+  = \mathbf{1}_{w_a = w_b} \in \{0, 1\}.
+\]
+In particular, $w_a = w_b \iff a - b \in H := Z(Q_x)$. Expanding $Q_x = \sum_{u \in V_n} \widehat{Q}_x(u) W_u$, the autocorrelation function $g(h) := p^{-n}\Tr(Q_x^* W_h^* Q_x W_h) = \sum_u |\widehat{Q}_x(u)|^2 \omega_p^{-[h, u]}$ obeys $|g(h)| = \mathbf{1}_{h \in H}$. By the equality case of the triangle inequality (since $\sum_u |\widehat{Q}_x(u)|^2 = 1$), picking any $u_0 \in \supp(\widehat{Q}_x)$ gives $g(h) = \mathbf{1}_{h \in H}\,\omega_p^{-[h, u_0]}$ for all $h \in V_n$. Symplectic Fourier inversion yields $|\widehat{Q}_x(u)|^2 = p^{-r} \mathbf{1}_{u \in u_0 + H^\perp}$, so $Q_x \in W_{u_0} \cA$ where $\cA := \spn_{\C}\{W_u : u \in H^\perp\}$ has $\dim_{\C}(\cA) = p^r$.
+
+Next, for all $a, b \in D_x$,~\eqref{eq:Qx-orbit} gives $V^* W_{w_a - w_b} V \propto (W_a^* Q_x W_a)(W_b^* Q_x W_b)^* \in (W_{u_0} \cA)(\cA W_{u_0}^*) = \cA$ (as $W_{u_0}$ normalizes $\cA$). Since $\cA$ is closed under multiplication, $V^* W_w V \in \cA$ for every $w \in W := \spn_{\F_p}(S_w - S_w)$, whence orthogonality gives $|W| \le \dim_{\C}(\cA) = p^r$. Conversely, $w_a = w_b \iff a - b \in H$ means $|S_w| = |D_x/H| \ge (1 - 2\eta)p^r > \frac{1}{2} p^r \ge p^{r-1}$, forcing $|W| = p^r$ and $\cA = V^* \spn_{\C}\{W_w : w \in W\} V$.
+
+To prove isotropy, set $D_x^{\mathrm{sym}} := D_x \cap (-D_x)$. For $p = 2$, $D_x^{\mathrm{sym}} = D_x$ has density $\ge 1 - 2\eta$; for odd $p \ge 3$, inverse-closure of $\cC^{(3)}_p(n)$ (\cite[Thm.~5.6]{Aft26}) ensures $-A = A$, so $D_x^{\mathrm{sym}} = A \cap (A - x) \cap (A + x)$ has density $\ge 1 - 3\eta$. For every $a \in D_x^{\mathrm{sym}}$, $-a \in D_x$, so $W_{w_a} = \alpha_a^{-1} B_a^* W_{v_x} B_a \propto B_{-a} W_{v_x} B_{-a}^* \in G_{D_x} \cap \cP_n(p)$, hence $w_a \in R_x \subseteq v_x^\perp$. Fixing $a_0 \in D_x^{\mathrm{sym}}$, the subspace $W \cap v_x^\perp$ contains $\{w_a - w_{a_0} : a \in D_x^{\mathrm{sym}}\}$ of cardinality $\ge |D_x^{\mathrm{sym}}| / |H| \ge (1 - 3\eta)p^r > p^{r-1}$ (using $\eta < \frac{p-1}{3p}$, i.e.\ $\mu_3 > \frac{2p+1}{3p}$, for odd $p$, and $\mu_3 > 3/4$ for $p = 2$), forcing $W \subseteq v_x^\perp$. Therefore $Q_x = V^* W_{v_x} V$ commutes with $\cA = V^*\spn_{\C}\{W_w : w \in W\}V = \spn_{\C}\{W_u : u \in H^\perp\}$. Writing $Q_x = \sum_{u \in H^\perp} c_u W_{u_0 + u}$ with every $|c_u| = p^{-r/2} > 0$, the identity $W_{u'} Q_x W_{u'}^* = Q_x$ for all $u' \in H^\perp$ forces $[u', u_0 + u] = 0$ for all $u, u' \in H^\perp$, giving $u_0 \in H$ and $[u', u] = 0$ for all $u, u' \in H^\perp$. Hence $H^\perp$ is isotropic ($r \le n$), and because $\cA$ is commutative, $W$ is isotropic as well.
+
+\emph{Proof of (3).} If $r = 0$, then $Q_x \in \T W_{u_0}$ with $u_0 \neq 0$, giving $u_0 \in S_1(V) \setminus \{0\}$. Assume $r \ge 1$, and define the normalizer subgroup $N(\cG) := \{g \in V_n : W_g^* \cG W_g = \cG\} \le V_n$. Take any $g \in V_n$ such that $|D_x \cap (D_x - g)| > p^{2n - 1}$. Then $S_w^{(g)} := \{w_a : a \in D_x \cap (D_x - g)\}$ has cardinality $\ge |D_x \cap (D_x - g)|/|H| > p^{r - 1}$, so $S_w^{(g)} - S_w^{(g)}$ spans $W$. For any $a, b \in D_x \cap (D_x - g)$ and $w = w_a - w_b$, conjugating $V^* W_w V \propto (W_a^* Q_x W_a)(W_b^* Q_x W_b)^*$ by $W_g$ cancels the phase of $W_a W_g \propto W_{a+g}$ against its complex conjugate, leaving
+\[
+  W_g^* (V^* W_w V) W_g \propto (W_{a+g}^* Q_x W_{a+g})(W_{b+g}^* Q_x W_{b+g})^* \propto V^* W_{w_{a+g} - w_{b+g}} V \in \T \cG.
+\]
+Since $X \mapsto W_g^* X W_g$ is an algebra automorphism, $g \in N(\cG)$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item For $p = 2$ ($\eta < 1/8$): $|D_x \cap (D_x - g)| \ge (1 - 4\eta)2^{2n} > \frac{1}{2} 2^{2n}$ holds for \emph{every} $g \in V_n$, so $N(\cG) = V_n$.
+  \item For odd $p \ge 3$: set $\alpha := |D_x|/p^{2n} \ge 1 - 2\eta$ and $\beta := \Pr_g[|D_x \cap (D_x - g)| > p^{2n-1}]$. Since $\E_g[|D_x \cap (D_x - g)|/p^{2n}] = \alpha^2$ and every term is bounded by $\alpha$, we have $\alpha^2 \le \beta \alpha + (1 - \beta)/p$, which gives $\beta > 1/p$ whenever $p \alpha^2 - \alpha - (p - 1)/p > 0$, i.e.\ $\alpha > \frac{1 + \sqrt{4p - 3}}{2p}$. Together with $\alpha > 1/2$ and the isotropy threshold $\frac{2p+1}{3p}$, this translates to $\mu_3(V) > \tau_p$ in~\eqref{eq:tau-p} ($\tau_3 = 5/6$, $\tau_5 = \frac{11 + \sqrt{17}}{20}$, $\tau_p = 3/4$ for $p \ge 7$). Since $N(\cG)$ is a subgroup of density $\ge \beta > 1/p$, we obtain $N(\cG) = V_n$!
+\end{itemize}
+Thus $V_n$ acts linearly on $W \cong \F_p^r$ via $W_g^*(V^* W_w V)W_g = \theta(g, w)\, V^* W_{\psi_g(w)} V$. Because $V_n$ is a finite $p$-group acting on the $p$-element set $W$ ($|W| = p^r$) fixing $0 \in W$, the orbit-stabilizer theorem gives $|W^{V_n}| \equiv |W| \equiv 0 \pmod p$, producing a nonzero fixed point $w^* \in W \setminus \{0\}$ with $\psi_g(w^*) = w^*$ for all $g \in V_n$. Then $W_g^*(V^* W_{w^*} V) W_g = \theta(g, w^*)(V^* W_{w^*} V)$ for all $g \in V_n$; since $g \mapsto \theta(g, w^*)$ is a character $\omega_p^{-[g, u^*]}$ of $V_n$, Schur's lemma forces $V^* W_{w^*} V \in \T W_{u^*}$ ($u^* \neq 0$), so $u^* \in S_1(V) \setminus \{0\}$.
+
+Finally, if $S_1(V)$ contains a symplectic pair $(X_0, Z_0)$, left/right Clifford conjugation maps $V \sim_C I_0 \otimes V'$ with $V' \in U(p^{n-1}) \setminus \cC^{(4)}_p(n - 1)$ and $\mu_3(V') = \mu_3(V)$ (zero density loss). Repeating until $S_1(V)$ contains no symplectic pairs leaves $S_1(V)$ isotropic of dimension $k \ge 1$; left/right Clifford conjugation sets $S_1(V) = \spn\{Z_0, \dots, Z_{k-1}\}$ with $V Z_j V^* = Z_j$, forcing $V = \bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes V_z$. If $k = n$, then $V$ is diagonal, contradicting $\mu_3(V) > \tau_p > 1/p$ (Theorem~\ref{thm:four-families}(1)); thus $1 \le k \le n - 1$. Writing $\mu(a) := \Pr_{h'}[(0, a; h') \in A]$, $\E_a[\mu(a)] = \mu_3(V) > 3/4$ implies $G := \{a \in \F_p^k : \mu(a) > 1/2\}$ has $|G| > \frac{1}{2} p^k$, so $G - G = \F_p^k$. For any $a = a_2 - a_1$ ($a_1, a_2 \in G$), choosing $h' \in V_{n-k}$ valid for both $a_1$ and $a_2$ makes both $\bigoplus_z |z\rangle\langle z| \otimes (V_{z+a_j} W_{h'} V_z^*)$ belong to $\cC^{(3)}_p(n)$. Since conjugating $I_k \otimes W_g$ ($g \in V_{n-k}$) shows every individual block of a block-diagonal gate in $\cC^{(2)}_p(n)$ (resp.\ $\cC^{(3)}_p(n)$) lies in $\cC^{(2)}_p(n - k)$ (resp.\ $\cC^{(3)}_p(n - k)$), we obtain $M_z(a_j, h') := V_{z+a_j} W_{h'} V_z^* \in \cC^{(3)}_p(n - k)$ for every $z \in \F_p^k$. Multiplying $M_z(a_2, h') M_z(a_1, h')^* = V_{z+a_2} V_{z+a_1}^*$ and shifting $z \mapsto z - a_1$ proves $V_{z+a} V_z^* \in \cP^{(3),2}_p(n - k)$ for all $z, a \in \F_p^k$.
+\end{proof}
+
+Consistent with Theorem~\ref{thm:global-bd}, \emph{every} known high-density non-$\cC^{(4)}$ witness across all primes (namely $V_{\mathrm{tiny}}$, $V_{\mathrm{3q,new}}$, $V_5$, and $V^{(3)}$ at $p = 2$, and $V_{5/9}$ and $V_p^{(7)}$ at odd $p \ge 3$) has $S_1(V) \neq \{0\}$ and realizes the maximal $k$-block-diagonal form~\eqref{eq:max-bd}. One might naturally hope to close the general $k$-block-diagonal case by induction on $n$, applying an inductive hypothesis to a single block $V_0$ or block pair $(V_1, V_0)$. The following proposition proves that naive bi-unitary single-block induction fails even at $100\%$ density:
+
+\begin{proposition}[Exact Bi-Unitary Induction Obstruction ($729/729$)]
+\label{prop:biunitary}
+There exist $3$-qutrit unitaries $V_1 \in \cC^{(3)}_3(3)$ and $V_0 \in U(27) \setminus \cC^{(4)}_3(3)$ such that $V_1 W_h V_0^* \in \cC^{(3)}_3(3)$ for \emph{all} $729/729$ Paulis $h \in \F_3^6$ (density $100\%$). Explicitly, take $V_1 := D_1^* = \diag(\omega_3^{-x_0^2 x_1}) \in \cD^{(3)}_3(3)$ and $V_0 := V_{5/9}^* = F_3^{\otimes 3} (T_{3,1}^* \diag(\omega_3^{-x_0 x_2^2})) (F_3^{\otimes 3})^* D_1^* \notin \cC^{(4)}_3(3)$.
+\end{proposition}
+
+\begin{proof}
+For every $h \in \F_3^6$, substituting $V_1 = D_1^*$ and $V_0^* = V_{5/9} = D_1 U_2$ gives
+\[
+  V_1 W_h V_0^* = D_1^* W_h D_1 U_2 = \bigl(D_1^* W_h (D_1^*)^*\bigr)\cdot U_2 \in \cC^{(2)}_3(3) \cdot \cC^{(3)}_3(3) = \cC^{(3)}_3(3),
+\]
+because $D_1^* \in \cC^{(3)}_3(3) \implies D_1^* W_h (D_1^*)^* \in \cC^{(2)}_3(3)$ and $U_2 = F_3^{\otimes 3}(T_{3,1}\diag(\omega_3^{x_0 x_2^2}))(F_3^{\otimes 3})^* \in \cC^{(3)}_3(3)$ is closed under left Clifford multiplication! Yet $V_0 = V_{5/9}^* \notin \cC^{(4)}_3(3)$ (with $\mu_3(V_0) = 243/729 = 1/3$ by Theorem~\ref{thm:witnesses}(a)).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_block_diagonal_landscape.pdf}
+  \caption{\textbf{Complete reduction pipeline for the $99\%$ $P^5$ Inverse Conjecture.} Theorem~\ref{thm:bypass}(b) bypasses Obstacle~2 ($\cP^{(3),6}$) unconditionally; Theorem~\ref{thm:equiv} equates the $99\%$ $P^5$ Inverse Conjecture to $\mu_3^*(d) < 1$; Theorem~\ref{thm:global-bd} forces every high-density unitary ($\mu_3 > \tau_p$) into maximal $k$-block-diagonal normal form $V = \bigoplus_z |z\rangle\langle z| \otimes V_z$ ($V_{z+a} V_z^* \in \cP^{(3),2}_p(n-k)$). Theorem~\ref{thm:four-families} closes four major non-group families unconditionally (including $100\%$ of arbitrary $k$-block-Clifford unitaries $\cF_2(k, m)$ for odd $p \ge 3$), isolating the exact remaining frontier: coupled $\cP^{(3),2}$-blocks.}
+  \label{fig:pipeline}
+\end{figure}
+
+% =============================================================================
+\section{Computational Evidence, CUDA GPU Sweeps, and Formal Verification}
+\label{sec:verify}
+% =============================================================================
+
+\subsection{Massive Algebraic Sweeps and Unconstrained CUDA Tesla T4 GPU Optimization}
+
+To probe the global ceiling $\mu_3^*(d)$ beyond structured ansatzes, we combined extensive exact algebraic and symplectic sweeps ($>90{,}000$ constructions across qubits $n = 1..18$ and qutrits $n = 1..11$) with unconstrained continuous PyTorch CUDA optimization on a Tesla T4 GPU over $U(8), U(16), U(32), U(64)$ (qubits) and $U(9), U(27)$ (qutrits), maximizing a smooth surrogate of $\mu_3(V)$ followed by FP64 polishing and full-Pauli verification. Key findings (Table~\ref{tab:gpu-census}; complete audit data in \texttt{results/\allowbreak audit\_results.json}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Qubit phase-transition vacuum on $(3/4, 1)$:} Across $86{,}500$ exact symplectic $\ctrl_0(C)\cdot D_3$ trials ($n = 4..7$), $1{,}939$ hit $\mu_3 = 3/4$, $4{,}943$ landed in $\cC^{(4)}_2$ ($\mu_3 = 1$), and \textbf{zero} fell in $(3/4, 1)$. Likewise, unconstrained T4 GPU optimization on $U(8)$ ($256$ trajectories; discovering $V_{\mathrm{tiny}}$ at $48/64 = 3/4$), $U(16)$ ($96$ trajectories including $32$ seeded directly at $V_{\mathrm{tiny}} \otimes I$ and $V_{\mathrm{3q,new}} \otimes I$), $U(32)$ ($32$ trajectories), and $U(64)$ ($8$ trajectories seeded directly at $V^{(3)}$) found \textbf{zero} unitaries in $(3/4, 1)$. Across $1{,}270{,}188$ $4$-cubes on $1$-control qubit gates, $0$ violated $(\star_4)$ (confirming Theorem~\ref{thm:four-families}(2)), while $5{,}797$ $3$-cubes violated $(\star_3)$.
+  \item \textbf{Qutrit and odd-prime ceiling evidence:} Unconstrained GPU optimization on $U(9)$ ($192$ trajectories: $20/20$ top non-$\cC^{(4)}$ hits capped at exact $27/81 = 1/3$) and $U(27)$ ($32$ trajectories) never escaped $1/3$, underscoring the delicacy of the algebraic syzygy behind $V_{5/9}$ ($\mu_3 = 5/9$, discovered analytically via Corollary~\ref{cor:xshear}). High-$k$ multi-control generalizations of $V_{5/9}$ exhibit monotone decay ($k=1$: $5/9 \approx 0.5556$; $k=2$ quadratic control: $11/27 \approx 0.4074$; $k=2$ cubic control: $1/9$).
+  \item \textbf{Zero $n$-decay in $\cP^{(3),m}$ separation:} Across exhaustive $n = 1$ checks ($d = 2$: $m = 1, 2, 3$ min $\operatorname{dist}_2 = 2\sin(\pi/16) \approx 0.390181$, $m = 4$: $1 - 1/\sqrt{2} \approx 0.292893$, $m = 6$: $0.200389$; $d = 3$: $m = 1, 2$: $0.558517$) and multi-million meet-in-the-middle GPU/FP64 sweeps up to $n = 9$ qubits ($N = 512$, including $n = 7$ non-semi-Clifford gates) and $n = 4$ qutrits ($N = 81$), $\min \operatorname{dist}_2(U, \T I)$ shows zero $n$-decay (all $n \ge 2$ qubit hits $\ge 0.292893$; all qutrit hits $\ge 0.558517$, Figure~\ref{fig:sep-wire}(a)).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcllc@{}}
+\toprule
+\textbf{Family / Experiment} & $p$ & \textbf{Scale / Trials} & \textbf{Max $\mu_3 < 1$} & \textbf{Above $\mu_{\max}$} \\
+\midrule
+$\ctrl_0(C)\cdot D_3$ symplectic ($n = 4..7$) & $2$ & $86{,}500$ ($4{,}943 \in \cC^{(4)}$) & $3/4$ ($1{,}939$ hits) & $0$ \\
+Tesla T4 GPU $U(8)$ (unconstr.\ + FP64) & $2$ & $256 \times 300$ steps & $48/64 = 3/4$ ($V_{\mathrm{tiny}}$) & $0$ \\
+Tesla T4 GPU $U(16)$ (incl.\ seeded) & $2$ & $96$ traj.\ (full-$256$) & $192/256 = 3/4$ & $0$ \\
+Tesla T4 GPU $U(32), U(64)$ (seeded $V^{(3)}$) & $2$ & $40$ traj.\ (full-$4096$) & $3072/4096 = 3/4$ & $0$ \\
+Free-$C$ $2$-ctrl \& $3$-/$4$-ctrl Sylow-$2$ & $2$ & $62{,}002$ trials & $3/4$ ($493$ hits; $V_5$) & $0$ \\
+Tesla T4 GPU $U(9), U(27)$ (unconstr.) & $3$ & $224$ traj.\ (full eval) & $27/81 = 1/3$ & $0$ ($>1/3$) \\
+Algebraic $\cP^{(3),2}_p$ ($V_{5/9}, V_p^{(7)}$) & $3..13$ & Exact full Pauli / sym. & $\frac{2p-1}{p^2}$ ($5/9$ at $3$) & $0$ ($>\frac{2p-1}{p^2}$) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Empirical density census across exact algebraic sweeps and unconstrained CUDA Tesla T4 GPU optimization.} Across all tested qubit and odd-prime families, no non-$\cC^{(4)}$ unitary exceeds the conjectured sharp ceilings $\mu_3^*(2) = 3/4$ and $\mu_3^*(p) = (2p-1)/p^2$ ($p \ge 3$).}
+\label{tab:gpu-census}
+\end{table}
+
+\subsection{Two-Tier Formal Verification Inventory}
+\label{sec:tiers}
+
+We explicitly separate the two complementary formal verification tiers shipped in the repository:
+
+\paragraph{Tier~A --- Standalone Lean~4 (\texttt{v4.33.1}) Kernel-Checked Certificates (\texttt{lean/}, $63$ Master Theorems).}
+All four Lean~4 modules in \texttt{lean/} ($9{,}598$~LoC total, cold build time $35.3\,\mathrm{s}$ under standalone \texttt{leanprover/\allowbreak lean4:v4.33.1}) compile with zero external dependencies (zero Mathlib), zero warnings, \emph{zero custom axioms}, zero \texttt{sorry} or \texttt{admit}, and zero \texttt{native\_decide} (\texttt{Lean.ofReduceBool}, \texttt{Lean.ofReduceNat}, and \texttt{Lean.trustCompiler} absent). Every one of the $63$ master theorems is \texttt{\#check}ed and audited via \texttt{\#print axioms} in \texttt{lean/\allowbreak MainTheorems.lean}: $10/63$ theorems depend on \emph{no axioms whatsoever}, while the remaining $53/63$ depend solely on standard Lean~4 core axioms ($6$ on \texttt{propext}; $12$ on \texttt{propext}, \texttt{Quot.sound}; and $35$ on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Table~\ref{tab:lean} gives the exact module-by-module inventory.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}c>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Lean~4 Module} & \textbf{Thms} & \textbf{Kernel-Checked Mathematical Content} & \textbf{\texttt{\#print axioms} Audit} \\
+\midrule
+\texttt{AlgebraCores.lean} ($2{,}378$~LoC, $1.9\,\mathrm{s}$) & $30$ & Prop.~\ref{prop:non-adjoint} non-adjoint identity \& Thm.~\ref{thm:bypass}(a) Leibniz; Thm.~\ref{thm:bypass}(b) $4$-translate pivots \& $4$-fold cocycle cancellation; Thm.~\ref{thm:odd-struct}(4) $4$-line Degree-$2$ Collapse ($\forall p \ge 3$); Thm.~\ref{thm:four-families}(2) $1$-ctrl qubit quadratic collapse; Thm.~\ref{thm:wire-refute}(5) symplectic parity; Lemma~\ref{lem:discrete-deriv} $\Delta^D$ zero-set bound; Thm.~\ref{thm:wire-refute}(4) $p^{r+1}-(p-1)$ count; Thm.~\ref{thm:witnesses}(b) $V_p^{(7)}$ rank-$1$ syzygy over $\Z$, $14/14$ gens, $(2p-1)/p^2$ count & $8$ none; $6$ \texttt{propext}; $9$ \texttt{propext}, \texttt{Quot.sound}; $7$ std.\ core \\
+\texttt{WitnessQubits.lean} ($2{,}793$~LoC, $13.9\,\mathrm{s}$) & $14$ & Exact $8\times 8$ $\Z[\zeta_8][1/2]$ certificates for $V_{\mathrm{tiny}}$ and $V_{\mathrm{3q,new}}$: unitarity, $6/6$ generators $\in \cC^{(3)}_2(3)$, exact $64$-Pauli iff \& $48/64 = 3/4$ count, escape from $\cC^{(\infty)}_2(3)$, lift to any injective $*$-ring extension (incl.\ $\C$) & $2$ none; $2$ \texttt{propext}, \texttt{Quot.sound}; $10$ std.\ core \\
+\texttt{WitnessQutrits.lean} ($4{,}196$~LoC, $19.2\,\mathrm{s}$) & $19$ & Exact $27\times 27$ $\Z[\omega_9][1/3]$ certificates: $3$-qutrit $(\mathcal{L}_3)$ wire-collision pair $(W, U)$ ($W^3=U^3=I, WU=UW, W,U,W^*U \in \cC^{(3)}_3, WU \notin \cC^{(3)}_3$); minimal $3$-qutrit $V_{5/9}$ (unitarity, $6/6$ gens, exact $729$-Pauli iff $b_1=0 \lor b_2=0$, $405/729 = 5/9$, failing $Z_1^{b_1} Z_2^{b_2}$, adjoint asymmetry $V_{5/9}^* X_0 V_{5/9} \notin \cC^{(3)}_3$, $*$-ring lift) & $1$ \texttt{propext}, \texttt{Quot.sound}; $18$ std.\ core \\
+\texttt{MainTheorems.lean} ($231$~LoC, $0.3\,\mathrm{s}$) & $63/63$ & Master \texttt{\#check} and \texttt{\#print axioms} registry importing all $3$ modules (100\% $1$-to-$1$ audit) & Zero custom/banned axioms ($10$ none, $53$ std.\ core) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Tier~A standalone Lean~4 (\texttt{v4.33.1}, zero Mathlib) formal verification inventory.} Total cold compile time $35.3\,\mathrm{s}$ across $9{,}598$~LoC; ``std.\ core'' denotes \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{Tier~B --- Deterministic Exact Symbolic and FP64 Python Audit (\texttt{scripts/verify\_all.py}).}
+All full analytic proofs in Sections~\ref{sec:prelim}--\ref{sec:global-bd} are accompanied by a self-contained, zero-download deterministic verification suite (\texttt{scripts/verify\_all.py}, completing in $\approx 46\,\mathrm{s}$ and writing structured machine-readable evidence to \texttt{results/audit\_results.json}) that independently recomputes every witness, algebraic identity, and separation constant from scratch:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{Qubit $\mu_3 = 3/4$ witnesses and $S_1(V)$:} Exact full-Pauli verification of $V_{\mathrm{tiny}}$ ($48/64$, $6/6$ generators, $S_1 = \langle Z_0\rangle$, unitarity err $2.2\times 10^{-16}$), $V_{\mathrm{3q,new}}$ ($48/64$, $6/6$ generators, symplectic orders $(2,4,4,6)$, $2$-cycle overlap $1 - 2.2\times 10^{-15}$, $S_1 = \langle Z_0\rangle$), $V_5$ ($32\times 32$ monomial Sylow-$2$, $768/1024 = 3/4$, $S_1 = \langle Z_0, Z_1, Z_2\rangle$), and $V^{(3)} \in O(64)$ ($3072/4096 = 3/4$, orthogonality err $3.3\times 10^{-16}$, $S_1 = \langle Z_0, Z_1, Y^{\otimes 4}\rangle$).
+  \item \emph{Odd-prime $k = 3$ witnesses and exact $P^5$ norm:} Exhaustive $27\times 27$ verification of $V_{5/9}$ ($405/729 = 5/9$, $6/6$ generators, adjoint $243/729 = 1/3$, $\cC^{(5)}_3(3)$ across all $12$ failing $b$-slices $\times 729$, GSC via $L = \langle Z_0, X_1, X_2\rangle$, isotropic $S_1 = \langle X_2\rangle$, and exact rational $\|V_{5/9}\|_{P^5}^{32} = 569/729 \implies \|V_{5/9}\|_{P^5} = 0.9922863634$), plus exact symbolic $\Z$ and $\F_p$ verification of $V_p^{(7)}$ for $p \in \{3, 5, 7, 11, 13\}$ ($L_1 = L_2 = 0$, sole obstruction $4 b_z b_w$, $\mu_3 = 5/9, 9/25, 13/49, 21/121, 25/169$, $14/14$ generators pass).
+  \item \emph{Local-closure refutations, bi-unitary obstruction, Weil $S$-cancellation, and separation:} Exact verification of $3$-qutrit $(\mathcal{L}_3)$ ($27\times 27$, commutator err $2.6\times 10^{-16}$), $4$-qutrit Lemma~A / $(\star_3)$ ($81\times 81$, $7/8$ on $\{0,1\}^3$, $21/27$ on $\F_3^3$), $7$-qubit $V_7$ ($128\times 128$, $7/8$ on subgroup, global $8704/16384 = 17/32 = 0.53125$), $p = 5$ simultaneously monomial Lemma~A and square-closure refutation ($125\times 125$, order-$5$ err $1.2\times 10^{-15}$), the $729/729$ bi-unitary obstruction ($V_1 = D_1^*, V_0 = V_{5/9}^*$), exact Weil $\SL(2, \F_3)$ homomorphism ($576/576$ pairs, max err $2.29\times 10^{-15}$) and $500$-trial $S$-cancellation~\eqref{eq:weil-Scancel} (max err $2.67\times 10^{-15}$), plus exhaustive $n = 1$ separation ($d = 2$: $|\cC^{(3)}/\T| = 96$, $|\cP^{(3),3}/\T| = 528$; $d = 3$: $|\cC^{(3)}_3/\T| = 1{,}944$) and ingestion of all local census and CUDA Tesla T4 GPU sweep summaries driving Figures~\ref{fig:density-landscape}--\ref{fig:pipeline}.
+\end{itemize}
+
+% =============================================================================
+\section{Open Problems and Sharp Remaining Frontier}
+\label{sec:open}
+% =============================================================================
+
+Having unconditionally bypassed Obstacle~2 ($\cP^{(3),6}$) across all primes (Theorems~\ref{thm:sep-pk}--\ref{thm:bypass}), proved Exact Equivalence to $\mu_3^*(d) < 1$ (Theorem~\ref{thm:equiv}), universally refuted all isolated finite-cube closure axioms (Theorem~\ref{thm:wire-refute}), resolved the $k = 3$ base case of De Silva's conjecture for every odd prime (Theorem~\ref{thm:witnesses}), closed four major non-group families including $100\%$ of arbitrary $k$-block-Clifford unitaries in odd prime dimension (Theorem~\ref{thm:four-families}), and reduced arbitrary high-density unitaries for every prime $p \ge 2$ to maximal $k$-block-diagonal normal form (Theorem~\ref{thm:global-bd}), two crisp open problems remain:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Open Problem~1 (Coupled $\cP^{(3),2}$-Block Extension of Theorem~\ref{thm:four-families}(4)):} Extend Theorem~\ref{thm:four-families}(4) from $k$-block-Clifford unitaries ($V_z \in \cC^{(2)}_p(m)$) to arbitrary maximal $k$-block-diagonal unitaries $V = \bigoplus_{z \in \F_p^k} |z\rangle\langle z| \otimes V_z$ satisfying $V_{z+a} V_z^* \in \cP^{(3),2}_p(n-k)$ (Theorem~\ref{thm:global-bd}(3)), and close the $\mu_8$ projective Weil $2$-cocycle for $p = 2$. By Proposition~\ref{prop:biunitary}, this cannot proceed via naive single-block induction and must directly bound the coupled $(S_z, q_z, T_{V_0})$ discrete-derivative degrees. By Theorems~\ref{thm:bypass}, \ref{thm:equiv}, and~\ref{thm:global-bd}, solving Open Problem~1 would unconditionally prove the $99\%$ $P^5$ Inverse Conjecture and deliver an $O(1/\varepsilon)$-query tolerant $\cC^{(4)}_p$ tester.
+  \item \textbf{Open Problem~2 (Exact Global Ceilings $\mu_3^*(d)$):} Prove (or refute) the sharp conjectured global ceilings
+  \[
+    \mu_3^*(2) = \frac{3}{4},
+    \qquad
+    \mu_3^*(p) = \frac{2p - 1}{p^2} \quad (\forall\ \text{odd prime } p \ge 3),
+  \]
+  matching all theoretical bounds, exact algebraic witnesses ($V_{\mathrm{tiny}}, V_{\mathrm{3q,new}}, V_5, V^{(3)}$ for $p = 2$; $V_{5/9}, V_p^{(7)}$ for odd $p \ge 3$), and unconstrained CUDA Tesla T4 GPU optimization.
+\end{enumerate}
+
+{\small
+\bibliographystyle{plainurl}
+\bibliography{refs}
+}
+
+\end{document}

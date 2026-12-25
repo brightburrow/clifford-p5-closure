@@ -1,0 +1,2010 @@
+{
+  "results": [
+    {
+      "category": "counterexample",
+      "name": "V_3q (3q, U(8))",
+      "d": 2,
+      "n": 3,
+      "passed": 40,
+      "total": 64,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 40,
+        "bad": 24,
+        "total": 64,
+        "density": 0.625,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_3q otimes I (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false
+    },
+    {
+      "category": "counterexample",
+      "name": "V_4q_3gate (4q, O(16))",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 160,
+        "bad": 96,
+        "total": 256,
+        "density": 0.625,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_4q_suite1 (4q, O(16))",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_p2 (4q, Thm1 p=2)",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 160,
+        "bad": 96,
+        "total": 256,
+        "density": 0.625,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "U_dSL (5q, C_5\\C_4 non-GSC)",
+      "d": 2,
+      "n": 5,
+      "passed": 512,
+      "total": 1024,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 512,
+        "bad": 512,
+        "total": 1024,
+        "density": 0.5,
+        "stabilizer_size": 512,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "U_dSL^dag (5q, not in C_inf)",
+      "d": 2,
+      "n": 5,
+      "passed": 512,
+      "total": 1024,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 512,
+        "bad": 512,
+        "total": 1024,
+        "density": 0.5,
+        "stabilizer_size": 512,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V^(3) (6q, O(64) in C_5\\C_4)",
+      "d": 2,
+      "n": 6,
+      "passed": 3072,
+      "total": 4096,
+      "mu3": 0.75,
+      "in_C4": false,
+      "structure": {
+        "good": 3072,
+        "bad": 1024,
+        "total": 4096,
+        "density": 0.75,
+        "stabilizer_size": null,
+        "contained_hyperplanes": 2
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "T^{1/4} (1q, C_5)",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "R_z(0.37) (1q, irrat)",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "C sqrt(T) (2q, C_5)",
+      "d": 2,
+      "n": 2,
+      "passed": 4,
+      "total": 16,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 4,
+        "bad": 12,
+        "total": 16,
+        "density": 0.25,
+        "stabilizer_size": 4,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "diag(1,1,1,e^{0.37i}) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 4,
+      "total": 16,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 4,
+        "bad": 12,
+        "total": 16,
+        "density": 0.25,
+        "stabilizer_size": 4,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "C^2 T (3q, C_5)",
+      "d": 2,
+      "n": 3,
+      "passed": 8,
+      "total": 64,
+      "mu3": 0.125,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 56,
+        "total": 64,
+        "density": 0.125,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "C^3 S (4q, C_5)",
+      "d": 2,
+      "n": 4,
+      "passed": 16,
+      "total": 256,
+      "mu3": 0.0625,
+      "in_C4": false,
+      "structure": {
+        "good": 16,
+        "bad": 240,
+        "total": 256,
+        "density": 0.0625,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "C^3 T (4q, C_6)",
+      "d": 2,
+      "n": 4,
+      "passed": 16,
+      "total": 256,
+      "mu3": 0.0625,
+      "in_C4": false,
+      "structure": {
+        "good": 16,
+        "bad": 240,
+        "total": 256,
+        "density": 0.0625,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "C^4 Z (5q, C_5)",
+      "d": 2,
+      "n": 5,
+      "passed": 32,
+      "total": 1024,
+      "mu3": 0.03125,
+      "in_C4": false
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(H T) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(T H) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(H S T) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(H sqrt(T)) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 4,
+      "total": 16,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 4,
+        "bad": 12,
+        "total": 16,
+        "density": 0.25,
+        "stabilizer_size": 4,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "C^2 H (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 64,
+      "total": 64,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 64,
+        "bad": 0,
+        "total": 64,
+        "density": 1.0,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "C^2 (HS) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 16,
+      "total": 64,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 16,
+        "bad": 48,
+        "total": 64,
+        "density": 0.25,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "C^2 (HT) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 8,
+      "total": 64,
+      "mu3": 0.125,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 56,
+        "total": 64,
+        "density": 0.125,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "C^3 H (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 16,
+      "total": 256,
+      "mu3": 0.0625,
+      "in_C4": false,
+      "structure": {
+        "good": 16,
+        "bad": 240,
+        "total": 256,
+        "density": 0.0625,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "C^3 X (4q, in C_4?)",
+      "d": 2,
+      "n": 4,
+      "passed": 256,
+      "total": 256,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 256,
+        "bad": 0,
+        "total": 256,
+        "density": 1.0,
+        "stabilizer_size": 256,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "C^4 X (5q, C_5)",
+      "d": 2,
+      "n": 5,
+      "passed": 32,
+      "total": 1024,
+      "mu3": 0.03125,
+      "in_C4": false
+    },
+    {
+      "category": "controlled",
+      "name": "C^4 H (5q)",
+      "d": 2,
+      "n": 5,
+      "passed": 16,
+      "total": 1024,
+      "mu3": 0.015625,
+      "in_C4": false
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(CCX) (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 256,
+      "total": 256,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 256,
+        "bad": 0,
+        "total": 256,
+        "density": 1.0,
+        "stabilizer_size": 256,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(H_1 CCX) (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(CS * H_0) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(CS * H_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(T_0 CNOT) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 64,
+      "total": 64,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 64,
+        "bad": 0,
+        "total": 64,
+        "density": 1.0,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(T_1 CNOT) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_3q",
+      "name": "best_3q_2ctrl_C1(0,3)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_4q",
+      "name": "best_4q_3ctrl_C1(16,17,0)",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_4q",
+      "name": "best_4q_2ctrl2t(tr=16)",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 160,
+        "bad": 96,
+        "total": 256,
+        "density": 0.625,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_3q_arb",
+      "name": "best_3q_arb(11,4,9)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "ctrl_C3_2q",
+      "name": "best_ctrl_C3_2q(tr=0)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "ctrl_C3_3q",
+      "name": "best_ctrl_C3_3q(tr=0)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "ctrl_C3_4q",
+      "name": "best_ctrl_C3_4q(tr=0)",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_1q",
+      "name": "best_prod_C3_1q",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_1q",
+      "name": "best_prod_C4_1q",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_2q",
+      "name": "best_prod_C3_2q",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_2q",
+      "name": "best_prod_C4_2q",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_3q",
+      "name": "best_prod_C3_3q",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_3q",
+      "name": "best_prod_C4_3q",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_4q",
+      "name": "best_prod_C3_4q",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_4q",
+      "name": "best_prod_C4_4q",
+      "d": 2,
+      "n": 4,
+      "passed": 32,
+      "total": 256,
+      "mu3": 0.125,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 224,
+        "total": 256,
+        "density": 0.125,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "permutation_3q",
+      "name": "3q transposition (0,1)",
+      "d": 2,
+      "n": 3,
+      "passed": 64,
+      "total": 64,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 64,
+        "bad": 0,
+        "total": 64,
+        "density": 1.0,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "permutation_3q",
+      "name": "3q 3-cycle (0,1,2)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "permutation_3q",
+      "name": "3q 4-cycle (0,1,2,3)",
+      "d": 2,
+      "n": 3,
+      "passed": 64,
+      "total": 64,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 64,
+        "bad": 0,
+        "total": 64,
+        "density": 1.0,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "permutation_3q",
+      "name": "3q 5-cycle (0..4)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "permutation_3q",
+      "name": "3q 7-cycle (0..6)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "permutation_3q",
+      "name": "best_rand_perm_3q([np.int64(2), np.int64(0), np.int64(3), np.int64(6), np.int64(5), np.int64(7), np.int64(1), np.int64(4)])",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "permutation_4q",
+      "name": "4q transposition (0,1)",
+      "d": 2,
+      "n": 4,
+      "passed": 256,
+      "total": 256,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 256,
+        "bad": 0,
+        "total": 256,
+        "density": 1.0,
+        "stabilizer_size": 256,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "permutation_4q",
+      "name": "4q 3-cycle (0,1,2)",
+      "d": 2,
+      "n": 4,
+      "passed": 64,
+      "total": 256,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 64,
+        "bad": 192,
+        "total": 256,
+        "density": 0.25,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "permutation_4q",
+      "name": "4q double-transp (0,1)(2,3)",
+      "d": 2,
+      "n": 4,
+      "passed": 256,
+      "total": 256,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 256,
+        "bad": 0,
+        "total": 256,
+        "density": 1.0,
+        "stabilizer_size": 256,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "permutation_4q",
+      "name": "best_rand_perm_4q",
+      "d": 2,
+      "n": 4,
+      "passed": 24,
+      "total": 256,
+      "mu3": 0.09375,
+      "in_C4": false,
+      "structure": {
+        "good": 24,
+        "bad": 232,
+        "total": 256,
+        "density": 0.09375,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(sqrt_T) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 4,
+      "total": 16,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 4,
+        "bad": 12,
+        "total": 16,
+        "density": 0.25,
+        "stabilizer_size": 4,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(H sqrt_T H) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 4,
+      "total": 16,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 4,
+        "bad": 12,
+        "total": 16,
+        "density": 0.25,
+        "stabilizer_size": 4,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(CCS) (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 16,
+      "total": 256,
+      "mu3": 0.0625,
+      "in_C4": false,
+      "structure": {
+        "good": 16,
+        "bad": 240,
+        "total": 256,
+        "density": 0.0625,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(C^2 H? wait C^2 X=CCX in C3)",
+      "d": 2,
+      "n": 4,
+      "passed": 256,
+      "total": 256,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 256,
+        "bad": 0,
+        "total": 256,
+        "density": 1.0,
+        "stabilizer_size": 256,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(H_1) ctrl_1(S_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(H_1) ctrl_1(H_1 S_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(T_1) ctrl_1(H_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 16,
+      "total": 64,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 16,
+        "bad": 48,
+        "total": 64,
+        "density": 0.25,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(T_1) ctrl_1(X_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 64,
+      "total": 64,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 64,
+        "bad": 0,
+        "total": 64,
+        "density": 1.0,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(S_1) ctrl_1(X_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 64,
+      "total": 64,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 64,
+        "bad": 0,
+        "total": 64,
+        "density": 1.0,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(CS) ctrl_1(H_1) (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 64,
+      "total": 256,
+      "mu3": 0.25,
+      "in_C4": false,
+      "structure": {
+        "good": 64,
+        "bad": 192,
+        "total": 256,
+        "density": 0.25,
+        "stabilizer_size": 64,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(CS) ctrl_1(X_1) (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 256,
+      "total": 256,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 256,
+        "bad": 0,
+        "total": 256,
+        "density": 1.0,
+        "stabilizer_size": 256,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "high_density_probe",
+      "name": "ctrl_0(CCZ) ctrl_1(X_2) (5q)",
+      "d": 2,
+      "n": 5,
+      "passed": 1024,
+      "total": 1024,
+      "mu3": 1.0,
+      "in_C4": true
+    },
+    {
+      "category": "mux_C3_1",
+      "name": "best_2q_ctrl_C3(1)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "mux_C3_1",
+      "name": "best_3q_ctrl0(C3)_ctrl1(C2)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "qutrit_1q",
+      "name": "qutrit 1q irrat diag",
+      "d": 3,
+      "n": 1,
+      "passed": 3,
+      "total": 9,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 3,
+        "bad": 6,
+        "total": 9,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 3,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_1q",
+      "name": "qutrit 1q F3 * T3 (in C3)",
+      "d": 3,
+      "n": 1,
+      "passed": 9,
+      "total": 9,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 9,
+        "bad": 0,
+        "total": 9,
+        "density": 1.0,
+        "stabilizer_size": 9,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_1q",
+      "name": "qutrit 1q (F3 T3)^2",
+      "d": 3,
+      "n": 1,
+      "passed": 3,
+      "total": 9,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 3,
+        "bad": 6,
+        "total": 9,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 3,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_1q",
+      "name": "qutrit 1q F3 * D4 * F3^dag * D4",
+      "d": 3,
+      "n": 1,
+      "passed": 3,
+      "total": 9,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 3,
+        "bad": 6,
+        "total": 9,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 3,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_1q",
+      "name": "qutrit 1q order-81 diag",
+      "d": 3,
+      "n": 1,
+      "passed": 3,
+      "total": 9,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 3,
+        "bad": 6,
+        "total": 9,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 3,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_2q_ctrl",
+      "name": "best_q3_2q_ctrl_C(1)",
+      "d": 3,
+      "n": 2,
+      "passed": 27,
+      "total": 81,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 27,
+        "bad": 54,
+        "total": 81,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 27,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_2q_arb",
+      "name": "best_q3_2q_arb(0)",
+      "d": 3,
+      "n": 2,
+      "passed": 27,
+      "total": 81,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 27,
+        "bad": 54,
+        "total": 81,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 27,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_2q_special",
+      "name": "ctrl_0(T3)",
+      "d": 3,
+      "n": 2,
+      "passed": 81,
+      "total": 81,
+      "mu3": 1.0,
+      "in_C4": true,
+      "structure": {
+        "good": 81,
+        "bad": 0,
+        "total": 81,
+        "density": 1.0,
+        "stabilizer_size": 81,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_2q_special",
+      "name": "ctrl_0(F3 T3)",
+      "d": 3,
+      "n": 2,
+      "passed": 3,
+      "total": 81,
+      "mu3": 0.037037037037037035,
+      "in_C4": false,
+      "structure": {
+        "good": 3,
+        "bad": 78,
+        "total": 81,
+        "density": 0.037037037037037035,
+        "stabilizer_size": 3,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_2q_special",
+      "name": "ctrl_0(D4_3)",
+      "d": 3,
+      "n": 2,
+      "passed": 9,
+      "total": 81,
+      "mu3": 0.1111111111111111,
+      "in_C4": false,
+      "structure": {
+        "good": 9,
+        "bad": 72,
+        "total": 81,
+        "density": 0.1111111111111111,
+        "stabilizer_size": 9,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_2q_special",
+      "name": "diag(I3, T3, I3)",
+      "d": 3,
+      "n": 2,
+      "passed": 9,
+      "total": 81,
+      "mu3": 0.1111111111111111,
+      "in_C4": false,
+      "structure": {
+        "good": 9,
+        "bad": 72,
+        "total": 81,
+        "density": 0.1111111111111111,
+        "stabilizer_size": 9,
+        "contained_hyperplanes": null
+      }
+    },
+    {
+      "category": "qutrit_3q_2ctrl",
+      "name": "best_q3_3q_2ctrl(9)",
+      "d": 3,
+      "n": 3,
+      "passed": 243,
+      "total": 729,
+      "mu3": 0.3333333333333333,
+      "in_C4": false,
+      "structure": {
+        "good": 243,
+        "bad": 486,
+        "total": 729,
+        "density": 0.3333333333333333,
+        "stabilizer_size": 243,
+        "contained_hyperplanes": null
+      }
+    }
+  ],
+  "top_non_c4": [
+    {
+      "category": "counterexample",
+      "name": "V^(3) (6q, O(64) in C_5\\C_4)",
+      "d": 2,
+      "n": 6,
+      "passed": 3072,
+      "total": 4096,
+      "mu3": 0.75,
+      "in_C4": false,
+      "structure": {
+        "good": 3072,
+        "bad": 1024,
+        "total": 4096,
+        "density": 0.75,
+        "stabilizer_size": null,
+        "contained_hyperplanes": 2
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_3q (3q, U(8))",
+      "d": 2,
+      "n": 3,
+      "passed": 40,
+      "total": 64,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 40,
+        "bad": 24,
+        "total": 64,
+        "density": 0.625,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_3q otimes I (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false
+    },
+    {
+      "category": "counterexample",
+      "name": "V_4q_3gate (4q, O(16))",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 160,
+        "bad": 96,
+        "total": 256,
+        "density": 0.625,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_p2 (4q, Thm1 p=2)",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 160,
+        "bad": 96,
+        "total": 256,
+        "density": 0.625,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_4q",
+      "name": "best_4q_2ctrl2t(tr=16)",
+      "d": 2,
+      "n": 4,
+      "passed": 160,
+      "total": 256,
+      "mu3": 0.625,
+      "in_C4": false,
+      "structure": {
+        "good": 160,
+        "bad": 96,
+        "total": 256,
+        "density": 0.625,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "V_4q_suite1 (4q, O(16))",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 16,
+        "contained_hyperplanes": 0
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "U_dSL (5q, C_5\\C_4 non-GSC)",
+      "d": 2,
+      "n": 5,
+      "passed": 512,
+      "total": 1024,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 512,
+        "bad": 512,
+        "total": 1024,
+        "density": 0.5,
+        "stabilizer_size": 512,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "counterexample",
+      "name": "U_dSL^dag (5q, not in C_inf)",
+      "d": 2,
+      "n": 5,
+      "passed": 512,
+      "total": 1024,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 512,
+        "bad": 512,
+        "total": 1024,
+        "density": 0.5,
+        "stabilizer_size": 512,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "T^{1/4} (1q, C_5)",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "diagonal",
+      "name": "R_z(0.37) (1q, irrat)",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(H T) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(T H) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl(H S T) (2q)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(H_1 CCX) (4q)",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(CS * H_0) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(CS * H_1) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "controlled",
+      "name": "ctrl_0(T_1 CNOT) (3q)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_3q",
+      "name": "best_3q_2ctrl_C1(0,3)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_4q",
+      "name": "best_4q_3ctrl_C1(16,17,0)",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "multiplexed_3q_arb",
+      "name": "best_3q_arb(11,4,9)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "ctrl_C3_2q",
+      "name": "best_ctrl_C3_2q(tr=0)",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "ctrl_C3_3q",
+      "name": "best_ctrl_C3_3q(tr=0)",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "ctrl_C3_4q",
+      "name": "best_ctrl_C3_4q(tr=0)",
+      "d": 2,
+      "n": 4,
+      "passed": 128,
+      "total": 256,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 128,
+        "bad": 128,
+        "total": 256,
+        "density": 0.5,
+        "stabilizer_size": 128,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_1q",
+      "name": "best_prod_C3_1q",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_1q",
+      "name": "best_prod_C4_1q",
+      "d": 2,
+      "n": 1,
+      "passed": 2,
+      "total": 4,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 2,
+        "bad": 2,
+        "total": 4,
+        "density": 0.5,
+        "stabilizer_size": 2,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_2q",
+      "name": "best_prod_C3_2q",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_2q",
+      "name": "best_prod_C4_2q",
+      "d": 2,
+      "n": 2,
+      "passed": 8,
+      "total": 16,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 8,
+        "bad": 8,
+        "total": 16,
+        "density": 0.5,
+        "stabilizer_size": 8,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C3_3q",
+      "name": "best_prod_C3_3q",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    },
+    {
+      "category": "prod_C4_3q",
+      "name": "best_prod_C4_3q",
+      "d": 2,
+      "n": 3,
+      "passed": 32,
+      "total": 64,
+      "mu3": 0.5,
+      "in_C4": false,
+      "structure": {
+        "good": 32,
+        "bad": 32,
+        "total": 64,
+        "density": 0.5,
+        "stabilizer_size": 32,
+        "contained_hyperplanes": 1
+      }
+    }
+  ]
+}
