@@ -656,8 +656,8 @@
         "eps5": 4.95796581684096e-09,
         "C5": 552960.0
       },
-      "thm9_kblock_clifford_ceiling_odd_p": 0.9999961853027344,
-      "thm9_kblock_clifford_gap_odd_p": "2^-18",
+      "thm8_kblock_clifford_ceiling_odd_p": 0.9999961853027344,
+      "thm8_kblock_clifford_gap_odd_p": "2^-18",
       "density_landscape": [
         {
           "p": 2,
@@ -668,9 +668,9 @@
           "attained_witness": "V_tiny, V_{3q,new}, V_5, V^(3)",
           "P32_ceiling": 0.984375,
           "P32_exact": "63/64",
-          "thm8_block_diag_threshold_tau_p": 0.875,
-          "thm8_tau_exact": "7/8",
-          "thm9_kblock_clifford_ceiling": null
+          "thm9_block_diag_threshold_tau_p": 0.875,
+          "thm9_tau_exact": "7/8",
+          "thm8_kblock_clifford_ceiling": null
         },
         {
           "p": 3,
@@ -681,9 +681,9 @@
           "attained_witness": "V_{5/9}, V_3^(7)",
           "P32_ceiling": 0.8888888888888888,
           "P32_exact": "8/9",
-          "thm8_block_diag_threshold_tau_p": 0.8333333333333334,
-          "thm8_tau_exact": "5/6",
-          "thm9_kblock_clifford_ceiling": 0.9999961853027344
+          "thm9_block_diag_threshold_tau_p": 0.8333333333333334,
+          "thm9_tau_exact": "5/6",
+          "thm8_kblock_clifford_ceiling": 0.9999961853027344
         },
         {
           "p": 5,
@@ -694,9 +694,9 @@
           "attained_witness": "V_5^(7)",
           "P32_ceiling": 0.8,
           "P32_exact": "4/5",
-          "thm8_block_diag_threshold_tau_p": 0.756155281280883,
-          "thm8_tau_exact": "(11+sqrt(17))/20",
-          "thm9_kblock_clifford_ceiling": 0.9999961853027344
+          "thm9_block_diag_threshold_tau_p": 0.756155281280883,
+          "thm9_tau_exact": "(11+sqrt(17))/20",
+          "thm8_kblock_clifford_ceiling": 0.9999961853027344
         },
         {
           "p": 7,
@@ -707,9 +707,9 @@
           "attained_witness": "V_7^(7)",
           "P32_ceiling": 0.5714285714285714,
           "P32_exact": "4/7",
-          "thm8_block_diag_threshold_tau_p": 0.75,
-          "thm8_tau_exact": "3/4",
-          "thm9_kblock_clifford_ceiling": 0.9999961853027344
+          "thm9_block_diag_threshold_tau_p": 0.75,
+          "thm9_tau_exact": "3/4",
+          "thm8_kblock_clifford_ceiling": 0.9999961853027344
         },
         {
           "p": 11,
@@ -720,9 +720,9 @@
           "attained_witness": "V_11^(7)",
           "P32_ceiling": 0.36363636363636365,
           "P32_exact": "4/11",
-          "thm8_block_diag_threshold_tau_p": 0.75,
-          "thm8_tau_exact": "3/4",
-          "thm9_kblock_clifford_ceiling": 0.9999961853027344
+          "thm9_block_diag_threshold_tau_p": 0.75,
+          "thm9_tau_exact": "3/4",
+          "thm8_kblock_clifford_ceiling": 0.9999961853027344
         },
         {
           "p": 13,
@@ -733,9 +733,9 @@
           "attained_witness": "V_13^(7)",
           "P32_ceiling": 0.3076923076923077,
           "P32_exact": "4/13",
-          "thm8_block_diag_threshold_tau_p": 0.75,
-          "thm8_tau_exact": "3/4",
-          "thm9_kblock_clifford_ceiling": 0.9999961853027344
+          "thm9_block_diag_threshold_tau_p": 0.75,
+          "thm9_tau_exact": "3/4",
+          "thm8_kblock_clifford_ceiling": 0.9999961853027344
         }
       ]
     }

@@ -2090,9 +2090,9 @@ def verify_separation_and_constants() -> Dict[str, Any]:
                 "attained_witness": attained_witness,
                 "P32_ceiling": p32_ceil,
                 "P32_exact": p32_exact,
-                "thm8_block_diag_threshold_tau_p": tau_p,
-                "thm8_tau_exact": tau_exact,
-                "thm9_kblock_clifford_ceiling": kblock_ceil,
+                "thm9_block_diag_threshold_tau_p": tau_p,
+                "thm9_tau_exact": tau_exact,
+                "thm8_kblock_clifford_ceiling": kblock_ceil,
             }
         )
 
@@ -2117,8 +2117,8 @@ def verify_separation_and_constants() -> Dict[str, Any]:
             "eps5": eps5_per_eta * 0.2,
             "C5": C5_times_eta / 0.2,
         },
-        "thm9_kblock_clifford_ceiling_odd_p": 1.0 - 2.0 ** (-18),
-        "thm9_kblock_clifford_gap_odd_p": "2^-18",
+        "thm8_kblock_clifford_ceiling_odd_p": 1.0 - 2.0 ** (-18),
+        "thm8_kblock_clifford_gap_odd_p": "2^-18",
         "density_landscape": density_landscape,
     }
     print(

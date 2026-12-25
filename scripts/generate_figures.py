@@ -107,7 +107,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         "empirical_vacuum_qubit_hits_strictly_inside"
     ]
     kblock_ceil = audit["separation_and_constants"]["analytic_constants"][
-        "thm9_kblock_clifford_ceiling_odd_p"
+        "thm8_kblock_clifford_ceiling_odd_p"
     ]
     assert kblock_ceil > 0.99999
 
@@ -116,7 +116,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     semi_y = np.array([row["semi_clifford_ceiling"] for row in landscape], dtype=float)
     attained_y = np.array([row["attained_mu3"] for row in landscape], dtype=float)
     p32_y = np.array([row["P32_ceiling"] for row in landscape], dtype=float)
-    tau_y = np.array([row["thm8_block_diag_threshold_tau_p"] for row in landscape], dtype=float)
+    tau_y = np.array([row["thm9_block_diag_threshold_tau_p"] for row in landscape], dtype=float)
 
     fig, ax = plt.subplots(figsize=(10.0, 5.8))
 
@@ -812,6 +812,11 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     consts = audit["separation_and_constants"]["analytic_constants"]
     bi = audit["biunitary_and_weil"]["biunitary_obstruction"]
     v59 = audit["odd_prime_witnesses"]["V_5_9"]
+    sp_sweep = audit["empirical_census_and_gpu"]["cuda_gpu_runs"][
+        "Sp2m_F2_phase_transition_sweep"
+    ]
+    sp_trials = sp_sweep["total_trials"]
+    sp_vac = sp_sweep["hits_in_3_4_to_1"]
     eps5_ratio = consts["thm2b_eps5_over_eta"]
     f_gap_num, f_gap_den = consts["thm3a_F_C4_upper_bound_exact"].split("/")
     C4_val = consts["C4_2605_26983"]
@@ -970,7 +975,7 @@ def make_fig3(audit: Dict[str, Any]) -> None:
             r"$W = \mathrm{ctrl}_0(C)(I_0 \otimes W_1)$ ($p=2$)",
             r"2-line quadratic collapse in $v$",
             r"Ceiling: $\mu_3(W) \leq 7/8$ and $(\star_4)$",
-            r"All $m \geq 1$ (0/1.27M $(\star_4)$ viol.)",
+            rf"All $m \geq 1$ ({sp_vac}/{sp_trials:,} in $(3/4, 1)$)",
         ],
         facecolor="white",
         edgecolor=TEAL,
