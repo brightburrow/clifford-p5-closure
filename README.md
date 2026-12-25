@@ -2,8 +2,11 @@
 
 **BrightBurrow Labs** — [brightburrowlabs.com](https://brightburrowlabs.com) | [research@brightburrowlabs.com](mailto:research@brightburrowlabs.com)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25639370-blue)](https://doi.org/10.5281/zenodo.25639370)
+
 Complete unconditional bypass of **Obstacle 2 ($`\mathcal{P}^{(3),6}`$ separation)** in Bao, Briët, Castro-Silva, van Dordrecht, and Helsen ([arXiv:2605.26983](https://arxiv.org/abs/2605.26983), §6.1; re-confirmed open in Briët, Castro-Silva, Dutt, and Gur, [arXiv:2612.18993](https://arxiv.org/abs/2612.18993), §4.3.2), an **Exact Equivalence Theorem** for the 99% $`P^5`$ Inverse Conjecture across all primes $`d \ge 2`$, a **3-line Exact Linear Collapse Lemma**, universal refutation of all isolated finite-cube closure axioms $`(\star_m)`$ ($`m \ge 3`$), the **first refutations of De Silva's $`2n`$-generator conjecture at $`k = 3`$ for every odd prime $`p \ge 3`$** (resolving the $`k = 3`$ base case of the odd-prime sliver left open in [doi:10.5281/zenodo.25625992](https://doi.org/10.5281/zenodo.25625992)), **exact universal sharpness ($`\frac{2p-1}{p^2}`$) across 100% of odd-prime $`\mathcal{P}^{(3),2}_p(n)`$** (and $`15/16`$ for inverse-closed qubits), unconditional closure of **100% of arbitrary $`k`$-block-Clifford unitaries $`\mathcal{F}_2(k, m)`$ across ALL primes $`p \ge 2`$**, unconditional odd-prime closure of **100% of $`\mathcal{F}_3(k, m)`$ and $`\mathsf{SC}_p \cap \mathcal{C}^{(4)}_p`$-twisted $`\mathcal{F}_2(k, m)`$**, **Universal Block-Uniformity** and World 2 wire extraction, and an explicit **exterior-brace unbounded-degree permutation family $`\Pi_m \in \mathcal{C}^{(p+1)}_p(2^m - 1)`$** alongside global $`\mathsf{GSC}_p(n)`$ biquadratic and cubic-inverse collapse.
 
+- **Archival Preprint (Zenodo Concept DOI — always latest version):** [doi:10.5281/zenodo.25639370](https://doi.org/10.5281/zenodo.25639370) (`v1.0.0`: [doi:10.5281/zenodo.25639371](https://doi.org/10.5281/zenodo.25639371))
 - **Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex), [`paper/refs.bib`](paper/refs.bib) — compiled with zero TeX warnings)
 - **Tier A — Standalone Lean 4 (`v4.33.1`) Kernel Proofs:** [`lean/`](lean/) (4 standalone modules, 10,957 LoC, **87 certified master theorems**, 38.31 s cold build, zero Mathlib, **zero custom axioms**, zero `sorry`, zero `native_decide`)
 - **Tier B — Deterministic Exact Symbolic & FP64 Audit Suite:** [`scripts/verify_all.py`](scripts/verify_all.py) → [`results/audit_results.json`](results/audit_results.json)
@@ -84,6 +87,26 @@ Run the single verification entry point from the repository root:
 ```
 
 `verify.sh` runs the deterministic Python audit (`scripts/verify_all.py` → `results/audit_results.json`), compiles all standalone Lean 4 (`v4.33.1`) modules and checks `#print axioms` on every master theorem, regenerates or verifies publication figures, and compiles `paper/main.tex` via `tectonic` (if installed).
+
+SHA-256 digests of all tracked source files, figures, and the compiled manuscript are recorded in [`SHA256SUMS.txt`](SHA256SUMS.txt) and can be verified via `shasum -a 256 -c SHA256SUMS.txt`.
+
+---
+
+## Citation
+
+If you use this manuscript, Lean 4 formalization, or verification suite, please cite the archival Zenodo Concept DOI (which always resolves to the latest version; see also [`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@misc{BrightBurrowLabs2026CliffordP5,
+  author    = {{BrightBurrow Labs}},
+  title     = {Bypassing the {P\textsuperscript{(3),6}} Barrier, Odd-Prime Level-3 Refutations, and Block-Diagonal Closure for the 99\% {P\textsuperscript{5}} Inverse Conjecture},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25639370},
+  url       = {https://doi.org/10.5281/zenodo.25639370}
+}
+```
 
 ---
 

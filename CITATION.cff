@@ -1,15 +1,24 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
 type: software
-title: "Bypassing the P^{(3),6} Barrier, Odd-Prime Level-3 Refutations, and Block-Diagonal Closure for the 99% P^5 Inverse Conjecture"
+title: "Bypassing the P^(3),6 Barrier, Odd-Prime Level-3 Refutations, and Block-Diagonal Closure for the 99% P^5 Inverse Conjecture"
 version: 1.0.0
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25639370"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25639370"
+    description: "Zenodo Concept DOI representing all versions"
+  - type: doi
+    value: "10.5281/zenodo.25639371"
+    description: "Zenodo Version DOI for v1.0.0"
 authors:
   - name: "BrightBurrow Labs"
     website: "https://brightburrowlabs.com"
     email: "research@brightburrowlabs.com"
 license: MIT
 url: "https://brightburrowlabs.com"
+repository-code: "https://github.com/brightburrow/clifford-p5-closure"
 abstract: >-
   We dissect and substantially advance the two open barriers identified in
   Section 6.1 of Bao, Briet, Castro-Silva, van Dordrecht, and Helsen
