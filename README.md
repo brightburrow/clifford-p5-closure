@@ -41,7 +41,7 @@ We state the exact mathematical boundary with full precision—we do **not** cla
 ### What Remains Open
 
 1. **World 1 ($`\mathcal{F}_4(k, m)`$ / $`L_w^{-T}`$ Clearing) & World 2 (Iterated $`P_f \widetilde{V}`$ Closure):** Closing general $`k`$-block-$`\mathcal{C}^{(4)}`$ unitaries and full $`\mathsf{GSC}_p(n)`$ by clearing the $`L_w^{-T}`$ factor under unbounded $`\deg(\pi_m) = m \to \infty`$ at $`p = 3`$ (plus qubit $`\mathcal{F}_3(k, m)`$ past the $`CS`$-gate normalizer trap), and closing the World 2 iterated wire-extraction ansatz $`V = P_f \widetilde{V}`$.
-2. **Exact Conjectured Global Ceilings:** Proving (or refuting) $`\mu_3^*(2) = 3/4`$ and $`\mu_3^*(p) = \frac{2p-1}{p^2}`$ ($`\forall p \ge 3`$), now proved universally sharp on 100% of $`\mathcal{P}^{(3),2}_p(n)`$ and matching all exact algebraic witnesses and unconstrained CUDA Tesla T4 GPU sweeps.
+2. **Exact Conjectured Global Ceilings:** Proving (or refuting) $`\mu_3^*(2) = 3/4`$ and $`\mu_3^*(p) = \frac{2p-1}{p^2}`$ ($`\forall p \ge 3`$), with the odd-prime ceiling now proved universally sharp on 100% of $`\mathcal{P}^{(3),2}_p(n)`$ and matching all exact algebraic witnesses and unconstrained CUDA Tesla T4 GPU sweeps.
 
 ![Prime-Dependent Good-Pauli Density Landscape](paper/figures/fig1_density_landscape.png)
 

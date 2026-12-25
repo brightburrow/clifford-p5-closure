@@ -207,7 +207,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         markeredgecolor=AMBER,
         markeredgewidth=2.1,
         zorder=7,
-        label=rf"EXACT sharp $\mathcal{{P}}^{{(3),2}}_p$ ceiling: ${p32_ic_str}$ ($p=2$ ic), $\frac{{2p-1}}{{p^2}}$ ($p\geq 3$) (Thm. 8(3))",
+        label=rf"$\mathcal{{P}}^{{(3),2}}_p$ ceiling: ${p32_ic_str}$ ($p=2$ ic), EXACT sharp $\frac{{2p-1}}{{p^2}}$ ($p\geq 3$) (Thm. 8(3))",
     )
 
     # 4. Theorem 8(1) semi-Clifford ceiling 1/p
@@ -987,10 +987,10 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     ax.text(
         0.295,
         0.662,
-        r"UNCONDITIONALLY CLOSED REGIMES (Theorems 8, 10, 11 & 12)",
+        r"UNCONDITIONALLY CLOSED REGIMES & GLOBAL COLLAPSE (Thms. 8, 10–12)",
         ha="center",
         va="top",
-        fontsize=9.3,
+        fontsize=8.55,
         fontweight="bold",
         color="#116359",
         zorder=5,
@@ -1200,7 +1200,7 @@ def make_fig3(audit: Dict[str, Any]) -> None:
             r"All blocks $V_z \notin \mathcal{C}^{(4)}_p(m)$ (Case II, Thm. 11)",
             r"Shared wire $Z_k \in R_x$: $V^* Z_k V = \mathrm{diag}(\omega_p^{f_k(z)}) Z_k$",
             r"$\deg(f_k) \in \{2, 3\}$, $W \subseteq L_{k+1}^\perp$, $W \cap L_{k+1}$ invariant",
-            r"Frontier: close iterated $P_f \widetilde{V}$ (zero-loss $\mu_3 \leq \mu_3(V_0)$)",
+            r"Frontier: close iterated $P_f \widetilde{V}$ (track $P_f$-coupling)",
         ],
         facecolor="white",
         edgecolor=PURPLE,
@@ -1264,8 +1264,8 @@ def make_fig3(audit: Dict[str, Any]) -> None:
         ax,
         (0.750, y_top - 0.010),
         (0.455, 0.680),
-        label=r"Closed Regimes (Thms. 8, 10, 11, 12)",
-        label_pos=(0.562, 0.714),
+        label=r"Closed Regimes & Collapse (Thms. 8, 10–12)",
+        label_pos=(0.545, 0.714),
         color=TEAL,
         lw=1.85,
     )
