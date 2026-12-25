@@ -5,7 +5,7 @@
   Author: BrightBurrow Labs
   Zero Mathlib. Pure Lean 4 (v4.33.1) kernel verification.
 
-  Imports `AlgebraCores`, `WitnessQubits`, and `WitnessQutrits`, `#check`s all 63
+  Imports `AlgebraCores`, `WitnessQubits`, and `WitnessQutrits`, `#check`s all 87
   master theorems, and runs `#print axioms` on every single one (100% 1-to-1 match).
 -/
 
@@ -16,7 +16,7 @@ import WitnessQutrits
 namespace CliffordP5.MainTheorems
 
 -- ============================================================================
--- PART 1: UNIVERSAL ALGEBRAIC THEOREMS (`AlgebraCores.lean` — 30 theorems)
+-- PART 1: UNIVERSAL ALGEBRAIC THEOREMS (`AlgebraCores.lean` — 54 theorems)
 -- ============================================================================
 
 -- 1. Non-Adjoint Derivative & Leibniz Identities (Prop. 1.1, Thm. 2a, Eq. 7)
@@ -116,6 +116,84 @@ namespace CliffordP5.MainTheorems
 
 #check @CliffordP5.thmO6_Vp7_all_14_generators_pass
 #print axioms CliffordP5.thmO6_Vp7_all_14_generators_pass
+
+-- 9. Universal 3-Line Linear Collapse Lemma (ALL primes p >= 2 & ALL odd primes p >= 3)
+#check @CliffordP5.lem_linear_collapse_all_primes_core
+#print axioms CliffordP5.lem_linear_collapse_all_primes_core
+
+#check @CliffordP5.lem_linear_collapse_all_primes_aut
+#print axioms CliffordP5.lem_linear_collapse_all_primes_aut
+
+#check @CliffordP5.lem_linear_collapse_odd_core
+#print axioms CliffordP5.lem_linear_collapse_odd_core
+
+#check @CliffordP5.lem_linear_collapse_odd_aut
+#print axioms CliffordP5.lem_linear_collapse_odd_aut
+
+-- 10. Exact Sharp P^(3),2_p Parity-Split Identity (ALL odd primes p >= 3)
+#check @CliffordP5.p32_parity_split_core
+#print axioms CliffordP5.p32_parity_split_core
+
+#check @CliffordP5.p32_symmetric_set_odd_even_split
+#print axioms CliffordP5.p32_symmetric_set_odd_even_split
+
+#check @CliffordP5.p32_matrix_conjugation_parity
+#print axioms CliffordP5.p32_matrix_conjugation_parity
+
+-- 11. Universal Block-Uniformity Core (ALL primes p >= 2)
+#check @CliffordP5.thm_block_uniformity_biinvariant_iff
+#print axioms CliffordP5.thm_block_uniformity_biinvariant_iff
+
+#check @CliffordP5.thm_block_uniformity_single_block
+#print axioms CliffordP5.thm_block_uniformity_single_block
+
+#check @CliffordP5.thm_block_uniformity_biunitary
+#print axioms CliffordP5.thm_block_uniformity_biunitary
+
+#check @CliffordP5.finAbGroup_diff_covers_of_gt_half
+#print axioms CliffordP5.finAbGroup_diff_covers_of_gt_half
+
+-- 12. Z/4Z-Lift Weight Drop Core on F_2^k (lem:z4-weight)
+#check @CliffordP5.lem_z4_square_mod4
+#print axioms CliffordP5.lem_z4_square_mod4
+
+#check @CliffordP5.lem_z4_two_xor_mod4
+#print axioms CliffordP5.lem_z4_two_xor_mod4
+
+#check @CliffordP5.lem_z4_mod2_lift_binom
+#print axioms CliffordP5.lem_z4_mod2_lift_binom
+
+#check @CliffordP5.lem_z4_deriv_two_mul
+#print axioms CliffordP5.lem_z4_deriv_two_mul
+
+#check @CliffordP5.lem_z4_weight_deriv_drop
+#print axioms CliffordP5.lem_z4_weight_deriv_drop
+
+#check @CliffordP5.lem_z4_weight_annihilated
+#print axioms CliffordP5.lem_z4_weight_annihilated
+
+#check @CliffordP5.lem_z4_two_mul_degree_bound
+#print axioms CliffordP5.lem_z4_two_mul_degree_bound
+
+-- 13. Exterior-Brace Factorial Vanishing (Pi_m in C^(p+1)_p(2^m - 1))
+#check @CliffordP5.exterior_brace_factorial_vanishing
+#print axioms CliffordP5.exterior_brace_factorial_vanishing
+
+#check @CliffordP5.exterior_brace_mobius_coeff_vanishing_int
+#print axioms CliffordP5.exterior_brace_mobius_coeff_vanishing_int
+
+#check @CliffordP5.exterior_brace_prime_cutoff_iff
+#print axioms CliffordP5.exterior_brace_prime_cutoff_iff
+
+-- 14. Z/9Z Cube-Carry Core (Lemma A.4)
+#check @CliffordP5.lemmaA4_z9_cube_carry
+#print axioms CliffordP5.lemmaA4_z9_cube_carry
+
+#check @CliffordP5.lemmaA4_z9_cube_invariance_and_oddLift3
+#print axioms CliffordP5.lemmaA4_z9_cube_invariance_and_oddLift3
+
+#check @CliffordP5.lemmaA4_z9_oddLift3_fourth_deriv_zero
+#print axioms CliffordP5.lemmaA4_z9_oddLift3_fourth_deriv_zero
 
 -- ============================================================================
 -- PART 2: EXACT 8x8 QUBIT CERTIFICATES (`WitnessQubits.lean` — 14 theorems)

@@ -94,9 +94,9 @@ def fmt_sci_tex(val: float, sig: int = 2) -> str:
 # ==============================================================================
 
 def make_fig1(audit: Dict[str, Any]) -> None:
-    landscape: List[Dict[str, Any]] = audit["separation_and_constants"]["analytic_constants"][
-        "density_landscape"
-    ]
+    consts = audit["separation_and_constants"]["analytic_constants"]
+    landscape: List[Dict[str, Any]] = consts["density_landscape"]
+    hc = audit["headline_constants"]
     sp_sweep = audit["empirical_census_and_gpu"]["cuda_gpu_runs"][
         "Sp2m_F2_phase_transition_sweep"
     ]
@@ -106,10 +106,11 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     vacuum_hits = audit["empirical_census_and_gpu"]["cuda_gpu_runs"][
         "empirical_vacuum_qubit_hits_strictly_inside"
     ]
-    kblock_ceil = audit["separation_and_constants"]["analytic_constants"][
-        "thm8_kblock_clifford_ceiling_odd_p"
-    ]
-    assert kblock_ceil > 0.99999
+    vp7_gens_pass = audit["odd_prime_witnesses"]["V_p_7"]["primes"]["5"]["generators_pass"]
+    vp7_gens_tot = audit["odd_prime_witnesses"]["V_p_7"]["primes"]["5"]["generators_total"]
+    odd_f2_exp = hc["odd_f2km_gap_exp"]
+    qubit_f2_exp = hc["qubit_f2km_gap_exp"]
+    p32_ic_str = hc["p32_ic_qubit"]
 
     primes = [row["p"] for row in landscape]
     x = np.arange(len(primes), dtype=float)
@@ -118,7 +119,12 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     p32_y = np.array([row["P32_ceiling"] for row in landscape], dtype=float)
     tau_y = np.array([row["thm9_block_diag_threshold_tau_p"] for row in landscape], dtype=float)
 
-    fig, ax = plt.subplots(figsize=(10.0, 5.8))
+    # Assert exact sharp match between P^(3),2_p ceiling and attained witnesses for all odd primes p >= 3
+    for row in landscape:
+        if row["p"] >= 3:
+            assert row["P32_exact_sharp_match"], f"Expected exact sharp match at p={row['p']}"
+
+    fig, ax = plt.subplots(figsize=(10.2, 6.0))
 
     # Subtle shaded region above tau_p (Theorem 9 maximal k-block-diagonal reduction regime)
     ax.fill_between(
@@ -149,10 +155,10 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     # C^(4)_p boundary at mu_3 = 1
     ax.axhline(1.0, color=CHARCOAL, linewidth=1.15, linestyle=":", zorder=2)
     ax.text(
-        5.28,
+        5.32,
         1.018,
-        r"$\mu_3 = 1 \Leftrightarrow V \in \mathcal{C}^{(4)}_p$  (Thm. 8(4) $\mathcal{F}_2$ ceiling: $1 - 2^{-18}$)",
-        fontsize=8.6,
+        rf"$\mu_3 = 1 \Leftrightarrow V \in \mathcal{{C}}^{{(4)}}_p$  (Thm. 8(4) $\mathcal{{F}}_2$: $1-2^{{-{odd_f2_exp}}}$ odd, $1-2^{{-{qubit_f2_exp}}}$ qubit)",
+        fontsize=8.5,
         color=CHARCOAL,
         ha="right",
         va="bottom",
@@ -173,20 +179,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         label=r"Universal block-diagonal threshold $\tau_p$ (Thm. 9)",
     )
 
-    # 2. Theorem 8(3) P^(3),2_p ceiling
-    ax.plot(
-        x,
-        p32_y,
-        color=AMBER,
-        linestyle="--",
-        linewidth=2.1,
-        marker="s",
-        markersize=6.8,
-        zorder=5,
-        label=r"Proved $\mathcal{P}^{(3),2}_p$ ceiling: $63/64, 8/9, 4/5, 4/p$ (Thm. 8(3))",
-    )
-
-    # 3. Theorem 7 attained witnesses
+    # 2. Theorem 7 attained witnesses (vermilion solid + filled star)
     ax.plot(
         x,
         attained_y,
@@ -194,11 +187,27 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         linestyle="-",
         linewidth=2.5,
         marker="*",
-        markersize=12.8,
+        markersize=12.6,
         markeredgecolor="white",
-        markeredgewidth=0.6,
+        markeredgewidth=0.55,
         zorder=6,
-        label=r"Attained non-$\mathcal{C}^{(4)}_p$ witnesses: $3/4$ ($p=2$), $\frac{2p-1}{p^2}$ ($p\geq 3$) (Thm. 7)",
+        label=rf"Attained non-$\mathcal{{C}}^{{(4)}}_p$ witnesses: ${landscape[0]['attained_exact']}$ ($p=2$), $\frac{{2p-1}}{{p^2}}$ ($p\geq 3$) (Thm. 7)",
+    )
+
+    # 3. Theorem 8(3) EXACT SHARP P^(3),2_p ceiling (open amber squares framing stars identically for p >= 3!)
+    ax.plot(
+        x,
+        p32_y,
+        color=AMBER,
+        linestyle="--",
+        linewidth=2.1,
+        marker="s",
+        markersize=10.5,
+        markerfacecolor="none",
+        markeredgecolor=AMBER,
+        markeredgewidth=2.1,
+        zorder=7,
+        label=rf"EXACT sharp $\mathcal{{P}}^{{(3),2}}_p$ ceiling: ${p32_ic_str}$ ($p=2$ ic), $\frac{{2p-1}}{{p^2}}$ ($p\geq 3$) (Thm. 8(3))",
     )
 
     # 4. Theorem 8(1) semi-Clifford ceiling 1/p
@@ -214,36 +223,33 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         label=r"Proved semi-Clifford ceiling $1/p$ (Thm. 8(1), sharp)",
     )
 
-    # Exact P^(3),2_p labels — cleanly above every square marker
-    p32_offsets = [(0.14, 0.015), (0.0, 0.032), (0.0, 0.032), (0.0, 0.032), (0.0, 0.032), (0.0, 0.032)]
+    # Exact qubit P^(3),2,ic label cleanly to the left of the p=2 amber square
+    ax.text(
+        x[0] - 0.16,
+        p32_y[0] + 0.012,
+        rf"${landscape[0]['P32_exact']}$",
+        color="#9E5409",
+        fontsize=8.8,
+        ha="right",
+        va="center",
+        fontweight="bold",
+        zorder=8,
+    )
+
+    # tau_p labels — all derived directly from JSON (zero hardcoded numbers!)
     for i, row in enumerate(landscape):
-        dx, dy = p32_offsets[i]
-        ha_align = "left" if i == 0 else "center"
+        t_raw = row["thm9_tau_exact"]
+        if "sqrt" in t_raw:
+            t_str = rf"$\approx {row['thm9_block_diag_threshold_tau_p']:.3f}$"
+        else:
+            t_str = rf"${t_raw}$"
+        if i == 0:
+            dx, dy, ha_t, va_t = -0.16, -0.012, "right", "center"
+        else:
+            dx, dy, ha_t, va_t = 0.0, -0.040, "center", "top"
         ax.text(
             x[i] + dx,
-            p32_y[i] + dy,
-            rf"${row['P32_exact']}$",
-            color="#9E5409",
-            fontsize=8.8,
-            ha=ha_align,
-            va="bottom",
-            fontweight="bold",
-            zorder=7,
-        )
-
-    # tau_p labels — cleanly offset below (p=2,3,5) and above (p=7,11,13)
-    tau_labels = [
-        (0, r"$7/8$", (-0.16, 0.0), "right", "center"),
-        (1, r"$5/6$", (0.0, -0.042), "center", "top"),
-        (2, r"$\approx 0.756$", (0.0, -0.042), "center", "top"),
-        (3, r"$3/4$", (0.0, 0.030), "center", "bottom"),
-        (4, r"$3/4$", (0.0, 0.030), "center", "bottom"),
-        (5, r"$3/4$", (0.0, 0.030), "center", "bottom"),
-    ]
-    for idx_t, t_str, (dx, dy), ha_t, va_t in tau_labels:
-        ax.text(
-            x[idx_t] + dx,
-            tau_y[idx_t] + dy,
+            tau_y[i] + dy,
             t_str,
             color=PURPLE,
             fontsize=8.6,
@@ -253,17 +259,12 @@ def make_fig1(audit: Dict[str, Any]) -> None:
             zorder=7,
         )
 
-    # Attained witness labels
-    att_offsets = [
-        (-0.14, -0.048, "right", "top"),
-        (0.0, 0.036, "center", "bottom"),
-        (0.0, 0.036, "center", "bottom"),
-        (0.0, 0.036, "center", "bottom"),
-        (0.0, 0.036, "center", "bottom"),
-        (0.0, 0.036, "center", "bottom"),
-    ]
+    # Attained witness + exact P^(3),2_p match labels
     for i, row in enumerate(landscape):
-        dx, dy, ha_a, va_a = att_offsets[i]
+        if i == 0:
+            dx, dy, ha_a, va_a = -0.15, -0.042, "right", "top"
+        else:
+            dx, dy, ha_a, va_a = 0.0, 0.042, "center", "bottom"
         ax.text(
             x[i] + dx,
             attained_y[i] + dy,
@@ -273,7 +274,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
             ha=ha_a,
             va=va_a,
             fontweight="bold",
-            zorder=7,
+            zorder=8,
         )
 
     # Semi-Clifford 1/p labels cleanly below triangles
@@ -289,14 +290,14 @@ def make_fig1(audit: Dict[str, Any]) -> None:
             zorder=7,
         )
 
-    # Callout for Qubit Empirical Vacuum — placed cleanly in the open top-right lavender space!
+    # Callout for Qubit Empirical Vacuum — placed cleanly in the open top-right lavender space
     ax.annotate(
-        f"Qubit empirical vacuum on $(3/4, 1)$\n"
+        f"Qubit empirical vacuum on $({landscape[0]['attained_exact']}, 1)$\n"
         f"{vacuum_hits} hits across {sp_sweep['total_trials']:,} Sp trials + T4 GPU\n"
-        f"({sp_sweep['hits_at_3_4']:,} at $3/4$; {sp_sweep['hits_in_C4']:,} in "
+        f"({sp_sweep['hits_at_3_4']:,} at ${landscape[0]['attained_exact']}$; {sp_sweep['hits_in_C4']:,} in "
         + r"$\mathcal{C}^{(4)}$)",
-        xy=(0.25, 0.905),
-        xytext=(2.62, 0.905),
+        xy=(0.25, 0.875),
+        xytext=(2.58, 0.905),
         fontsize=8.3,
         color=VERMILION,
         ha="left",
@@ -317,12 +318,40 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         zorder=8,
     )
 
+    # Highlight callout for EXACT SHARP P^(3),2_p == (2p-1)/p^2 match for all odd p >= 3!
+    ax.annotate(
+        r"EXACT SHARP MATCH (Thm. 8(3))" + "\n"
+        r"Proved $\mathcal{P}^{(3),2}_p$ ceiling $= \frac{2p-1}{p^2}$" + "\n"
+        r"overlaps $V_{5/9},\, V_p^{(7)}$ with zero gap",
+        xy=(3.06, p32_y[3] + 0.020),
+        xytext=(3.28, 0.505),
+        fontsize=8.3,
+        color="#9E5409",
+        fontweight="bold",
+        ha="left",
+        va="center",
+        bbox=dict(
+            boxstyle="round,pad=0.36",
+            facecolor=AMBER_BG,
+            edgecolor=AMBER,
+            linewidth=1.0,
+        ),
+        arrowprops=dict(
+            arrowstyle="-|>",
+            mutation_scale=12,
+            color=AMBER,
+            lw=1.2,
+            connectionstyle="arc3,rad=-0.12",
+        ),
+        zorder=8,
+    )
+
     # Witness callouts — cleanly placed in open white regions with ZERO overlaps!
     ax.annotate(
         r"$V_{\mathrm{tiny}},\, V_{\mathrm{3q,new}}$" + "\n" + r"$V_5,\, V^{(3)}$",
-        xy=(0.03, attained_y[0] - 0.015),
-        xytext=(0.14, 0.565),
-        fontsize=8.3,
+        xy=(0.04, attained_y[0] - 0.015),
+        xytext=(0.18, 0.565),
+        fontsize=8.2,
         color=CHARCOAL,
         ha="left",
         va="center",
@@ -331,9 +360,9 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     )
     ax.annotate(
         r"$V_{5/9},\, V_3^{(7)}$" + "\n(refutes De Silva $k=3$)",
-        xy=(1.03, attained_y[1] + 0.01),
-        xytext=(1.32, 0.650),
-        fontsize=8.3,
+        xy=(1.05, attained_y[1] + 0.018),
+        xytext=(1.32, 0.648),
+        fontsize=8.2,
         color=CHARCOAL,
         ha="left",
         va="center",
@@ -341,10 +370,12 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         zorder=7,
     )
     ax.annotate(
-        r"Universal 7-qudit $V_p^{(7)}$" + "\n" + r"(14/14 gens pass, $\forall p \geq 3$)",
-        xy=(2.05, attained_y[2] + 0.015),
-        xytext=(2.32, 0.485),
-        fontsize=8.3,
+        r"Universal 7-qudit $V_p^{(7)}$"
+        + "\n"
+        + rf"({vp7_gens_pass}/{vp7_gens_tot} gens pass, $\forall p \geq 3$)",
+        xy=(2.05, attained_y[2] + 0.018),
+        xytext=(2.18, 0.510),
+        fontsize=8.1,
         color=CHARCOAL,
         ha="left",
         va="center",
@@ -353,16 +384,14 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     )
 
     xlabels = [
-        "$p = 2$\n(qubits)",
-        "$p = 3$\n(qutrits)",
-        "$p = 5$",
-        "$p = 7$",
-        "$p = 11$",
-        "$p = 13$",
+        f"$p = {row['p']}$\n(qubits)"
+        if row["p"] == 2
+        else (f"$p = {row['p']}$\n(qutrits)" if row["p"] == 3 else f"$p = {row['p']}$")
+        for row in landscape
     ]
     ax.set_xticks(x)
     ax.set_xticklabels(xlabels)
-    ax.set_xlim(-0.52, 5.42)
+    ax.set_xlim(-0.56, 5.45)
     ax.set_ylim(0.0, 1.09)
     ax.set_ylabel(r"Good-Pauli Density $\mu_3(V) = |S_3(V)| / p^{2n}$")
     ax.set_xlabel(r"Prime Local Dimension $p$", labelpad=8)
@@ -378,13 +407,13 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     # Legend placed cleanly below xlabel with ample clearance
     ax.legend(
         loc="upper center",
-        bbox_to_anchor=(0.5, -0.18),
+        bbox_to_anchor=(0.5, -0.175),
         ncol=2,
         frameon=True,
         facecolor=LIGHT_BG,
         edgecolor="#CBD5E1",
         framealpha=0.97,
-        columnspacing=1.3,
+        columnspacing=1.2,
     )
 
     fig.subplots_adjust(bottom=0.25, top=0.91, left=0.08, right=0.98)
@@ -596,7 +625,7 @@ def make_fig2(audit: Dict[str, Any]) -> None:
         edgecolor="white",
         linewidth=0.7,
         zorder=7,
-        label=r"Global $V_7$ ($p=2$, $n=7$): $\mu_3 = 17/32$",
+        label=rf"Global $V_7$ ($p={v7['p']}$, $n={v7['n']}$): $\mu_3 = {v7['global_mu3_exact']}$",
     )
     ax2.scatter(
         [3.0, 3.0, 4.0],
@@ -640,7 +669,7 @@ def make_fig2(audit: Dict[str, Any]) -> None:
     )
 
     ax2.annotate(
-        rf"$V_7$ global: {v7_global:.5f} ($17/32$)",
+        rf"$V_7$ global: {v7_global:.5f} (${v7['global_mu3_exact']}$)",
         xy=(3.07, v7_global),
         xytext=(3.88, 0.505),
         fontsize=8.1,
@@ -724,12 +753,16 @@ def add_box(
     body_size: float = 8.1,
     lw: float = 1.4,
     linestyle: str = "-",
+    pad: float = 0.006,
+    title_offset: float = 0.014,
+    body_top_offset: float = 0.046,
+    body_bot_offset: float = 0.014,
 ) -> None:
     patch = FancyBboxPatch(
         (x, y),
         w,
         h,
-        boxstyle="round,pad=0.010,rounding_size=0.016",
+        boxstyle=f"round,pad={pad},rounding_size=0.014",
         facecolor=facecolor,
         edgecolor=edgecolor,
         linewidth=lw,
@@ -737,8 +770,7 @@ def add_box(
         zorder=3,
     )
     ax.add_patch(patch)
-    # Title near top of box
-    title_y = y + h - 0.022
+    title_y = y + h - title_offset
     ax.text(
         x + w / 2.0,
         title_y,
@@ -750,10 +782,9 @@ def add_box(
         color=title_color,
         zorder=5,
     )
-    # Evenly spaced individual body lines prevent any tall-math vertical collision!
     n_lines = len(body_lines)
-    top_body = y + h - 0.072
-    bot_body = y + 0.017
+    top_body = y + h - body_top_offset
+    bot_body = y + body_bot_offset
     if n_lines == 1:
         ys = [(top_body + bot_body) / 2.0]
     else:
@@ -810,11 +841,19 @@ def add_arrow(
 
 def make_fig3(audit: Dict[str, Any]) -> None:
     consts = audit["separation_and_constants"]["analytic_constants"]
+    landscape = consts["density_landscape"]
+    hc = audit["headline_constants"]
     bi = audit["biunitary_and_weil"]["biunitary_obstruction"]
     v59 = audit["odd_prime_witnesses"]["V_5_9"]
+    vp7_5 = audit["odd_prime_witnesses"]["V_p_7"]["primes"]["5"]
     sp_sweep = audit["empirical_census_and_gpu"]["cuda_gpu_runs"][
         "Sp2m_F2_phase_transition_sweep"
     ]
+    eb7 = audit["exterior_brace_and_gsc_propE"]["exterior_brace_family"]["p3_m7_r127"]
+    bi3 = audit["p32_biunitary_and_uniformity"]["double_non_C4_100pct_witnesses"][
+        "qubit_3q_irreducible_entangled"
+    ]
+
     sp_trials = sp_sweep["total_trials"]
     sp_vac = sp_sweep["hits_in_3_4_to_1"]
     eps5_ratio = consts["thm2b_eps5_over_eta"]
@@ -822,32 +861,35 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     C4_val = consts["C4_2605_26983"]
     bi_pass = bi["V1_Wh_V0dag_in_C3_passed"]
     bi_tot = bi["V1_Wh_V0dag_in_C3_total"]
+    tau_p2 = landscape[0]["thm9_tau_exact"]
+    tau_p3 = landscape[1]["thm9_tau_exact"]
+    tau_p7 = landscape[3]["thm9_tau_exact"]
 
-    fig, ax = plt.subplots(figsize=(12.4, 7.0))
+    fig, ax = plt.subplots(figsize=(13.6, 8.6))
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.0)
     ax.axis("off")
 
     ax.text(
         0.5,
-        0.980,
-        r"Structural Architecture of the $99\%$ $P^5$ Reduction Pipeline & Closure Frontier",
+        0.992,
+        r"Structural Architecture of the $99\%$ $P^5$ Reduction Pipeline & Expanded Closure Frontier",
         ha="center",
         va="top",
-        fontsize=13.2,
+        fontsize=13.5,
         fontweight="bold",
         color=CHARCOAL,
     )
 
-    # ---------- TIER 1: UNCONDITIONAL REDUCTION SPINE (y = 0.695 .. 0.925) ----------
-    y_top = 0.690
-    h_top = 0.240
+    # ---------- TIER 1: UNCONDITIONAL REDUCTION SPINE (y = 0.752 .. 0.942) ----------
+    y_top = 0.752
+    h_top = 0.190
 
     add_box(
         ax,
         0.015,
         y_top,
-        0.250,
+        0.248,
         h_top,
         title=r"1. High $P^5$ Uniformity Input",
         body_lines=[
@@ -859,13 +901,18 @@ def make_fig3(audit: Dict[str, Any]) -> None:
         facecolor=NAVY_BG,
         edgecolor=NAVY,
         title_color=NAVY,
+        title_size=9.1,
+        body_size=7.9,
+        title_offset=0.014,
+        body_top_offset=0.052,
+        body_bot_offset=0.016,
     )
 
     add_box(
         ax,
-        0.340,
+        0.333,
         y_top,
-        0.290,
+        0.280,
         h_top,
         title=r"2. Obstacle 2 ($\mathcal{P}^{(3),6}$) Bypassed",
         body_lines=[
@@ -877,50 +924,60 @@ def make_fig3(audit: Dict[str, Any]) -> None:
         facecolor=NAVY_BG,
         edgecolor=NAVY,
         title_color=NAVY,
+        title_size=9.1,
+        body_size=7.9,
+        title_offset=0.014,
+        body_top_offset=0.052,
+        body_bot_offset=0.016,
     )
 
     add_box(
         ax,
-        0.700,
+        0.691,
         y_top,
-        0.285,
+        0.294,
         h_top,
-        title=r"3. Maximal $k$-Block-Diagonal Form",
+        title=r"3. Block-Diagonal & Uniformity Split",
         body_lines=[
-            r"$\mu_3(W) > \tau_p$ ($7/8,\; 5/6,\; (11+\sqrt{17})/20,\; 3/4$)",
-            r"Flat-spectrum isotropic algebra $\Rightarrow S_1(W) \neq \{0\}$",
-            r"$W \sim_C \bigoplus_z |z\rangle\langle z| \otimes V_z$  ($z \in \mathbb{F}_p^k,\; 1 \leq k \leq n-1$)",
-            r"Coupled ratios: $V_{z+a} V_z^* \in \mathcal{P}^{(3),2}_p(n-k)$",
+            rf"$\mu_3(W) > \tau_p$ (${tau_p2},\; {tau_p3},\; (11+\sqrt{{17}})/20,\; {tau_p7}$)",
+            r"$S_1(W) \neq \{0\} \Rightarrow W \sim_C \bigoplus_z |z\rangle\langle z| \otimes V_z$ (Thm. 9)",
+            rf"Block-Uniformity ($\mu_3 > {hc['block_uniformity_threshold']}$, Thm. 11): $S_r(V_z)=S_r(V_0)$",
+            r"Split: World 1 ($V_z \in \mathcal{C}^{(4)}$) vs. World 2 ($V_z \notin \mathcal{C}^{(4)}$)",
         ],
         facecolor="#F3EFFA",
         edgecolor=PURPLE,
         title_color=PURPLE,
+        title_size=9.1,
+        body_size=7.85,
+        title_offset=0.014,
+        body_top_offset=0.052,
+        body_bot_offset=0.016,
     )
 
-    # Spine Arrows
+    # Spine Arrows (ample clearance on both sides!)
     add_arrow(
         ax,
-        (0.277, y_top + h_top / 2.0),
-        (0.328, y_top + h_top / 2.0),
+        (0.273, y_top + h_top / 2.0),
+        (0.323, y_top + h_top / 2.0),
         label="Thm. 2(b)",
-        label_pos=(0.3025, y_top + h_top / 2.0 + 0.044),
+        label_pos=(0.298, y_top + h_top / 2.0 + 0.036),
         color=NAVY,
     )
     add_arrow(
         ax,
-        (0.642, y_top + h_top / 2.0),
-        (0.688, y_top + h_top / 2.0),
-        label="Thm. 9",
-        label_pos=(0.665, y_top + h_top / 2.0 + 0.044),
+        (0.623, y_top + h_top / 2.0),
+        (0.681, y_top + h_top / 2.0),
+        label="Thms. 9, 11",
+        label_pos=(0.652, y_top + h_top / 2.0 + 0.036),
         color=PURPLE,
     )
 
-    # ---------- TIER 2: CLOSED REGIMES (LEFT) vs REMAINING FRONTIER (RIGHT) ----------
+    # ---------- TIER 2: CLOSED REGIMES (LEFT, 3x2) vs BLOCK-UNIFORMITY FRONTIER (RIGHT) ----------
     left_frame = FancyBboxPatch(
-        (0.015, 0.028),
-        0.545,
-        0.555,
-        boxstyle="round,pad=0.010,rounding_size=0.016",
+        (0.015, 0.018),
+        0.560,
+        0.652,
+        boxstyle="round,pad=0.008,rounding_size=0.016",
         facecolor=TEAL_BG,
         edgecolor=TEAL,
         linewidth=1.6,
@@ -928,111 +985,165 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     )
     ax.add_patch(left_frame)
     ax.text(
-        0.2875,
-        0.573,
-        r"UNCONDITIONALLY CLOSED REGIMES (Theorem 8: $\mu_3(W) \leq c < 1 \Rightarrow W \in \mathcal{C}^{(4)}_p$)",
+        0.295,
+        0.662,
+        r"UNCONDITIONALLY CLOSED REGIMES (Theorems 8, 10, 11 & 12)",
         ha="center",
         va="top",
-        fontsize=9.2,
+        fontsize=9.3,
         fontweight="bold",
         color="#116359",
         zorder=5,
     )
 
-    cw, ch = 0.248, 0.222
-    xL1, xL2 = 0.030, 0.296
-    yL_top, yL_bot = 0.298, 0.046
+    cw, ch = 0.255, 0.178
+    xL1, xL2 = 0.029, 0.305
+    yL_r1, yL_r2, yL_r3 = 0.440, 0.236, 0.032
 
     add_box(
         ax,
         xL1,
-        yL_top,
+        yL_r1,
         cw,
         ch,
-        title=r"(8.1) Semi-Clifford $\mathsf{SC}_p(n)$",
+        title=r"(8.1 & 11) Semi-Clifford & Bi-Unitary",
         body_lines=[
-            r"$S_3(W)$ is a proper subgroup",
-            r"Sharp ceiling: $\mu_3(W) \leq 1/p$",
-            r"All primes $p \geq 2$, all $n \geq 1$",
-            r"(Rules out $k = n$ diagonal case)",
+            rf"$\mathsf{{SC}}_p(n)$: sharp $\mu_3 \leq {hc['sc_c4_biunitary_ceiling_odd']}$ ($\forall p \geq 2$, subgroup)",
+            r"Bi-unitary $\mathsf{SC}_p \cap \mathcal{C}^{(4)}_p$ (Thm. 11, Lin. Collapse):",
+            rf"Odd $p$: affine subspace $\mu_3(A,B) > {hc['sc_c4_biunitary_ceiling_odd']} \Rightarrow 1$",
+            rf"Qubit $p=2$ ic: $\mu_3(B,A) > {hc['sc_c4_biunitary_ceiling_qubit']} \Rightarrow 1$",
         ],
         facecolor="white",
         edgecolor=TEAL,
         title_color="#116359",
-        title_size=8.9,
-        body_size=8.0,
+        title_size=8.5,
+        body_size=7.65,
         lw=1.1,
+        body_top_offset=0.048,
+        body_bot_offset=0.015,
     )
 
     add_box(
         ax,
         xL2,
-        yL_top,
+        yL_r1,
         cw,
         ch,
         title=r"(8.2) All 1-Control Qubit Gates",
         body_lines=[
-            r"$W = \mathrm{ctrl}_0(C)(I_0 \otimes W_1)$ ($p=2$)",
+            r"$W = \mathrm{ctrl}_0(C)(I_0 \otimes W_1)$ ($p=2$, all $m \geq 1$)",
             r"2-line quadratic collapse in $v$",
-            r"Ceiling: $\mu_3(W) \leq 7/8$ and $(\star_4)$",
-            rf"All $m \geq 1$ ({sp_vac}/{sp_trials:,} in $(3/4, 1)$)",
+            rf"Ceiling: $\mu_3(W) \leq {tau_p2}$ and $(\star_4)$",
+            rf"Vacuum: {sp_vac}/{sp_trials:,} in $({landscape[0]['attained_exact']}, 1)$",
         ],
         facecolor="white",
         edgecolor=TEAL,
         title_color="#116359",
-        title_size=8.9,
-        body_size=8.0,
+        title_size=8.5,
+        body_size=7.65,
         lw=1.1,
+        body_top_offset=0.048,
+        body_bot_offset=0.015,
     )
 
     add_box(
         ax,
         xL1,
-        yL_bot,
+        yL_r2,
         cw,
         ch,
-        title=r"(8.3) Two-Gate Products $\mathcal{P}^{(3),2}_p$",
+        title=r"(8.3) EXACT Sharp $\mathcal{P}^{(3),2}_p$ Ceiling",
         body_lines=[
-            r"Odd $p$: degree-$\leq 4$ via Thm. 5",
-            r"$\mu_3 \leq 8/9\,(p=3),\; 4/5\,(p=5),\; 4/p\,(p\geq 7)$",
-            r"Sharp $(2p-1)/p^2$ on $D_1 F D_2 F^*$",
-            r"$p=2$ inv-closed: $\mu_3 \leq 63/64$",
+            r"Linear Collapse (Thm. 5(4)) + parity split",
+            rf"Odd $p \geq 3$: EXACT $\mu_3 \leq {hc['p32_exact_sharp_odd']}$ (zero gap!)",
+            rf"Matches $V_{{5/9}}$ (${v59['mu3_exact']}$) & $V_p^{{(7)}}$ (${vp7_5['mu3_exact']}, \dots$)",
+            rf"Qubit $p=2$ inv-closed: $\mu_3 \leq {hc['p32_ic_qubit']}$",
         ],
         facecolor="white",
         edgecolor=TEAL,
         title_color="#116359",
-        title_size=8.9,
-        body_size=8.0,
+        title_size=8.5,
+        body_size=7.65,
         lw=1.1,
+        body_top_offset=0.048,
+        body_bot_offset=0.015,
     )
 
     add_box(
         ax,
         xL2,
-        yL_bot,
+        yL_r2,
         cw,
         ch,
-        title=r"(8.4) 100% of $k$-Block-Clifford $\mathcal{F}_2$",
+        title=r"(8.4) 100% of $\mathcal{F}_2(k, m)$ — ALL Primes",
         body_lines=[
-            r"$W = \bigoplus_z |z\rangle\langle z| \otimes C_z$ ($C_z \in \mathcal{C}^{(2)}_p$)",
-            r"Arbitrary $z \mapsto C_z$ (all $k, m \geq 1$)",
-            r"Weil $S$-cancel + Univ. $\Delta^D$ Lemma",
-            r"Odd $p \geq 3$: $\mu_3(W) \leq 1 - 2^{-18}$",
+            r"$W = \bigoplus_z |z\rangle\langle z| \otimes C_z$ ($C_z \in \mathcal{C}^{(2)}_p$, $\forall k,m$)",
+            rf"Odd $p \geq 3$: $\mu_3 \leq 1 - 2^{{-{hc['odd_f2km_gap_exp']}}}$ (Weil $S$-cancel)",
+            rf"Qubit $p = 2$: $\mu_3 \leq 1 - 2^{{-{hc['qubit_f2km_gap_exp']}}}$ (zero-cocycle!)",
+            r"Bypasses Brown–Arf $\mu_8$ cocycle trap",
         ],
         facecolor="white",
         edgecolor=TEAL,
         title_color="#116359",
-        title_size=8.9,
-        body_size=8.0,
+        title_size=8.5,
+        body_size=7.65,
         lw=1.1,
+        body_top_offset=0.048,
+        body_bot_offset=0.015,
     )
 
-    # Right Frame: Remaining Open Frontier & Proved Obstructions
+    add_box(
+        ax,
+        xL1,
+        yL_r3,
+        cw,
+        ch,
+        title=r"(10) $\mathcal{F}_3$ & $\mathcal{D}^{(4)}$-Twisted $\mathcal{F}_2$ (Odd $p$)",
+        body_lines=[
+            r"100% of $\mathcal{F}_3(k,m)$ ($V_z \in \mathcal{C}^{(3)}_p$, arbitrary):",
+            rf"$\mu_3 \leq 1 - 2^{{-{hc['odd_f3km_gap_exp_p5']}}}$ ($p \geq 5$), $1 - 2^{{-{hc['odd_f3km_gap_exp_p3']}}}$ ($p=3$)",
+            r"$\mathcal{F}_2(k,m) \cdot (I_k \otimes V_0)$ ($V_0 \in \mathsf{SC}_p \cap \mathcal{C}^{(4)}_p$):",
+            rf"$\mu_3 \leq 1 - 2^{{-{hc['odd_d4twist_gap_exp_p5']}}}$ ($p \geq 5$), $1 - 2^{{-{hc['odd_d4twist_gap_exp_p3']}}}$ ($p=3$)",
+        ],
+        facecolor="white",
+        edgecolor=TEAL,
+        title_color="#116359",
+        title_size=8.4,
+        body_size=7.55,
+        lw=1.1,
+        body_top_offset=0.048,
+        body_bot_offset=0.015,
+    )
+
+    add_box(
+        ax,
+        xL2,
+        yL_r3,
+        cw,
+        ch,
+        title=r"(12) $\mathsf{GSC}_p(n)$ Biquadratic & $\deg(\pi^{-1})\leq 3$",
+        body_lines=[
+            r"Arbitrary $V = C_L \widetilde{D} \Pi C_R \in \mathsf{GSC}_p(n)$ (odd $p$)",
+            rf"$\mu_3 > {hc['gsc_propE_biquad_threshold']} \Rightarrow \deg_x\Phi,\, \deg_w\Phi \leq 2$",
+            rf"$\mu_3 > {hc['gsc_propE_deg_inv_threshold']} \Rightarrow \deg(\pi^{{-1}}) \leq 3$",
+            r"Zero-inverse proof (holds at $\deg(\pi)\to\infty$)",
+        ],
+        facecolor="white",
+        edgecolor=TEAL,
+        title_color="#116359",
+        title_size=8.3,
+        body_size=7.55,
+        lw=1.1,
+        body_top_offset=0.048,
+        body_bot_offset=0.015,
+    )
+
+    # Right Frame: Block-Uniformity Split & Sharp Frontier
     right_frame = FancyBboxPatch(
-        (0.585, 0.028),
-        0.400,
-        0.555,
-        boxstyle="round,pad=0.010,rounding_size=0.016",
+        (0.596, 0.018),
+        0.389,
+        0.652,
+        boxstyle="round,pad=0.008,rounding_size=0.016",
         facecolor=AMBER_BG,
         edgecolor=AMBER,
         linewidth=1.6,
@@ -1041,94 +1152,129 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     )
     ax.add_patch(right_frame)
     ax.text(
-        0.785,
-        0.573,
-        r"EXACT REMAINING FRONTIER & BLOCKED ROUTES",
+        0.7905,
+        0.662,
+        r"BLOCK-UNIFORMITY SPLIT & SHARP FRONTIER",
         ha="center",
         va="top",
-        fontsize=9.2,
+        fontsize=9.3,
         fontweight="bold",
         color="#9E5409",
         zorder=5,
     )
 
-    # Cleanly spaced 3 stacked cards inside right_frame (0.022+ vertical gaps between every box!)
+    # 4 cleanly stacked cards inside right_frame with crisp vertical gaps & zero line collisions!
     add_box(
         ax,
-        0.600,
-        0.378,
-        0.370,
-        0.150,
-        title=r"Sole Remaining Bridge: $\mathcal{P}^{(3),2}$-Coupled Blocks",
+        0.610,
+        0.470,
+        0.361,
+        0.148,
+        title=r"World 1: $\mathcal{F}_4(k,m)$ & Unbounded $\deg(\pi)$",
         body_lines=[
-            r"Upgrade Thm. 8(4) from $V_z \in \mathcal{C}^{(2)}_p(m)$ to general",
-            r"$V_z \in U(p^m)$ obeying $V_{z+a} V_z^* \in \mathcal{P}^{(3),2}_p(m)$",
-            r"$\Rightarrow$ unconditional $\mu_3^*(p) < 1$ & $O(1/\varepsilon)$ $\mathcal{C}^{(4)}$ tester",
+            r"All blocks $V_z \in \mathcal{C}^{(4)}_p(m)$, $V_{z+a} V_z^* \in \mathcal{C}^{(3)}_p(m)$",
+            rf"Obstruction (Thm. 12): $\Pi_m \in \mathcal{{C}}^{{({eb7['clifford_hierarchy_level']})}}_{eb7['p']}(2^m-1)$",
+            rf"has $\deg(\pi_m^{{-1}})={eb7['deg_pi_inv']}$ yet $\deg(\pi_m)=m\to\infty$ ($r={eb7['r_qudits']}: \deg={eb7['deg_pi']}$)",
+            r"Frontier: clear $L_w^{-T}$ in $T_{\Pi_{a,0}^*}$ & non-SC $\mathcal{C}^{(4)}$ blocks",
         ],
         facecolor="white",
         edgecolor=AMBER,
         title_color="#9E5409",
-        title_size=8.8,
-        body_size=7.95,
-        lw=1.3,
+        title_size=8.45,
+        body_size=7.45,
+        lw=1.25,
         linestyle="--",
+        title_offset=0.012,
+        body_top_offset=0.042,
+        body_bot_offset=0.013,
     )
 
     add_box(
         ax,
-        0.600,
-        0.192,
-        0.370,
-        0.152,
+        0.610,
+        0.300,
+        0.361,
+        0.148,
+        title=r"World 2: Iterated Wire Extraction $Z_k$",
+        body_lines=[
+            r"All blocks $V_z \notin \mathcal{C}^{(4)}_p(m)$ (Case II, Thm. 11)",
+            r"Shared wire $Z_k \in R_x$: $V^* Z_k V = \mathrm{diag}(\omega_p^{f_k(z)}) Z_k$",
+            r"$\deg(f_k) \in \{2, 3\}$, $W \subseteq L_{k+1}^\perp$, $W \cap L_{k+1}$ invariant",
+            r"Frontier: close iterated $P_f \widetilde{V}$ (zero-loss $\mu_3 \leq \mu_3(V_0)$)",
+        ],
+        facecolor="white",
+        edgecolor=PURPLE,
+        title_color=PURPLE,
+        title_size=8.45,
+        body_size=7.45,
+        lw=1.25,
+        linestyle="--",
+        title_offset=0.012,
+        body_top_offset=0.042,
+        body_bot_offset=0.013,
+    )
+
+    add_box(
+        ax,
+        0.610,
+        0.150,
+        0.361,
+        0.128,
         title=r"Proved Obstructions (Naive Routes Ruled Out)",
         body_lines=[
-            r"$\bullet$ Isolated $(\star_m)$, $(\mathcal{L}_3)$, Lemma A refuted $\forall m \geq 3, \forall p \geq 2$ (Thm. 6)",
-            rf"$\bullet$ Bi-unitary induction fails: $V_1 W_h V_0^* \in \mathcal{{C}}^{{(3)}}_3$ for {bi_pass}/{bi_tot}",
-            r"Paulis with $V_1 = D_1^* \in \mathcal{C}^{(3)}_3$ yet $V_0 = V_{5/9}^* \notin \mathcal{C}^{(4)}_3$",
+            r"$\bullet$ Isolated $(\star_m)$, $(\mathcal{L}_3)$, Lemma A refuted $\forall m\geq 3, \forall p\geq 2$ (Thm. 6)",
+            rf"$\bullet$ 100%-passing non-$\mathcal{{C}}^{{(4)}}$ pairs: {bi_pass}/{bi_tot} Prop. 5 & {bi3['mu3_AB_passed']}/{bi3['mu3_AB_total']} 3q ent.",
+            rf"  (Schmidt {bi3['operator_schmidt_ranks_A']}/{bi3['operator_schmidt_ranks_B']}, $|S_1(A)\cap S_1(B)|={bi3['S1_A_cap_S1_B_size']}$; blocked by Thm. 11)",
         ],
         facecolor=RED_BG,
         edgecolor=VERMILION,
         title_color=VERMILION,
-        title_size=8.8,
-        body_size=7.75,
+        title_size=8.45,
+        body_size=7.35,
         lw=1.1,
+        title_offset=0.012,
+        body_top_offset=0.044,
+        body_bot_offset=0.015,
     )
 
     add_box(
         ax,
-        0.600,
-        0.044,
-        0.370,
-        0.114,
+        0.610,
+        0.032,
+        0.361,
+        0.096,
         title=r"Conjectured Sharp Global Ceilings (Thm. 7 + GPU)",
         body_lines=[
-            r"Qubits: $\mu_3^*(2) = 3/4$  ($V_{\mathrm{tiny}},\, V_{\mathrm{3q,new}},\, V_5,\, V^{(3)}$)",
-            rf"Odd $p \geq 3$: $\mu_3^*(p) = (2p-1)/p^2$  ($\|V_{{5/9}}\|_{{P^5}} = {v59['P5_norm_exact_float']:.4f}$)",
+            rf"Qubits: $\mu_3^*(2) = {landscape[0]['attained_exact']}$  ($V_{{\mathrm{{tiny}}}},\, V_{{\mathrm{{3q,new}}}},\, V_5,\, V^{{(3)}}$)",
+            rf"Odd $p \geq 3$: $\mu_3^*(p) = {hc['p32_exact_sharp_odd']}$  ($\|V_{{5/9}}\|_{{P^5}} = {v59['P5_norm_exact_float']:.4f}$)",
         ],
         facecolor="white",
         edgecolor=NAVY,
         title_color=NAVY,
-        title_size=8.6,
-        body_size=7.9,
+        title_size=8.4,
+        body_size=7.55,
         lw=1.0,
+        title_offset=0.011,
+        body_top_offset=0.045,
+        body_bot_offset=0.016,
     )
 
     # Branching arrows from Box 3 down to Left & Right panels
     add_arrow(
         ax,
-        (0.765, y_top - 0.012),
-        (0.450, 0.595),
-        label=r"If $V_z \in \mathcal{C}^{(2)}_p$ (or SC / 1-ctrl / $\mathcal{P}^{(3),2}$)",
-        label_pos=(0.560, 0.642),
+        (0.750, y_top - 0.010),
+        (0.455, 0.680),
+        label=r"Closed Regimes (Thms. 8, 10, 11, 12)",
+        label_pos=(0.562, 0.714),
         color=TEAL,
         lw=1.85,
     )
     add_arrow(
         ax,
-        (0.845, y_top - 0.012),
-        (0.845, 0.595),
-        label=r"General $V_z$ (open)",
-        label_pos=(0.916, 0.642),
+        (0.840, y_top - 0.010),
+        (0.840, 0.680),
+        label=r"World 1 vs. World 2",
+        label_pos=(0.916, 0.714),
         color=AMBER,
         lw=1.85,
         ls="--",

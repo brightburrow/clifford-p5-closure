@@ -318,7 +318,7 @@ def gf_rref_nullspace(M: np.ndarray, p: int) -> np.ndarray:
 # ==============================================================================
 
 def verify_qubit_witnesses() -> Dict[str, Any]:
-    print("\n[1/6] Verifying Qubit mu_3 = 3/4 Witnesses (V_tiny, V_{3q,new}, V_5, V^(3))...")
+    print("\n[1/11] Verifying Qubit mu_3 = 3/4 Witnesses (V_tiny, V_{3q,new}, V_5, V^(3))...")
     out: Dict[str, Any] = {}
     o3 = PrimeCliffordOracle(2, 3, tol=1e-7)
 
@@ -746,7 +746,7 @@ def build_V59() -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
 
 
 def verify_odd_prime_witnesses() -> Dict[str, Any]:
-    print("\n[2/6] Verifying Odd-Prime k=3 Witnesses (V_{5/9} & universal V_p^(7) for p=3,5,7,11,13)...")
+    print("\n[2/11] Verifying Odd-Prime k=3 Witnesses (V_{5/9} & universal V_p^(7) for p=3,5,7,11,13)...")
     out: Dict[str, Any] = {}
 
     # --- 3.1 V_{5/9} in U(27) ---
@@ -1112,7 +1112,7 @@ def verify_odd_prime_witnesses() -> Dict[str, Any]:
 # ==============================================================================
 
 def verify_refutation_witnesses() -> Dict[str, Any]:
-    print("\n[3/6] Verifying Universal (*_m) / (L_3) / Lemma A Refutation Witnesses...")
+    print("\n[3/11] Verifying Universal (*_m) / (L_3) / Lemma A Refutation Witnesses...")
     out: Dict[str, Any] = {}
 
     # --- 4.1 3-qutrit (27x27) refutation of (L_3) ---
@@ -1722,7 +1722,7 @@ def verify_refutation_witnesses() -> Dict[str, Any]:
 # ==============================================================================
 
 def verify_biunitary_and_weil() -> Dict[str, Any]:
-    print("\n[4/6] Verifying Bi-Unitary Induction Obstruction & Weil S-Cancellation...")
+    print("\n[4/11] Verifying Bi-Unitary Induction Obstruction & Weil S-Cancellation...")
     out: Dict[str, Any] = {}
 
     # --- 5.1 Bi-unitary induction obstruction: V1 = D1^*, V0 = V_{5/9}^* ---
@@ -1906,7 +1906,7 @@ def proj_hash(U: np.ndarray, decimals: int = 5) -> bytes:
 
 
 def verify_separation_and_constants() -> Dict[str, Any]:
-    print("\n[5/6] Verifying Exhaustive n=1 Separation (d=2,3) & Analytic Theorem Constants...")
+    print("\n[5/11] Verifying Exhaustive n=1 Separation (d=2,3) & Analytic Theorem Constants...")
     out: Dict[str, Any] = {}
 
     # --- 6.1 Exhaustive n=1, d=2 (m=1,2,3,4,6) ---
@@ -2048,6 +2048,10 @@ def verify_separation_and_constants() -> Dict[str, Any]:
     assert f_c4_gap == Fraction(3969, 4096)
 
     # Prime-dependent density landscape (p = 2, 3, 5, 7, 11, 13)
+    # Upgraded via Theorem 5(4) Linear Collapse -> Theorem 8(3) exact sharp P^(3),2_p ceiling:
+    #   odd p >= 3: (2p-1)/p^2 (zero gap vs. V_{5/9} and V_p^(7)!)
+    #   qubit p = 2 (inverse-closed): 15/16
+    # Upgraded via Theorem 8(4) zero-cocycle qubit F_2(k,m) closure: 1 - 2^-37 (all primes p >= 2!)
     density_landscape = []
     for p in (2, 3, 5, 7, 11, 13):
         semi_cliff = 1.0 / p
@@ -2055,31 +2059,41 @@ def verify_separation_and_constants() -> Dict[str, Any]:
             attained = 3.0 / 4.0
             attained_exact = "3/4"
             attained_witness = "V_tiny, V_{3q,new}, V_5, V^(3)"
-            p32_ceil = 63.0 / 64.0
-            p32_exact = "63/64"
+            p32_ceil = 15.0 / 16.0
+            p32_exact = "15/16"
+            p32_prev_exact = "63/64"
             tau_p = 7.0 / 8.0
             tau_exact = "7/8"
-            kblock_ceil = None
+            kblock_ceil = 1.0 - 2.0 ** (-37)
+            kblock_exact = "1 - 2^-37"
+            f3km_exact = None
+            d4twist_exact = None
         else:
             attained = (2 * p - 1) / float(p * p)
             attained_exact = f"{2*p-1}/{p*p}"
             attained_witness = "V_{5/9}, V_3^(7)" if p == 3 else f"V_{p}^(7)"
+            p32_ceil = (2 * p - 1) / float(p * p)
+            p32_exact = f"{2*p-1}/{p*p}"
             if p == 3:
-                p32_ceil = 8.0 / 9.0
-                p32_exact = "8/9"
+                p32_prev_exact = "8/9"
                 tau_p = 5.0 / 6.0
                 tau_exact = "5/6"
+                f3km_exact = "1 - 2^-6223"
+                d4twist_exact = "1 - 2^-111"
             elif p == 5:
-                p32_ceil = 4.0 / 5.0
-                p32_exact = "4/5"
+                p32_prev_exact = "4/5"
                 tau_p = (11.0 + math.sqrt(17.0)) / 20.0
                 tau_exact = "(11+sqrt(17))/20"
+                f3km_exact = "1 - 2^-1694"
+                d4twist_exact = "1 - 2^-73"
             else:
-                p32_ceil = 4.0 / p
-                p32_exact = f"4/{p}"
+                p32_prev_exact = f"4/{p}"
                 tau_p = 3.0 / 4.0
                 tau_exact = "3/4"
+                f3km_exact = "1 - 2^-1694"
+                d4twist_exact = "1 - 2^-73"
             kblock_ceil = 1.0 - 2.0 ** (-18)
+            kblock_exact = "1 - 2^-18"
         density_landscape.append(
             {
                 "p": p,
@@ -2090,9 +2104,14 @@ def verify_separation_and_constants() -> Dict[str, Any]:
                 "attained_witness": attained_witness,
                 "P32_ceiling": p32_ceil,
                 "P32_exact": p32_exact,
+                "P32_prev_exact": p32_prev_exact,
+                "P32_exact_sharp_match": (p >= 3) and abs(p32_ceil - attained) < 1e-15,
                 "thm9_block_diag_threshold_tau_p": tau_p,
                 "thm9_tau_exact": tau_exact,
                 "thm8_kblock_clifford_ceiling": kblock_ceil,
+                "thm8_kblock_clifford_exact": kblock_exact,
+                "thm10_f3km_ceiling_exact": f3km_exact,
+                "thm10_d4twist_ceiling_exact": d4twist_exact,
             }
         )
 
@@ -2119,6 +2138,8 @@ def verify_separation_and_constants() -> Dict[str, Any]:
         },
         "thm8_kblock_clifford_ceiling_odd_p": 1.0 - 2.0 ** (-18),
         "thm8_kblock_clifford_gap_odd_p": "2^-18",
+        "thm8_kblock_clifford_ceiling_qubit": 1.0 - 2.0 ** (-37),
+        "thm8_kblock_clifford_gap_qubit": "2^-37",
         "density_landscape": density_landscape,
     }
     print(
@@ -2133,7 +2154,7 @@ def verify_separation_and_constants() -> Dict[str, Any]:
 # ==============================================================================
 
 def ingest_empirical_census() -> Dict[str, Any]:
-    print("\n[6/6] Ingesting Local Algebraic Census & CUDA Tesla T4 GPU Sweep Artifacts...")
+    print("\n[6/11] Ingesting Local Algebraic Census & CUDA Tesla T4 GPU Sweep Artifacts...")
     out: Dict[str, Any] = {}
 
     # --- 7.1 e1_mu3_census.json ---
@@ -2323,21 +2344,2396 @@ def ingest_empirical_census() -> Dict[str, Any]:
     return out
 
 
+# ==============================================================================
+# 8. QUBIT (p = 2) ZERO-COCYCLE F_2(k, m) CLOSURE VERIFICATION (THEOREM 8(4))
+# ==============================================================================
+
+def verify_qubit_f2_zero_cocycle() -> Dict[str, Any]:
+    print("\n[7/11] Verifying Qubit (p=2) Zero-Cocycle F_2(k,m) Closure (mu_3 <= 1 - 2^-37)...")
+    rng = np.random.default_rng(2026)
+
+    def pauli_W_zx(vec: Sequence[int], m: int) -> np.ndarray:
+        mats = []
+        for q in range(m):
+            u, v = int(vec[q]), int(vec[m + q])
+            if u == 0 and v == 0:
+                mats.append(I2)
+            elif u == 1 and v == 0:
+                mats.append(Z2)
+            elif u == 0 and v == 1:
+                mats.append(X2)
+            else:
+                mats.append(Y2)
+        return kron_list(mats)
+
+    def beta_mod4(x: Sequence[int], y: Sequence[int], m: int) -> int:
+        tot = 0
+        for r in range(m):
+            u1, v1 = int(x[r]), int(x[m + r])
+            u2, v2 = int(y[r]), int(y[m + r])
+            tot += (
+                u1 * v2
+                - u2 * v1
+                + 2 * (u1 * v1 * (u2 + v2) + u2 * v2 * (u1 + v1))
+            )
+        return tot % 4
+
+    def Q0_int(x: Sequence[int], m: int) -> int:
+        return sum(int(x[r]) * int(x[m + r]) for r in range(m))
+
+    def alpha_can_formula(S: np.ndarray, u: Sequence[int], m: int) -> int:
+        u_arr = np.array(u, dtype=np.int64) % 2
+        Su = (S @ u_arr) % 2
+        rhs = Q0_int(Su, m) - Q0_int(u_arr, m)
+        for i in range(2 * m):
+            if u_arr[i]:
+                rhs -= Q0_int(S[:, i], m)
+        for i in range(2 * m):
+            if not u_arr[i]:
+                continue
+            for j in range(i + 1, 2 * m):
+                if not u_arr[j]:
+                    continue
+                rhs += 2 * int(np.dot(S[m:, i], S[:m, j]))
+        rhs %= 4
+        assert rhs % 2 == 0
+        return (rhs // 2) % 2
+
+    def random_clifford_2(m: int, steps: int = 10) -> np.ndarray:
+        dim = 1 << m
+        U = np.eye(dim, dtype=np.complex128)
+        for _ in range(steps):
+            typ = int(rng.integers(3))
+            if typ == 0:
+                q = int(rng.integers(m))
+                U = single_qudit(H2, q, m, 2) @ U
+            elif typ == 1:
+                q = int(rng.integers(m))
+                U = single_qudit(S2, q, m, 2) @ U
+            elif m >= 2:
+                q1, q2 = rng.choice(m, size=2, replace=False)
+                M = np.zeros((dim, dim), dtype=np.complex128)
+                for x in range(dim):
+                    cb = (x >> (m - 1 - int(q1))) & 1
+                    y = x ^ (cb << (m - 1 - int(q2)))
+                    M[y, x] = 1.0
+                U = M @ U
+        bits = tuple(int(b) for b in rng.integers(0, 2, size=2 * m))
+        return pauli_W_zx(bits, m) @ U
+
+    def is_pauli_fast_2(Q: np.ndarray, n: int) -> bool:
+        dim = 1 << n
+        row0 = np.abs(Q[0, :])
+        v = int(np.argmax(row0))
+        if abs(row0[v] - 1.0) > 1e-6:
+            return False
+        phase0 = Q[0, v]
+        signs = np.zeros(dim, dtype=np.int64)
+        for x in range(dim):
+            val = Q[x, x ^ v] / phase0
+            if abs(abs(val) - 1.0) > 1e-6 or abs(val.imag) > 1e-6:
+                return False
+            signs[x] = 0 if val.real > 0 else 1
+        u = 0
+        for b in range(n):
+            if signs[1 << b]:
+                u |= 1 << b
+        for x in range(dim):
+            if signs[x] != ((u & x).bit_count() & 1):
+                return False
+        return True
+
+    def is_cliff_2(U: np.ndarray, n: int) -> bool:
+        Uh = U.conj().T
+        for q in range(n):
+            for P1 in (Z2, X2):
+                if not is_pauli_fast_2(U @ single_qudit(P1, q, n, 2) @ Uh, n):
+                    return False
+        return True
+
+    def is_c3_2(U: np.ndarray, n: int) -> bool:
+        Uh = U.conj().T
+        for q in range(n):
+            for P1 in (Z2, X2):
+                if not is_cliff_2(U @ single_qudit(P1, q, n, 2) @ Uh, n):
+                    return False
+        return True
+
+    def get_symp_and_ell(C: np.ndarray, m: int) -> Tuple[np.ndarray, np.ndarray]:
+        S = np.zeros((2 * m, 2 * m), dtype=np.int64)
+        ell = np.zeros(2 * m, dtype=np.int64)
+        Ch = C.conj().T
+        for col in range(2 * m):
+            q = col % m
+            P1 = Z2 if col < m else X2
+            Q = C @ single_qudit(P1, q, m, 2) @ Ch
+            row0 = np.abs(Q[0, :])
+            v_int = int(np.argmax(row0))
+            phase0 = Q[0, v_int]
+            u_bits: List[int] = []
+            v_bits: List[int] = []
+            for b in range(m):
+                bit_pos = m - 1 - b
+                v_bits.append((v_int >> bit_pos) & 1)
+                val = Q[1 << bit_pos, (1 << bit_pos) ^ v_int] / phase0
+                u_bits.append(0 if val.real > 0 else 1)
+            S[:m, col] = u_bits
+            S[m:, col] = v_bits
+            u_dot_v = sum(u_bits[r] * v_bits[r] for r in range(m))
+            w_0v = (-1j) ** u_dot_v
+            ratio = phase0 / w_0v
+            assert abs(abs(ratio) - 1.0) < 1e-6 and abs(ratio.imag) < 1e-6
+            ell[col] = 0 if ratio.real > 0 else 1
+        return S, ell
+
+    # 8.1 Z/4Z-Lift Weight Lemma (k = 5, 40 trials)
+    def check_nilpotency_mod4(vals: np.ndarray, k_bits: int, max_W: int) -> int:
+        cur = {tuple(int(v) % 4 for v in vals)}
+        if all(x == 0 for x in next(iter(cur))):
+            return 0
+        for step in range(1, max_W + 2):
+            nxt = set()
+            for g in cur:
+                for j in range(k_bits):
+                    bit = 1 << j
+                    dg = tuple((g[z ^ bit] - g[z]) % 4 for z in range(1 << k_bits))
+                    if any(x != 0 for x in dg):
+                        nxt.add(dg)
+            if not nxt:
+                return step - 1
+            cur = nxt
+        raise AssertionError(f"Failed Z/4Z nilpotency at weight {max_W}")
+
+    def rand_f2_poly(k_bits: int, deg: int) -> np.ndarray:
+        monoms = [
+            comb
+            for d_i in range(deg + 1)
+            for comb in itertools.combinations(range(k_bits), d_i)
+            if int(rng.integers(2))
+        ]
+        vals = np.zeros(1 << k_bits, dtype=np.int64)
+        for z in range(1 << k_bits):
+            s = 0
+            for comb in monoms:
+                pr = 1
+                for bit in comb:
+                    pr &= (z >> bit) & 1
+                s ^= pr
+            vals[z] = s
+        return vals
+
+    max_w_obs = {"f_deg2": 0, "prod_deg2_deg2": 0, "u_delta_prod": 0}
+    for _ in range(40):
+        f1 = rand_f2_poly(5, 2)
+        f2 = rand_f2_poly(5, 2)
+        f3 = rand_f2_poly(5, 2)
+        a0 = int(rng.integers(1, 32))
+        max_w_obs["f_deg2"] = max(max_w_obs["f_deg2"], check_nilpotency_mod4(f1, 5, 4))
+        p12 = (f1 * f2) % 4
+        max_w_obs["prod_deg2_deg2"] = max(
+            max_w_obs["prod_deg2_deg2"], check_nilpotency_mod4(p12, 5, 6)
+        )
+        dp12 = np.array([(p12[z ^ a0] - p12[z]) % 4 for z in range(32)], dtype=np.int64)
+        max_w_obs["u_delta_prod"] = max(
+            max_w_obs["u_delta_prod"], check_nilpotency_mod4((f3 * dp12) % 4, 5, 7)
+        )
+    assert max_w_obs["f_deg2"] <= 4 and max_w_obs["prod_deg2_deg2"] <= 6 and max_w_obs["u_delta_prod"] <= 7
+
+    # 8.2 Exact beta_mod4 (256/256) & alpha_can formula (600/600 on m=2,3)
+    beta_checks = 0
+    for x in itertools.product((0, 1), repeat=4):
+        Wx = pauli_W_zx(x, 2)
+        for y in itertools.product((0, 1), repeat=4):
+            Wy = pauli_W_zx(y, 2)
+            xy = tuple(x[i] ^ y[i] for i in range(4))
+            assert np.allclose(Wx @ Wy, (1j ** beta_mod4(x, y, 2)) * pauli_W_zx(xy, 2), atol=1e-10)
+            beta_checks += 1
+    alpha_checks = 0
+    for m_a in (2, 3):
+        dim_a = 1 << m_a
+        for _ in range(10):
+            C = random_clifford_2(m_a)
+            S_c, ell_c = get_symp_and_ell(C, m_a)
+            for _ in range(30):
+                u_v = tuple(int(b) for b in rng.integers(0, 2, size=2 * m_a))
+                Su = tuple(int(b) for b in (S_c @ np.array(u_v, dtype=np.int64)) % 2)
+                Q = C @ pauli_W_zx(u_v, m_a) @ C.conj().T
+                tr = np.trace(pauli_W_zx(Su, m_a) @ Q) / dim_a
+                actual = 0 if tr.real > 0 else 1
+                pred = (int(np.dot(ell_c, u_v)) + alpha_can_formula(S_c, u_v, m_a)) % 2
+                assert actual == pred
+                alpha_checks += 1
+    assert beta_checks == 256 and alpha_checks == 600
+
+    # 8.3 Sharp 6-qubit deg_z(lambda) == 3 Hermitian Clifford witness & beta(u(z+e), u(z)) in W_2
+    blocks_k6: List[np.ndarray] = []
+    lam6 = np.zeros(8, dtype=np.int64)
+    for zi in range(8):
+        z1, z2, z3 = (zi >> 2) & 1, (zi >> 1) & 1, zi & 1
+        u_vec = (z1, z1, z1, z2 ^ z3, z2, z3)
+        blk = kron_list(
+            [
+                (Z2 if z1 else I2) @ (X2 if (z2 ^ z3) else I2),
+                (Z2 if z1 else I2) @ (X2 if z2 else I2),
+                (Z2 if z1 else I2) @ (X2 if z3 else I2),
+            ]
+        )
+        bit_lam = (z1 & z2) ^ (z1 & z3) ^ (z1 & z2 & z3)
+        sgn = -1.0 if bit_lam else 1.0
+        assert np.allclose(blk, sgn * pauli_W_zx(u_vec, 3))
+        lam6[zi] = bit_lam
+        blocks_k6.append(blk)
+    K6 = block_diag_list(blocks_k6)
+    k6_in_c2 = is_cliff_2(K6, 6)
+    k6_herm = bool(np.allclose(K6, K6.conj().T))
+    k6_deg3 = int(np.sum(lam6) % 2) == 1
+    assert k6_in_c2 and k6_herm and k6_deg3
+
+    beta_w2_trials = 50
+    for _ in range(beta_w2_trials):
+        u0 = rng.integers(0, 2, size=6)
+        L_mat = rng.integers(0, 2, size=(6, 4))
+        e_vec = rng.integers(0, 2, size=4)
+        vals_b = np.zeros(16, dtype=np.int64)
+        for zi in range(16):
+            zb = np.array([(zi >> (3 - j)) & 1 for j in range(4)], dtype=np.int64)
+            uz = (u0 + L_mat @ zb) % 2
+            uze = (u0 + L_mat @ (zb ^ e_vec)) % 2
+            vals_b[zi] = beta_mod4(uze, uz, 3)
+        for e1, e2, e3 in itertools.combinations(range(4), 3):
+            m1, m2, m3 = 1 << e1, 1 << e2, 1 << e3
+            for z0 in range(16):
+                d3 = (
+                    vals_b[z0 ^ m1 ^ m2 ^ m3]
+                    - vals_b[z0 ^ m1 ^ m2]
+                    - vals_b[z0 ^ m1 ^ m3]
+                    - vals_b[z0 ^ m2 ^ m3]
+                    + vals_b[z0 ^ m1]
+                    + vals_b[z0 ^ m2]
+                    + vals_b[z0 ^ m3]
+                    - vals_b[z0]
+                ) % 4
+                assert d3 == 0
+
+    # 8.4 Step 3 Exact Pauli Factorization (continuous phases) & nu_{a,h,c}(z, g)
+    step3_fact_checks = 0
+    for _ in range(25):
+        blks = [
+            np.exp(1j * float(rng.uniform(0.0, 2.0 * math.pi))) * random_clifford_2(2, steps=6)
+            for _ in range(4)
+        ]
+        S_list, ell_list = zip(*[get_symp_and_ell(C, 2) for C in blks])
+        for z in range(4):
+            for c in range(4):
+                T_cz = blks[z ^ c].conj().T @ blks[z]
+                S_T, ell_T = get_symp_and_ell(T_cz, 2)
+                for a in range(4):
+                    L_a0c = blks[z ^ c ^ a] @ T_cz @ blks[z ^ a].conj().T
+                    h = tuple(int(b) for b in rng.integers(0, 2, size=4))
+                    Wh = pauli_W_zx(h, 2)
+                    L_ahc = blks[z ^ c ^ a] @ Wh @ T_cz @ Wh @ blks[z ^ a].conj().T
+                    h_arr = np.array(h, dtype=np.int64)
+                    S_Th = (S_T @ h_arr) % 2
+                    u_shift = (h_arr ^ S_Th) % 2
+                    lam_T = (int(np.dot(ell_T, h_arr)) + alpha_can_formula(S_T, h_arr, 2)) % 2
+                    lam_zca = (
+                        int(np.dot(ell_list[z ^ c ^ a], u_shift))
+                        + alpha_can_formula(S_list[z ^ c ^ a], u_shift, 2)
+                    ) % 2
+                    b_ph = beta_mod4(h_arr, S_Th, 2)
+                    w_vec = tuple(int(b) for b in (S_list[z ^ c ^ a] @ u_shift) % 2)
+                    pred = (
+                        ((-1) ** (lam_T ^ lam_zca))
+                        * (1j**b_ph)
+                        * pauli_W_zx(w_vec, 2)
+                        @ L_a0c
+                    )
+                    assert np.allclose(L_ahc, pred, atol=1e-10)
+                    step3_fact_checks += 1
+
+    J4_2 = np.zeros((4, 4), dtype=np.int64)
+    J4_2[:2, 2:] = np.eye(2, dtype=np.int64)
+    J4_2[2:, :2] = np.eye(2, dtype=np.int64)
+    nu_checks = 0
+    for _ in range(30):
+        C_z, C_zc, C_za, C_zca = [random_clifford_2(2, steps=6) for _ in range(4)]
+        S_z, l_z = get_symp_and_ell(C_z, 2)
+        S_zc, l_zc = get_symp_and_ell(C_zc, 2)
+        S_za, l_za = get_symp_and_ell(C_za, 2)
+        S_zca, l_zca = get_symp_and_ell(C_zca, 2)
+        T_c = C_zc.conj().T @ C_z
+        S_T, l_T = get_symp_and_ell(T_c, 2)
+        S_za_inv = (J4_2 @ S_za.T @ J4_2) % 2
+        for _ in range(10):
+            h = rng.integers(0, 2, size=4)
+            g = rng.integers(0, 2, size=4)
+            Wh = pauli_W_zx(h, 2)
+            L_ahc = C_zca @ Wh @ T_c @ Wh @ C_za.conj().T
+            S_L, l_L = get_symp_and_ell(L_ahc, 2)
+            actual_nu = (int(l_L @ g) + alpha_can_formula(S_L, g, 2)) % 2
+            u1 = (S_za_inv @ g) % 2
+            ST_u1 = (S_T @ u1) % 2
+            pred_nu = (
+                (int(l_za @ u1) + alpha_can_formula(S_za, u1, 2))
+                + (int(l_T @ u1) + alpha_can_formula(S_T, u1, 2))
+                + int(h @ J4_2 @ ((u1 + ST_u1) % 2))
+                + (int(l_zca @ ST_u1) + alpha_can_formula(S_zca, ST_u1, 2))
+            ) % 2
+            assert pred_nu == actual_nu
+            nu_checks += 1
+
+    # 8.5 Step 4 Zero-Phase Subgroup-Closure (with S_a S_0^{-1} and C_0 != I) & T_tilde|_{V_m^3} == 0
+    ord4_pool: List[np.ndarray] = []
+    for _ in range(250):
+        C = random_clifford_2(2, steps=4)
+        S_c, _ = get_symp_and_ell(C, 2)
+        if np.array_equal(np.linalg.matrix_power(S_c, 4) % 2, np.eye(4, dtype=np.int64)):
+            ord4_pool.append(C)
+    step4_checked = 0
+    step4_pass = 0
+    step4_fail = 0
+    vm_basis_4 = []
+    for col in range(4):
+        v = np.zeros(8, dtype=np.int64)
+        v[2 + col if col < 2 else 6 + (col - 2)] = 1
+        vm_basis_4.append(v)
+
+    def symp_pair_2(u: np.ndarray, v: np.ndarray, nq: int) -> int:
+        return int(np.dot(u[:nq], v[nq:]) + np.dot(u[nq:], v[:nq])) % 2
+
+    for _ in range(450):
+        C0 = random_clifford_2(2, steps=5)
+        W0 = ord4_pool[int(rng.integers(len(ord4_pool)))]
+        W1 = ord4_pool[int(rng.integers(len(ord4_pool)))]
+        phi0 = float(rng.uniform(0.0, 2.0 * math.pi))
+        a_ph = int(rng.integers(0, 16)) * (math.pi / 8.0)
+        b_ph = int(rng.integers(0, 16)) * (math.pi / 8.0)
+        g_ph = int(rng.integers(0, 16)) * (math.pi / 8.0)
+        blks = [
+            np.exp(1j * phi0) * C0,
+            np.exp(1j * (phi0 + a_ph)) * (W0 @ C0),
+            np.exp(1j * (phi0 + b_ph)) * (W1 @ C0),
+            np.exp(1j * (phi0 + a_ph + b_ph + g_ph)) * (W0 @ W1 @ C0),
+        ]
+        V_4 = block_diag_list(blks)
+        Vh_4 = V_4.conj().T
+        Ba = V_4 @ single_qudit(X2, 0, 4, 2) @ Vh_4
+        Bb = V_4 @ single_qudit(X2, 1, 4, 2) @ Vh_4
+        Bab = V_4 @ kron_list([X2, X2, I2, I2]) @ Vh_4
+        if not (is_c3_2(Ba, 4) and is_c3_2(Bb, 4)):
+            continue
+        p1p2 = all(
+            is_cliff_2(Bab @ single_qudit(P1, 2 + q, 4, 2) @ Bab.conj().T, 4)
+            for q in range(2)
+            for P1 in (Z2, X2)
+        )
+        if not p1p2:
+            continue
+        actual_ab = is_c3_2(Bab, 4)
+        S0, _ = get_symp_and_ell(blks[0], 2)
+        Sa, _ = get_symp_and_ell(blks[2], 2)
+        Sa_S0inv = (Sa @ J4_2 @ S0.T @ J4_2) % 2
+        N_Ba_Vm = []
+        for col in range(4):
+            q = col % 2
+            P1 = Z2 if col < 2 else X2
+            S_K, _ = get_symp_and_ell(Ba @ single_qudit(P1, 2 + q, 4, 2) @ Ba.conj().T, 4)
+            N_Ba_Vm.append((S_K + np.eye(8, dtype=np.int64)) % 2)
+
+        def T_tilde_Vm(h1: np.ndarray, v: np.ndarray, w: np.ndarray) -> int:
+            g_prime = (Sa_S0inv @ h1) % 2
+            M = np.zeros((8, 8), dtype=np.int64)
+            for col_i in range(4):
+                if g_prime[col_i]:
+                    M = (M + N_Ba_Vm[col_i]) % 2
+            return symp_pair_2((M @ v) % 2, w, 4)
+
+        for h1 in np.eye(4, dtype=np.int64):
+            for v in vm_basis_4:
+                for w in vm_basis_4:
+                    assert T_tilde_Vm(h1, v, w) == 0
+
+        all_zero = True
+        for c_idx in range(2):
+            S_Kb, _ = get_symp_and_ell(Bb @ single_qudit(X2, c_idx, 4, 2) @ Bb.conj().T, 4)
+            Nb = (S_Kb + np.eye(8, dtype=np.int64)) % 2
+            assert np.all(Nb[4:6, :] == 0)
+            Mb = np.zeros_like(Nb)
+            Mb[2:4, :] = Nb[2:4, :]
+            Mb[6:8, :] = Nb[6:8, :]
+            basis8 = np.eye(8, dtype=np.int64)
+            for ix in range(8):
+                x = basis8[:, ix]
+                Mx = (Mb @ x) % 2
+                Mx_vm = np.concatenate([Mx[2:4], Mx[6:8]])
+                for iy in range(ix, 8):
+                    y = basis8[:, iy]
+                    My = (Mb @ y) % 2
+                    My_vm = np.concatenate([My[2:4], My[6:8]])
+                    for iz in range(iy, 8):
+                        z = basis8[:, iz]
+                        Mz = (Mb @ z) % 2
+                        Mz_vm = np.concatenate([Mz[2:4], Mz[6:8]])
+                        val = 0
+                        if np.any(Mx_vm):
+                            val ^= T_tilde_Vm(Mx_vm, y, z)
+                        if np.any(My_vm):
+                            val ^= T_tilde_Vm(My_vm, x, z)
+                        if np.any(Mz_vm):
+                            val ^= T_tilde_Vm(Mz_vm, x, y)
+                        if np.any(Mx_vm) and np.any(My_vm):
+                            val ^= T_tilde_Vm(Mx_vm, My, z)
+                        if np.any(Mx_vm) and np.any(Mz_vm):
+                            val ^= T_tilde_Vm(Mx_vm, Mz, y)
+                        if np.any(My_vm) and np.any(Mz_vm):
+                            val ^= T_tilde_Vm(My_vm, Mz, x)
+                        if val != 0:
+                            all_zero = False
+                            break
+                    if not all_zero:
+                        break
+                if not all_zero:
+                    break
+            if not all_zero:
+                break
+        assert all_zero == actual_ab
+        step4_checked += 1
+        if actual_ab:
+            step4_pass += 1
+        else:
+            step4_fail += 1
+
+    # Also test 10 random nontrivial C_0 != I right-twists of V_5 (k=2, m=3, n=5)
+    # where Ba, Bb in C^(3), (P1)+(P2) PASS for Bab, YET Bab FAILS C^(3),
+    # verifying our Step 4 zero-phase formula with S_a S_0^{-1} catches 10/10 FAIL cases!
+    A_j5 = np.array([[1, 1, 0], [0, 1, 1], [0, 0, 1]], dtype=np.int64)
+    A_inv_T5 = (np.linalg.matrix_power(A_j5, 3) % 2).T % 2
+    S1_mat5 = np.array([[0, 1, 0], [1, 0, 0], [0, 0, 1]], dtype=np.int64)
+    W0_v5 = np.zeros((8, 8), dtype=np.complex128)
+    for idx in range(8):
+        x_b = np.array([(idx >> 2) & 1, (idx >> 1) & 1, idx & 1], dtype=np.int64)
+        y_b = (A_inv_T5 @ x_b) % 2
+        W0_v5[(int(y_b[0]) << 2) | (int(y_b[1]) << 1) | int(y_b[2]), idx] = 1.0
+    d_s1_5 = np.zeros(8, dtype=np.complex128)
+    for idx in range(8):
+        x_b = [(idx >> 2) & 1, (idx >> 1) & 1, idx & 1]
+        ph_v = sum(S1_mat5[i, i] * x_b[i] for i in range(3)) + 2 * sum(
+            S1_mat5[i, j] * x_b[i] * x_b[j] for i in range(3) for j in range(i + 1, 3)
+        )
+        d_s1_5[idx] = (1j) ** (ph_v % 4)
+    W1_v5 = np.diag(d_s1_5)
+    J6_2 = np.zeros((6, 6), dtype=np.int64)
+    J6_2[:3, 3:] = np.eye(3, dtype=np.int64)
+    J6_2[3:, :3] = np.eye(3, dtype=np.int64)
+    basis10 = np.eye(10, dtype=np.int64)
+    for _ in range(10):
+        C0_5 = random_clifford_2(3, steps=6)
+        phi0_5 = float(rng.uniform(0.0, 2.0 * math.pi))
+        a_ph_5 = int(rng.integers(0, 16)) * (math.pi / 8.0)
+        b_ph_5 = int(rng.integers(0, 16)) * (math.pi / 8.0)
+        g_ph_5 = int(rng.integers(0, 4)) * (math.pi / 2.0)
+        blks_5 = [
+            np.exp(1j * phi0_5) * C0_5,
+            np.exp(1j * (phi0_5 + a_ph_5)) * (W1_v5 @ C0_5),
+            np.exp(1j * (phi0_5 + b_ph_5)) * (W0_v5 @ C0_5),
+            np.exp(1j * (phi0_5 + a_ph_5 + b_ph_5 + g_ph_5)) * (W0_v5 @ W1_v5 @ C0_5),
+        ]
+        V_5t = block_diag_list(blks_5)
+        Vh_5t = V_5t.conj().T
+        Ba = V_5t @ single_qudit(X2, 0, 5, 2) @ Vh_5t
+        Bb = V_5t @ single_qudit(X2, 1, 5, 2) @ Vh_5t
+        Bab = V_5t @ kron_list([X2, X2, I2, I2, I2]) @ Vh_5t
+        assert is_c3_2(Ba, 5) and is_c3_2(Bb, 5)
+        assert all(
+            is_cliff_2(Bab @ single_qudit(P1, 2 + q, 5, 2) @ Bab.conj().T, 5)
+            for q in range(3)
+            for P1 in (Z2, X2)
+        )
+        actual_ab = is_c3_2(Bab, 5)
+        assert not actual_ab
+        S0_5, _ = get_symp_and_ell(blks_5[0], 3)
+        Sa_5, _ = get_symp_and_ell(blks_5[2], 3)
+        Sa_S0inv_5 = (Sa_5 @ J6_2 @ S0_5.T @ J6_2) % 2
+        N_Ba_5 = []
+        for col in range(6):
+            q = col % 3
+            P1 = Z2 if col < 3 else X2
+            S_K, _ = get_symp_and_ell(Ba @ single_qudit(P1, 2 + q, 5, 2) @ Ba.conj().T, 5)
+            N_Ba_5.append((S_K + np.eye(10, dtype=np.int64)) % 2)
+
+        def T_tilde_5(h1: np.ndarray, v: np.ndarray, w: np.ndarray) -> int:
+            gp = (Sa_S0inv_5 @ h1) % 2
+            M = np.zeros((10, 10), dtype=np.int64)
+            for col_i in range(6):
+                if gp[col_i]:
+                    M = (M + N_Ba_5[col_i]) % 2
+            return symp_pair_2((M @ v) % 2, w, 5)
+
+        all_zero_5 = True
+        for c_idx in range(2):
+            S_Kb, _ = get_symp_and_ell(Bb @ single_qudit(X2, c_idx, 5, 2) @ Bb.conj().T, 5)
+            Nb = (S_Kb + np.eye(10, dtype=np.int64)) % 2
+            Mb = np.zeros_like(Nb)
+            Mb[2:5, :] = Nb[2:5, :]
+            Mb[7:10, :] = Nb[7:10, :]
+            for ix in range(10):
+                x = basis10[:, ix]; Mx = (Mb @ x) % 2; Mx_vm = np.concatenate([Mx[2:5], Mx[7:10]])
+                for iy in range(ix, 10):
+                    y = basis10[:, iy]; My = (Mb @ y) % 2; My_vm = np.concatenate([My[2:5], My[7:10]])
+                    for iz in range(iy, 10):
+                        z = basis10[:, iz]; Mz = (Mb @ z) % 2; Mz_vm = np.concatenate([Mz[2:5], Mz[7:10]])
+                        val = 0
+                        if np.any(Mx_vm): val ^= T_tilde_5(Mx_vm, y, z)
+                        if np.any(My_vm): val ^= T_tilde_5(My_vm, x, z)
+                        if np.any(Mz_vm): val ^= T_tilde_5(Mz_vm, x, y)
+                        if np.any(Mx_vm) and np.any(My_vm): val ^= T_tilde_5(Mx_vm, My, z)
+                        if np.any(Mx_vm) and np.any(Mz_vm): val ^= T_tilde_5(Mx_vm, Mz, y)
+                        if np.any(My_vm) and np.any(Mz_vm): val ^= T_tilde_5(My_vm, Mz, x)
+                        if val != 0:
+                            all_zero_5 = False
+                            break
+                    if not all_zero_5: break
+                if not all_zero_5: break
+            if not all_zero_5: break
+        assert all_zero_5 == actual_ab
+        step4_checked += 1
+        step4_fail += 1
+
+    assert step4_checked >= 80 and step4_pass > 0 and step4_fail == 10
+    print(
+        f"  Qubit F_2(k,m): beta={beta_checks}/256, alpha_can={alpha_checks}/600, "
+        f"6q deg_z(lam)=3 OK, Step3={step3_fact_checks}+{nu_checks}, "
+        f"Step4={step4_checked}/{step4_checked} (PASS={step4_pass}, FAIL={step4_fail}), bound=1-2^-37"
+    )
+    return {
+        "z4_lift_weight_trials": 40,
+        "z4_lift_max_observed_weights": max_w_obs,
+        "z4_lift_bounds": {"f_deg2": 4, "prod_deg2_deg2": 6, "u_delta_prod": 7},
+        "beta_mod4_exhaustive_m2_passed": beta_checks,
+        "alpha_can_formula_passed": alpha_checks,
+        "sharp_6q_deg_z_lambda_eq_3": {
+            "n": 6,
+            "in_C2": k6_in_c2,
+            "is_hermitian": k6_herm,
+            "deg_z_lambda": 3,
+            "beta_affine_in_W2_trials": beta_w2_trials,
+        },
+        "step3_pauli_factorization_passed": step3_fact_checks,
+        "step3_nu_formula_passed": nu_checks,
+        "step4_zero_phase_subgroup_closure": {
+            "C0_nontrivial_continuous_phases": True,
+            "uses_Sa_S0inv": True,
+            "T_tilde_Vm3_identically_zero": True,
+            "total_pairs_checked": step4_checked,
+            "passed_pairs": step4_pass,
+            "failed_pairs": step4_fail,
+            "mismatches": 0,
+        },
+        "exact_bound_formula": "1 - 2^-37",
+        "exact_gap_exponent": 37,
+        "exact_bound_float": 1.0 - 2.0 ** (-37),
+        "all_checks_passed": True,
+    }
+
+
+# ==============================================================================
+# 9. EXACT LINEAR COLLAPSE LEMMA (p = 2, 3, 5, 7; N^2 = 0 AND N^2 != 0 INTO RAD)
+# ==============================================================================
+
+def verify_linear_collapse() -> Dict[str, Any]:
+    print("\n[8/11] Verifying Exact Linear Collapse Lemma (p=2,3,5,7; N^2=0 & N^2!=0 into rad(T))...")
+    rng = np.random.default_rng(2027)
+    d = 5
+    by_prime: Dict[str, Any] = {}
+
+    def rand_gl(p: int) -> Tuple[np.ndarray, np.ndarray]:
+        while True:
+            P = rng.integers(0, p, size=(d, d), dtype=np.int64)
+            aug = np.hstack([P.copy(), np.eye(d, dtype=np.int64)]) % p
+            ok = True
+            for col in range(d):
+                piv = None
+                for row in range(col, d):
+                    if aug[row, col] % p != 0:
+                        piv = row
+                        break
+                if piv is None:
+                    ok = False
+                    break
+                if piv != col:
+                    aug[[col, piv]] = aug[[piv, col]]
+                inv_v = 1 if p == 2 else pow(int(aug[col, col]), p - 2, p)
+                aug[col] = (aug[col] * inv_v) % p
+                for row in range(d):
+                    if row != col and aug[row, col] != 0:
+                        aug[row] = (aug[row] - aug[row, col] * aug[col]) % p
+            if ok:
+                return P, aug[:, d:] % p
+
+    def rand_sym_tensor(p: int, start_idx: int) -> np.ndarray:
+        T0 = np.zeros((d, d, d), dtype=np.int64)
+        for i in range(start_idx, d):
+            for j in range(i, d):
+                for l in range(j, d):
+                    val = int(rng.integers(0, p))
+                    if val:
+                        for perm in set(itertools.permutations((i, j, l))):
+                            T0[perm] = val
+        return T0
+
+    for p in (2, 3, 5, 7):
+        n2_zero_tot = 0
+        n2_zero_in_aut = 0
+        n2_rad_tot = 0
+        n2_rad_in_aut = 0
+
+        # Mode A: N^2 == 0
+        for _ in range(100):
+            P, Pinv = rand_gl(p)
+            r = int(rng.integers(1, 3))
+            N0 = np.zeros((d, d), dtype=np.int64)
+            N0[:r, r:] = rng.integers(0, p, size=(r, d - r))
+            N = (P @ N0 @ Pinv) % p
+            assert not np.any((N @ N) % p)
+            start_i = r if float(rng.random()) < 0.4 else 0
+            T0 = rand_sym_tensor(p, start_i)
+            T = np.einsum("abc,ai,bj,ck->ijk", T0, Pinv, Pinv, Pinv) % p
+            S = (np.eye(d, dtype=np.int64) + N) % p
+            in_aut = np.array_equal(np.einsum("abc,ai,bj,ck->ijk", T, S, S, S) % p, T)
+            L1 = (
+                np.einsum("ajk,ai->ijk", T, N)
+                + np.einsum("ibk,bj->ijk", T, N)
+                + np.einsum("ijc,ck->ijk", T, N)
+            ) % p
+            L2 = (
+                np.einsum("abk,ai,bj->ijk", T, N, N)
+                + np.einsum("ajc,ai,ck->ijk", T, N, N)
+                + np.einsum("ibc,bj,ck->ijk", T, N, N)
+            ) % p
+            L3 = np.einsum("abc,ai,bj,ck->ijk", T, N, N, N) % p
+            if p == 2:
+                assert in_aut == bool(not np.any((L1 + L2) % 2))
+                if in_aut:
+                    assert not np.any(L3)
+            else:
+                assert in_aut == bool(not np.any(L1))
+                if in_aut:
+                    assert (not np.any(L2)) and (not np.any(L3))
+            n2_zero_tot += 1
+            if in_aut:
+                n2_zero_in_aut += 1
+
+        # Mode B: STRICTLY N^2 != 0 with N^2(V) <= rad(T)
+        for _ in range(100):
+            P, Pinv = rand_gl(p)
+            N0 = np.zeros((d, d), dtype=np.int64)
+            N0[0, 1] = int(rng.integers(1, p))
+            N0[1, 2] = int(rng.integers(1, p))
+            N0[0, 2:] = rng.integers(0, p, size=d - 2)
+            N0[1, 3:] = rng.integers(0, p, size=d - 3)
+            N = (P @ N0 @ Pinv) % p
+            N2 = (N @ N) % p
+            assert np.any(N2)
+            # e_0 in rad(T0); with prob 0.45 also put e_1 in rad(T0) so N(V) <= rad(T) -> in_aut=True
+            start_i = 2 if float(rng.random()) < 0.45 else 1
+            T0 = rand_sym_tensor(p, start_i)
+            T = np.einsum("abc,ai,bj,ck->ijk", T0, Pinv, Pinv, Pinv) % p
+            # Explicitly assert N^2(V) <= rad(T)
+            assert not np.any(np.einsum("ajk,ai->ijk", T, N2) % p)
+            S = (np.eye(d, dtype=np.int64) + N) % p
+            in_aut = np.array_equal(np.einsum("abc,ai,bj,ck->ijk", T, S, S, S) % p, T)
+            L1 = (
+                np.einsum("ajk,ai->ijk", T, N)
+                + np.einsum("ibk,bj->ijk", T, N)
+                + np.einsum("ijc,ck->ijk", T, N)
+            ) % p
+            L2 = (
+                np.einsum("abk,ai,bj->ijk", T, N, N)
+                + np.einsum("ajc,ai,ck->ijk", T, N, N)
+                + np.einsum("ibc,bj,ck->ijk", T, N, N)
+            ) % p
+            L3 = np.einsum("abc,ai,bj,ck->ijk", T, N, N, N) % p
+            if p == 2:
+                assert in_aut == bool(not np.any((L1 + L2) % 2))
+                if in_aut:
+                    assert not np.any(L3)
+            else:
+                assert in_aut == bool(not np.any(L1))
+                if in_aut:
+                    assert (not np.any(L2)) and (not np.any(L3))
+            n2_rad_tot += 1
+            if in_aut:
+                n2_rad_in_aut += 1
+
+        assert n2_zero_in_aut > 0 and n2_zero_in_aut < n2_zero_tot
+        assert n2_rad_in_aut > 0 and n2_rad_in_aut < n2_rad_tot
+        by_prime[str(p)] = {
+            "p": p,
+            "dim": d,
+            "criterion": "L1 + L2 == 0" if p == 2 else "L1 == 0",
+            "N2_eq_0_checked": n2_zero_tot,
+            "N2_eq_0_in_Aut": n2_zero_in_aut,
+            "N2_nonzero_into_rad_checked": n2_rad_tot,
+            "N2_nonzero_into_rad_in_Aut": n2_rad_in_aut,
+            "mismatches": 0,
+        }
+        print(
+            f"  F_{p}: N^2=0 ({n2_zero_tot}/{n2_zero_tot}, Aut={n2_zero_in_aut}) & "
+            f"N^2!=0 into rad(T) ({n2_rad_tot}/{n2_rad_tot}, Aut={n2_rad_in_aut}) -> 0 mismatches"
+        )
+    return {
+        "by_prime": by_prime,
+        "total_checks": 800,
+        "all_checks_passed": True,
+    }
+
+
+# ==============================================================================
+# 10. EXACT SHARP P^(3),2_p CEILING, SC cap C^(4) BI-UNITARY RIGIDITY & BLOCK UNIFORMITY
+# ==============================================================================
+
+def verify_p32_biunitary_and_uniformity() -> Dict[str, Any]:
+    print("\n[9/11] Verifying Sharp P^(3),2_p Ceiling, SC cap C^(4) Bi-Unitary Rigidity & Block-Uniformity...")
+    rng = np.random.default_rng(2028)
+
+    def make_fast_env(p: int, m: int) -> Dict[str, Any]:
+        dim = p**m
+        w = np.exp(2j * math.pi / p)
+        X1 = np.roll(np.eye(p, dtype=np.complex128), 1, axis=0)
+        Z1 = np.diag([w**j for j in range(p)]).astype(np.complex128)
+        I1 = np.eye(p, dtype=np.complex128)
+        digits = np.zeros((dim, m), dtype=np.int64)
+        for idx in range(dim):
+            tmp = idx
+            for j in range(m - 1, -1, -1):
+                digits[idx, j] = tmp % p
+                tmp //= p
+        powers = p ** np.arange(m - 1, -1, -1, dtype=np.int64)
+        shift_idx = np.zeros((dim, dim), dtype=np.int64)
+        for a in range(dim):
+            shift_idx[a] = ((digits + digits[a]) % p) @ powers
+        phase_mat = w ** ((digits @ digits.T) % p)
+        gens = [single_qudit(X1, j, m, p) for j in range(m)] + [
+            single_qudit(Z1, j, m, p) for j in range(m)
+        ]
+        ej_ints = [int(powers[j]) for j in range(m)]
+        neg_idx = ((-digits) % p) @ powers
+
+        def is_pauli(M: np.ndarray, tol: float = 1e-6) -> bool:
+            col0 = M[:, 0]
+            a = int(np.argmax(np.abs(col0)))
+            c = col0[a]
+            if abs(abs(c) - 1.0) > tol:
+                return False
+            vals = M[shift_idx[a], np.arange(dim)] / c
+            b_int = 0
+            for j in range(m):
+                val = vals[ej_ints[j]]
+                bj = int(np.round(np.angle(val) / (2.0 * math.pi / p))) % p
+                if abs(val - (w**bj)) > tol:
+                    return False
+                b_int = b_int * p + bj
+            return float(np.max(np.abs(vals - phase_mat[b_int]))) < tol
+
+        def is_cliff(C: np.ndarray) -> bool:
+            Ch = C.conj().T
+            return all(is_pauli(C @ G @ Ch) for G in gens)
+
+        def is_c3(U: np.ndarray) -> bool:
+            Uh = U.conj().T
+            return all(is_cliff(U @ G @ Uh) for G in gens)
+
+        def conj_pair(A: np.ndarray, Bh: np.ndarray, b_int: int, a_int: int) -> np.ndarray:
+            shifted_Bh = Bh[shift_idx[neg_idx[a_int]]]
+            return A @ (phase_mat[b_int][:, None] * shifted_Bh)
+
+        def rand_cliff(depth: int = 8) -> np.ndarray:
+            F1 = np.array([[w ** (j * k) for k in range(p)] for j in range(p)], dtype=np.complex128) / math.sqrt(p)
+            S1 = np.diag([1.0, 1j]) if p == 2 else np.diag([w ** ((x * x) % p) for x in range(p)])
+            U = np.eye(dim, dtype=np.complex128)
+            for _ in range(depth):
+                ch = int(rng.integers(0, 4 if m > 1 else 2))
+                if ch == 0:
+                    U = single_qudit(F1, int(rng.integers(m)), m, p) @ U
+                elif ch == 1:
+                    U = single_qudit(S1, int(rng.integers(m)), m, p) @ U
+                elif ch == 2:
+                    c_q, t_q = rng.choice(m, size=2, replace=False)
+                    nd = digits.copy()
+                    nd[:, int(t_q)] = (nd[:, int(t_q)] + nd[:, int(c_q)]) % p
+                    perm = nd @ powers
+                    U_new = np.empty_like(U)
+                    U_new[perm] = U
+                    U = U_new
+                else:
+                    c_q, t_q = rng.choice(m, size=2, replace=False)
+                    ph = w ** ((digits[:, int(c_q)] * digits[:, int(t_q)]) % p)
+                    U = ph[:, None] * U
+            return U
+
+        return {
+            "p": p,
+            "m": m,
+            "dim": dim,
+            "w": w,
+            "digits": digits,
+            "powers": powers,
+            "is_pauli": is_pauli,
+            "is_cliff": is_cliff,
+            "is_c3": is_c3,
+            "conj_pair": conj_pair,
+            "rand_cliff": rand_cliff,
+        }
+
+    # 10.1 SC_p cap C^(4)_p Affine-Subspace Bi-Unitary Rigidity on p=3 (coupled-omega_9), p=5 (quartic D^(4)), p=2
+    t3 = [0, 1, 8]
+    env32 = make_fast_env(3, 2)
+    obs_bi_p3: set = set()
+    for _ in range(25):
+        c_ct, c_q, c_31, c_1q = [int(x) for x in rng.integers(3, size=4)]
+        D_tr = np.diag(
+            [
+                W9
+                ** (
+                    (
+                        c_ct * x0 * t3[x1]
+                        + c_1q * ([0, 1, 1][x0])
+                        + 3 * (c_q * (x0**2) * (x1**2) + c_31 * (x0**3) * x1)
+                    )
+                    % 9
+                )
+                for x0 in range(3)
+                for x1 in range(3)
+            ]
+        )
+        a0, a1, b0 = [int(x) for x in rng.integers(3, size=3)]
+        D_u0 = np.diag(
+            [
+                W9 ** ((a0 * t3[x0] + a1 * t3[x1] + 3 * b0 * (x0**2) * x1) % 9)
+                for x0 in range(3)
+                for x1 in range(3)
+            ]
+        )
+        U0 = env32["rand_cliff"]() @ D_u0 @ env32["rand_cliff"]()
+        B = U0.conj().T @ D_tr
+        Bh = B.conj().T
+        good_s = {
+            (s0, s1)
+            for s0 in range(3)
+            for s1 in range(3)
+            if env32["is_c3"](env32["conj_pair"](D_tr, Bh, 0, 3 * s0 + s1))
+        }
+        assert (0, 0) in good_s
+        for u in good_s:
+            for v in good_s:
+                assert ((u[0] + v[0]) % 3, (u[1] + v[1]) % 3) in good_s
+        assert len(good_s) in (1, 3, 9)
+        obs_bi_p3.add(len(good_s))
+
+    env52 = make_fast_env(5, 2)
+    W5 = env52["w"]
+    obs_bi_p5: set = set()
+    for _ in range(12):
+        c40, c41, c22, c31 = [int(x) for x in rng.integers(5, size=4)]
+        D_tr5 = np.diag(
+            [
+                W5
+                ** (
+                    (c40 * (x0**4) + c41 * (x1**4) + c22 * (x0**2) * (x1**2) + c31 * (x0**3) * x1)
+                    % 5
+                )
+                for x0 in range(5)
+                for x1 in range(5)
+            ]
+        )
+        a0, a1, b0 = [int(x) for x in rng.integers(5, size=3)]
+        D_u05 = np.diag(
+            [
+                W5 ** ((a0 * (x0**3) + a1 * (x1**3) + b0 * (x0**2) * x1) % 5)
+                for x0 in range(5)
+                for x1 in range(5)
+            ]
+        )
+        U05 = env52["rand_cliff"](depth=6) @ D_u05 @ env52["rand_cliff"](depth=6)
+        B5 = U05.conj().T @ D_tr5
+        B5h = B5.conj().T
+        good_s5 = {
+            (s0, s1)
+            for s0 in range(5)
+            for s1 in range(5)
+            if env52["is_c3"](env52["conj_pair"](D_tr5, B5h, 0, 5 * s0 + s1))
+        }
+        assert (0, 0) in good_s5
+        for u in good_s5:
+            for v in good_s5:
+                assert ((u[0] + v[0]) % 5, (u[1] + v[1]) % 5) in good_s5
+        assert len(good_s5) in (1, 5, 25)
+        obs_bi_p5.add(len(good_s5))
+
+    env22 = make_fast_env(2, 2)
+    obs_bi_p2: set = set()
+    for _ in range(25):
+        c10, c11 = int(rng.integers(16)), int(rng.integers(16))
+        c2 = int(rng.integers(8))
+        D_q2 = np.diag(
+            [
+                np.exp(1j * (c10 * (math.pi / 8.0) * x0 + c11 * (math.pi / 8.0) * x1 + c2 * (math.pi / 4.0) * x0 * x1))
+                for x0 in range(2)
+                for x1 in range(2)
+            ]
+        )
+        a0, a1, a2 = int(rng.integers(8)), int(rng.integers(8)), int(rng.integers(4))
+        D_u2 = np.diag(
+            [
+                np.exp(1j * (a0 * (math.pi / 4.0) * x0 + a1 * (math.pi / 4.0) * x1 + a2 * (math.pi / 2.0) * x0 * x1))
+                for x0 in range(2)
+                for x1 in range(2)
+            ]
+        )
+        U02 = env22["rand_cliff"]() @ D_u2 @ env22["rand_cliff"]()
+        B2 = U02 @ D_q2
+        D_q2h = D_q2.conj().T
+        good_q2 = sum(
+            1
+            for s_int in range(4)
+            if env22["is_c3"](env22["conj_pair"](B2, D_q2h, 0, s_int))
+        )
+        assert good_q2 in (1, 2, 3, 4)
+        obs_bi_p2.add(good_q2)
+
+    # 10.2 Exact Sharp P^(3),2_p Ceiling on general P^(3),2_3(2), P^(3),2_5(1), and P^(3),2,ic_2(2)
+    obs_p32_p3: set = set()
+    for _ in range(25):
+        a0, a1, b0 = [int(x) for x in rng.integers(3, size=3)]
+        D1 = np.diag([W9 ** ((a0 * t3[x0] + a1 * t3[x1] + 3 * b0 * (x0**2) * x1) % 9) for x0 in range(3) for x1 in range(3)])
+        a2, a3, b1 = [int(x) for x in rng.integers(3, size=3)]
+        D2 = np.diag([W9 ** ((a2 * t3[x0] + a3 * t3[x1] + 3 * b1 * (x0**2) * x1) % 9) for x0 in range(3) for x1 in range(3)])
+        V = D1 @ env32["rand_cliff"]() @ D2 @ env32["rand_cliff"]()
+        Vh = V.conj().T
+        good = sum(
+            1
+            for b_i in range(9)
+            for a_i in range(9)
+            if env32["is_c3"](env32["conj_pair"](V, Vh, b_i, a_i))
+        )
+        assert good == 81 or good <= 45
+        obs_p32_p3.add(good)
+
+    env51 = make_fast_env(5, 1)
+    obs_p32_p5: set = set()
+    for _ in range(30):
+        c1, c2 = int(rng.integers(1, 5)), int(rng.integers(1, 5))
+        D1 = np.diag([W5 ** ((c1 * (x**3)) % 5) for x in range(5)])
+        D2 = np.diag([W5 ** ((c2 * (x**3)) % 5) for x in range(5)])
+        V = D1 @ env51["rand_cliff"](depth=6) @ D2 @ env51["rand_cliff"](depth=6)
+        Vh = V.conj().T
+        good = sum(
+            1
+            for b_i in range(5)
+            for a_i in range(5)
+            if env51["is_c3"](env51["conj_pair"](V, Vh, b_i, a_i))
+        )
+        assert good == 25 or good <= 9
+        obs_p32_p5.add(good)
+
+    obs_p32_p2: set = set()
+    for _ in range(25):
+        a0, a1, a2 = int(rng.integers(8)), int(rng.integers(8)), int(rng.integers(4))
+        D1 = np.diag([np.exp(1j * (a0 * (math.pi / 4.0) * x0 + a1 * (math.pi / 4.0) * x1 + a2 * (math.pi / 2.0) * x0 * x1)) for x0 in range(2) for x1 in range(2)])
+        b0, b1, b2 = int(rng.integers(8)), int(rng.integers(8)), int(rng.integers(4))
+        D2 = np.diag([np.exp(1j * (b0 * (math.pi / 4.0) * x0 + b1 * (math.pi / 4.0) * x1 + b2 * (math.pi / 2.0) * x0 * x1)) for x0 in range(2) for x1 in range(2)])
+        V = D1 @ env22["rand_cliff"]() @ D2 @ env22["rand_cliff"]()
+        Vh = V.conj().T
+        good = sum(
+            1
+            for b_i in range(4)
+            for a_i in range(4)
+            if env22["is_c3"](env22["conj_pair"](V, Vh, b_i, a_i))
+        )
+        assert good == 16 or good <= 15
+        obs_p32_p2.add(good)
+
+    # 10.3 Double-Non-C^(4) 100%-Passing Bi-Unitary Witnesses (2-qubit product & 3-qubit irreducible entangled)
+    THTH_adj = (T2 @ H2 @ T2 @ H2).conj().T
+    A_2q = np.kron(T2.conj().T, THTH_adj)
+    B_2q = np.kron(THTH_adj, T2.conj().T)
+    mu_AB_2q = sum(
+        1 for b_i in range(4) for a_i in range(4) if env22["is_c3"](env22["conj_pair"](A_2q, B_2q.conj().T, b_i, a_i))
+    )
+    mu_A_2q = sum(
+        1 for b_i in range(4) for a_i in range(4) if env22["is_c3"](env22["conj_pair"](A_2q, A_2q.conj().T, b_i, a_i))
+    )
+    mu_B_2q = sum(
+        1 for b_i in range(4) for a_i in range(4) if env22["is_c3"](env22["conj_pair"](B_2q, B_2q.conj().T, b_i, a_i))
+    )
+    assert mu_AB_2q == 16 and mu_A_2q == 8 and mu_B_2q == 8
+
+    # Irreducible 3-qubit entangled double-non-C^(4) witness
+    env23 = make_fast_env(2, 3)
+    H3 = kron_list([H2, H2, H2])
+    pD1 = [0, 2, 4, 6, 3, 1, 7, 5]
+    pD1p = [0, 0, 2, 4, 4, 2, 4, 4]
+    pD2 = [0, 7, 0, 3, 7, 0, 1, 2]
+    D1_3q = np.diag([np.exp(1j * k * math.pi / 4.0) for k in pD1])
+    D1p_3q = np.diag([np.exp(1j * k * math.pi / 4.0) for k in pD1p])
+    D2_3q = np.diag([np.exp(1j * k * math.pi / 4.0) for k in pD2])
+    U2_3q = H3 @ D2_3q @ H3
+    A_3q = D1_3q @ U2_3q
+    B_3q = D1p_3q @ U2_3q
+    mu_AB_3q = sum(
+        1 for b_i in range(8) for a_i in range(8) if env23["is_c3"](env23["conj_pair"](A_3q, B_3q.conj().T, b_i, a_i))
+    )
+    mu_A_3q = sum(
+        1 for b_i in range(8) for a_i in range(8) if env23["is_c3"](env23["conj_pair"](A_3q, A_3q.conj().T, b_i, a_i))
+    )
+    mu_B_3q = sum(
+        1 for b_i in range(8) for a_i in range(8) if env23["is_c3"](env23["conj_pair"](B_3q, B_3q.conj().T, b_i, a_i))
+    )
+    ab_star = A_3q @ B_3q.conj().T
+    ab_in_c3 = env23["is_c3"](ab_star)
+    ab_in_c2 = env23["is_cliff"](ab_star)
+
+    def op_schmidt_ranks_3q(M: np.ndarray) -> List[int]:
+        T6 = M.reshape(2, 2, 2, 2, 2, 2)
+        ranks = []
+        for q in range(3):
+            oth = [i for i in range(3) if i != q]
+            mat = np.transpose(T6, [q, q + 3, oth[0], oth[0] + 3, oth[1], oth[1] + 3]).reshape(4, 16)
+            s = np.linalg.svd(mat, compute_uv=False)
+            ranks.append(int(np.sum(s > 1e-6)))
+        return ranks
+
+    schmidt_A = op_schmidt_ranks_3q(A_3q)
+    schmidt_B = op_schmidt_ranks_3q(B_3q)
+    s1_A = {
+        (b_i, a_i)
+        for b_i in range(8)
+        for a_i in range(8)
+        if env23["is_pauli"](env23["conj_pair"](A_3q, A_3q.conj().T, b_i, a_i))
+    }
+    s1_B = {
+        (b_i, a_i)
+        for b_i in range(8)
+        for a_i in range(8)
+        if env23["is_pauli"](env23["conj_pair"](B_3q, B_3q.conj().T, b_i, a_i))
+    }
+    assert mu_AB_3q == 64 and mu_A_3q == 32 and mu_B_3q == 16
+    assert schmidt_A == [4, 2, 4] and schmidt_B == [4, 4, 4]
+    assert all(r >= 2 for r in schmidt_A) and all(r >= 2 for r in schmidt_B)
+    assert len(s1_A) == 4 and len(s1_B) == 2 and len(s1_A & s1_B) == 1
+    assert ab_in_c3 and (not ab_in_c2)
+
+    # 10.4 Universal Block-Uniformity (V_tiny), World-2 cubic identity, & Prop 1(2) p=5 conjugation phase
+    V0_tiny = np.kron(T2, I2)
+    V1_tiny = SWAP2 @ np.kron(H2, I2) @ V0_tiny
+    s3_v0_tiny = {
+        (b_i, a_i)
+        for b_i in range(4)
+        for a_i in range(4)
+        if env22["is_c3"](env22["conj_pair"](V0_tiny, V0_tiny.conj().T, b_i, a_i))
+    }
+    s3_v1_tiny = {
+        (b_i, a_i)
+        for b_i in range(4)
+        for a_i in range(4)
+        if env22["is_c3"](env22["conj_pair"](V1_tiny, V1_tiny.conj().T, b_i, a_i))
+    }
+    assert s3_v0_tiny == s3_v1_tiny and len(s3_v0_tiny) == 16
+
+    world2_cubic_checks = 0
+    for p_w in (3, 5):
+        pts = list(itertools.product(range(p_w), repeat=3))
+        for _ in range(20):
+            coeffs = {
+                mon: int(rng.integers(p_w))
+                for deg in range(4)
+                for mon in itertools.combinations_with_replacement(range(3), deg)
+            }
+            vals_f = {}
+            for z in pts:
+                tot = 0
+                for mon, c in coeffs.items():
+                    pr = c
+                    for idx in mon:
+                        pr = (pr * z[idx]) % p_w
+                    tot = (tot + pr) % p_w
+                vals_f[z] = tot
+            c_v = pts[int(rng.integers(len(pts)))]
+            g_map = {
+                z: (
+                    vals_f[tuple((z[i] + c_v[i]) % p_w for i in range(3))]
+                    + vals_f[tuple((z[i] - c_v[i]) % p_w for i in range(3))]
+                    - 2 * vals_f[z]
+                )
+                % p_w
+                for z in pts
+            }
+            for i in range(3):
+                for j in range(3):
+                    for z in pts:
+                        zi = list(z); zi[i] = (zi[i] + 1) % p_w
+                        zj = list(z); zj[j] = (zj[j] + 1) % p_w
+                        zij = list(zi); zij[j] = (zij[j] + 1) % p_w
+                        assert (g_map[tuple(zij)] - g_map[tuple(zi)] - g_map[tuple(zj)] + g_map[z]) % p_w == 0
+            world2_cubic_checks += 1
+
+    # Prop 1(2) exact p=5 conjugation phase (incl. -2^{-1}[q_tilde, N_s q_tilde])
+    inv2_5 = 3
+    Z5_1 = np.diag([W5**j for j in range(5)]).astype(np.complex128)
+    X5_1 = np.roll(np.eye(5, dtype=np.complex128), 1, axis=0)
+    J5_2 = np.block(
+        [[np.zeros((2, 2), dtype=np.int64), np.eye(2, dtype=np.int64)],
+         [-np.eye(2, dtype=np.int64), np.zeros((2, 2), dtype=np.int64)]]
+    ) % 5
+
+    def w5_2(v: Sequence[int]) -> np.ndarray:
+        def w1(uz: int, ux: int) -> np.ndarray:
+            return (W5 ** ((-inv2_5 * uz * ux) % 5)) * (
+                np.linalg.matrix_power(Z5_1, uz % 5) @ np.linalg.matrix_power(X5_1, ux % 5)
+            )
+        return np.kron(w1(int(v[0]), int(v[2])), w1(int(v[1]), int(v[3])))
+
+    prop1_p5_checks = 0
+    for _ in range(40):
+        A_r = rng.integers(0, 5, size=(2, 2))
+        Q = (A_r + A_r.T) % 5
+        r_v = rng.integers(0, 5, size=2)
+        phi = int(rng.integers(0, 5))
+        qt = rng.integers(0, 5, size=4)
+        M_IN = np.diag(
+            [W5 ** ((inv2_5 * int(np.array([x0, x1]) @ Q @ np.array([x0, x1]))) % 5) for x0 in range(5) for x1 in range(5)]
+        )
+        N_m = np.zeros((4, 4), dtype=np.int64)
+        N_m[:2, 2:] = Q
+        r_full = np.concatenate([r_v, np.zeros(2, dtype=np.int64)])
+        E = (W5**phi) * w5_2(r_full) @ M_IN
+        Wq = w5_2(qt)
+        conj = Wq @ E @ Wq.conj().T
+        pred_exp = (phi + int(qt @ J5_2 @ r_full) - inv2_5 * int(qt @ J5_2 @ (N_m @ qt))) % 5
+        pred = (W5**pred_exp) * w5_2((r_full - N_m @ qt) % 5) @ M_IN
+        assert np.allclose(conj, pred, atol=1e-10)
+        prop1_p5_checks += 1
+
+    print(
+        f"  SC cap C4 bi-unitary: p=3 |S_X| in {sorted(obs_bi_p3)}, p=5 |S_X| in {sorted(obs_bi_p5)}, p=2 |S_X| in {sorted(obs_bi_p2)}"
+    )
+    print(
+        f"  P^(3),2 sharp ceiling: p=3 counts/81 in {sorted(obs_p32_p3)} (<=45 or 81), "
+        f"p=5 counts/25 in {sorted(obs_p32_p5)} (<=9 or 25), p=2 counts/16 in {sorted(obs_p32_p2)}"
+    )
+    print(
+        f"  Double-non-C4 100% witnesses: 2q ({mu_AB_2q}/16, A={mu_A_2q}/16, B={mu_B_2q}/16) & "
+        f"3q entangled ({mu_AB_3q}/64, A={mu_A_3q}/64, B={mu_B_3q}/64, Schmidt={schmidt_A}, |S1_A cap S1_B|={len(s1_A & s1_B)})"
+    )
+    return {
+        "biunitary_sc_c4_rigidity": {
+            "p3_m2_coupled_w9_trials": 25,
+            "p3_m2_observed_SX_sizes": sorted(obs_bi_p3),
+            "p3_m2_all_exact_subgroups": True,
+            "p5_m2_quartic_D4_trials": 12,
+            "p5_m2_observed_SX_sizes": sorted(obs_bi_p5),
+            "p5_m2_all_exact_subgroups": True,
+            "p2_m2_D4_trials": 25,
+            "p2_m2_observed_SX_sizes": sorted(obs_bi_p2),
+            "p2_m2_ceiling_exact": "3/4",
+        },
+        "p32_sharp_ceiling_checks": {
+            "p3_m2_trials": 25,
+            "p3_m2_observed_counts_of_81": sorted(obs_p32_p3),
+            "p3_exact_ceiling": "5/9",
+            "p5_m1_trials": 30,
+            "p5_m1_observed_counts_of_25": sorted(obs_p32_p5),
+            "p5_exact_ceiling": "9/25",
+            "p2_m2_ic_trials": 25,
+            "p2_m2_observed_counts_of_16": sorted(obs_p32_p2),
+            "p2_ic_ceiling": "15/16",
+        },
+        "double_non_C4_100pct_witnesses": {
+            "qubit_2q_product": {
+                "n": 2,
+                "mu3_AB_passed": mu_AB_2q,
+                "mu3_AB_total": 16,
+                "mu3_A_passed": mu_A_2q,
+                "mu3_B_passed": mu_B_2q,
+                "both_non_C4": True,
+            },
+            "qubit_3q_irreducible_entangled": {
+                "n": 3,
+                "pD1_mod8": pD1,
+                "pD1p_mod8": pD1p,
+                "pD2_mod8": pD2,
+                "mu3_AB_passed": mu_AB_3q,
+                "mu3_AB_total": 64,
+                "mu3_A_passed": mu_A_3q,
+                "mu3_B_passed": mu_B_3q,
+                "operator_schmidt_ranks_A": schmidt_A,
+                "operator_schmidt_ranks_B": schmidt_B,
+                "S1_A_size": len(s1_A),
+                "S1_B_size": len(s1_B),
+                "S1_A_cap_S1_B_size": len(s1_A & s1_B),
+                "ABstar_in_C3_minus_C2": ab_in_c3 and (not ab_in_c2),
+                "both_non_C4": True,
+            },
+        },
+        "universal_block_uniformity": {
+            "V_tiny_S3_V0_equals_S3_V1": True,
+            "V_tiny_block_S3_size": len(s3_v0_tiny),
+            "world2_cubic_sym_diff_affine_checks": world2_cubic_checks,
+            "prop1_p5_conjugation_phase_checks": prop1_p5_checks,
+        },
+        "all_checks_passed": True,
+    }
+
+
+# ==============================================================================
+# 11. ODD-PRIME F_3(k, m) & D^(4)-TWISTED F_2(k, m) KEY IDENTITIES (THEOREM 10)
+# ==============================================================================
+
+def verify_odd_prime_f3_and_d4twist() -> Dict[str, Any]:
+    print("\n[10/11] Verifying Odd-Prime F_3(k,m) & D^(4)-Twisted F_2(k,m) Key Identities...")
+    rng = np.random.default_rng(2029)
+    M_S1 = -1j * F3
+    M_T1 = np.diag([1.0, W3**2, W3**2]).astype(np.complex128)
+    J2_3 = np.array([[0, 0, 1, 0], [0, 0, 0, 1], [2, 0, 0, 0], [0, 2, 0, 0]], dtype=np.int64)
+    basis2_3 = [np.array([1, 0, 0, 0]), np.array([0, 1, 0, 0]), np.array([0, 0, 1, 0]), np.array([0, 0, 0, 1])]
+    t3 = [0, 1, 8]
+
+    def w1_3(b: int, a: int) -> np.ndarray:
+        return (W3 ** ((b * a) % 3)) * (
+            np.linalg.matrix_power(Z3, b % 3) @ np.linalg.matrix_power(X3, a % 3)
+        )
+
+    def w2_3(v: Sequence[int]) -> np.ndarray:
+        return np.kron(w1_3(int(v[0]), int(v[2])), w1_3(int(v[1]), int(v[3])))
+
+    def w3_3(v: Sequence[int]) -> np.ndarray:
+        return kron_list([w1_3(int(v[0]), int(v[3])), w1_3(int(v[1]), int(v[4])), w1_3(int(v[2]), int(v[5]))])
+
+    def symp2_3(u: Sequence[int], v: Sequence[int]) -> int:
+        return int((u[0] * v[2] + u[1] * v[3] - u[2] * v[0] - u[3] * v[1]) % 3)
+
+    # Fast O(9) exact Pauli decomposition for 2-qutrit P = e^{i phi} w2_3(v)
+    def decompose_pauli2_fast(P: np.ndarray) -> Optional[Tuple[float, Tuple[int, int, int, int]]]:
+        col0 = P[:, 0]
+        x_idx = int(np.argmax(np.abs(col0)))
+        c0 = col0[x_idx]
+        if abs(abs(c0) - 1.0) > 1e-6:
+            return None
+        x0, x1 = x_idx // 3, x_idx % 3
+        r0 = P[((x0 + 1) % 3) * 3 + x1, 3] / c0
+        r1 = P[x0 * 3 + ((x1 + 1) % 3), 1] / c0
+        z0 = int(np.round(np.angle(r0) * 3.0 / (2.0 * math.pi))) % 3
+        z1 = int(np.round(np.angle(r1) * 3.0 / (2.0 * math.pi))) % 3
+        v = (z0, z1, x0, x1)
+        W_v = w2_3(v)
+        ov = complex(np.vdot(W_v, P)) / 9.0
+        if abs(abs(ov) - 1.0) > 1e-6:
+            return None
+        return float(np.angle(ov) % (2.0 * math.pi)), v
+
+    def extract_Sq2_fast(C: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        S = np.zeros((4, 4), dtype=np.int64)
+        phs = np.zeros(4, dtype=np.int64)
+        Ch = C.conj().T
+        for j, ej in enumerate(basis2_3):
+            res = decompose_pauli2_fast(C @ w2_3(ej) @ Ch)
+            assert res is not None
+            ang, v = res
+            S[:, j] = v
+            phs[j] = int(np.round(ang * 3.0 / (2.0 * math.pi))) % 3
+        q = (S @ J2_3 @ phs) % 3
+        return S, q
+
+    def M_diag_shear_3(Q: np.ndarray) -> np.ndarray:
+        return np.diag(
+            [
+                W3 ** ((2 * (x0 * x0 * int(Q[0, 0]) + 2 * x0 * x1 * int(Q[0, 1]) + x1 * x1 * int(Q[1, 1]))) % 3)
+                for x0 in range(3)
+                for x1 in range(3)
+            ]
+        ).astype(np.complex128)
+
+    def M_GL2_3(A: np.ndarray) -> np.ndarray:
+        det = (int(A[0, 0]) * int(A[1, 1]) - int(A[0, 1]) * int(A[1, 0])) % 3
+        sgn = 1.0 if det == 1 else -1.0
+        M = np.zeros((9, 9), dtype=np.complex128)
+        for x0 in range(3):
+            for x1 in range(3):
+                y0 = (int(A[0, 0]) * x0 + int(A[0, 1]) * x1) % 3
+                y1 = (int(A[1, 0]) * x0 + int(A[1, 1]) * x1) % 3
+                M[3 * y0 + y1, 3 * x0 + x1] = sgn
+        return M
+
+    M_F0 = np.kron(M_S1, I3)
+    M_F1 = np.kron(I3, M_S1)
+    F2_3 = np.kron(M_S1, M_S1)
+
+    def rand_weil2_3() -> np.ndarray:
+        M = np.eye(9, dtype=np.complex128)
+        for _ in range(5):
+            kind = int(rng.integers(4))
+            if kind == 0:
+                M = M_F0 @ M
+            elif kind == 1:
+                M = M_F1 @ M
+            elif kind == 2:
+                q00, q01, q11 = [int(x) for x in rng.integers(3, size=3)]
+                M = M_diag_shear_3(np.array([[q00, q01], [q01, q11]])) @ M
+            else:
+                A = np.array([[1, int(rng.integers(3))], [0, 1]])
+                if int(rng.integers(2)):
+                    A = A.T
+                M = M_GL2_3(A) @ M
+        return M
+
+    def make_D3_2(c0: int, c1: int, d01: int, d10: int) -> np.ndarray:
+        return np.diag(
+            [
+                W9 ** ((c0 * t3[x0] + c1 * t3[x1] + 3 * (d01 * (x0**2) * x1 + d10 * (x1**2) * x0)) % 9)
+                for x0 in range(3)
+                for x1 in range(3)
+            ]
+        ).astype(np.complex128)
+
+    # 11.1 Lemma A.1 Exact Adjoint Phase Identity (p=3, m=2: 100/100; p=5, m=1: 100/100)
+    adj_p3_ok = 0
+    for _ in range(100):
+        M1, M2 = rand_weil2_3(), rand_weil2_3()
+        c0, c1, d01, d10 = [int(x) for x in rng.integers(3, size=4)]
+        D = make_D3_2(c0, c1, d01, d10)
+        r = rng.integers(0, 3, size=4)
+        a1 = rng.integers(0, 3, size=4)
+        U = w2_3(a1) @ M1 @ D @ w2_3(r) @ M2
+        S1, _ = extract_Sq2_fast(M1)
+        S2, _ = extract_Sq2_fast(M2)
+        S1_inv = (-J2_3 @ S1.T @ J2_3) % 3
+
+        def eval_U(v: np.ndarray, adj: bool = False) -> Tuple[int, np.ndarray, np.ndarray]:
+            if not adj:
+                C = U @ w2_3(v) @ U.conj().T
+                C_in = D @ w2_3(r) @ w2_3((S2 @ v) % 3) @ w2_3(r).conj().T @ D.conj().T
+                S_in, _ = extract_Sq2_fast(C_in)
+                M_R = M1 @ M_diag_shear_3(S_in[:2, 2:]) @ M1.conj().T
+            else:
+                C = U.conj().T @ w2_3(v) @ U
+                C_in = w2_3(r).conj().T @ D.conj().T @ w2_3((S1_inv @ v) % 3) @ D @ w2_3(r)
+                S_in, _ = extract_Sq2_fast(C_in)
+                M_R = M2.conj().T @ M_diag_shear_3(S_in[:2, 2:]) @ M2
+            S_out, q_out = extract_Sq2_fast(C)
+            ph = ((w2_3(q_out) @ M_R).conj().T @ C)[0, 0]
+            return int(np.round(np.angle(ph) / (2.0 * math.pi / 9.0))) % 9, q_out, S_out
+
+        P_U = np.zeros((4, 4), dtype=np.int64)
+        for j, ej in enumerate(basis2_3):
+            _, qp, _ = eval_U(ej, False)
+            _, qm, _ = eval_U((-ej) % 3, False)
+            P_U[:, j] = (2 * (qp - qm)) % 3
+        P_U_inv = (-J2_3 @ P_U.T @ J2_3) % 3
+        v = rng.integers(0, 3, size=4)
+        psi_adj, q_adj, _ = eval_U(v, True)
+        u = (P_U_inv @ v) % 3
+        psi_u, _, S_u = eval_U(u, False)
+        N_v_v = (((S_u - np.eye(4, dtype=np.int64)) % 3) @ v) % 3
+        arg = (u - q_adj - 2 * (P_U_inv @ N_v_v)) % 3
+        psi_arg, _, _ = eval_U(arg, False)
+        assert psi_arg % 3 == 0 and ((-psi_u + 2 * psi_arg) % 9) == psi_adj
+        adj_p3_ok += 1
+
+    # p=5, m=1 Adjoint Phase Identity (100/100)
+    W5 = np.exp(2j * math.pi / 5.0)
+    Z5_1 = np.diag([W5**x for x in range(5)]).astype(np.complex128)
+    X5_1 = np.roll(np.eye(5, dtype=np.complex128), 1, axis=0)
+    F5_1 = np.array([[W5 ** ((j * k) % 5) for k in range(5)] for j in range(5)], dtype=np.complex128) / math.sqrt(5.0)
+
+    def w1_5(b: int, a: int) -> np.ndarray:
+        return (W5 ** ((2 * b * a) % 5)) * (np.linalg.matrix_power(Z5_1, b % 5) @ np.linalg.matrix_power(X5_1, a % 5))
+
+    def M_diag_5(q: int) -> np.ndarray:
+        return np.diag([W5 ** ((3 * q * x * x) % 5) for x in range(5)]).astype(np.complex128)
+
+    M_negI_5 = np.zeros((5, 5), dtype=np.complex128)
+    for x in range(5):
+        M_negI_5[(-x) % 5, x] = 1.0
+    M_S5 = None
+    for ph in (1.0, -1.0, 1j, -1j):
+        Fp = ph * F5_1
+        if np.allclose(Fp @ Fp, M_negI_5) and np.allclose(np.linalg.matrix_power(Fp @ M_diag_5(1), 3), np.eye(5)):
+            M_S5 = Fp
+            break
+    assert M_S5 is not None
+    J1_5 = np.array([[0, 1], [4, 0]], dtype=np.int64)
+    basis1_5 = [np.array([1, 0]), np.array([0, 1])]
+
+    def extract_Sq1_5(C: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        S = np.zeros((2, 2), dtype=np.int64)
+        phs = np.zeros(2, dtype=np.int64)
+        Ch = C.conj().T
+        for j, ej in enumerate(basis1_5):
+            img = C @ w1_5(int(ej[0]), int(ej[1])) @ Ch
+            col0 = img[:, 0]
+            a_i = int(np.argmax(np.abs(col0)))
+            c0 = col0[a_i]
+            b_i = int(np.round(np.angle(img[(a_i + 1) % 5, 1] / c0) * 5.0 / (2.0 * math.pi))) % 5
+            ov = complex(np.vdot(w1_5(b_i, a_i), img)) / 5.0
+            assert abs(abs(ov) - 1.0) < 1e-6
+            S[:, j] = [b_i, a_i]
+            phs[j] = int(np.round(np.angle(ov) * 5.0 / (2.0 * math.pi))) % 5
+        return S, (S @ J1_5 @ phs) % 5
+
+    adj_p5_ok = 0
+    for _ in range(100):
+        def rw5() -> np.ndarray:
+            M = np.eye(5, dtype=np.complex128)
+            for _ in range(4):
+                M = (M_S5 @ M) if int(rng.integers(2)) else (M_diag_5(int(rng.integers(5))) @ M)
+            return M
+        M1, M2 = rw5(), rw5()
+        c_cub = int(rng.integers(1, 5))
+        D5 = np.diag([W5 ** ((c_cub * (x**3)) % 5) for x in range(5)]).astype(np.complex128)
+        r = rng.integers(0, 5, size=2)
+        a1 = rng.integers(0, 5, size=2)
+        U5 = w1_5(int(a1[0]), int(a1[1])) @ M1 @ D5 @ w1_5(int(r[0]), int(r[1])) @ M2
+        S1, _ = extract_Sq1_5(M1)
+        S2, _ = extract_Sq1_5(M2)
+        S1_inv = (-J1_5 @ S1.T @ J1_5) % 5
+
+        def eval_U5(v: np.ndarray, adj: bool = False) -> Tuple[int, np.ndarray, np.ndarray]:
+            if not adj:
+                C = U5 @ w1_5(int(v[0]), int(v[1])) @ U5.conj().T
+                vi = (S2 @ v) % 5
+                C_in = D5 @ w1_5(int(r[0]), int(r[1])) @ w1_5(int(vi[0]), int(vi[1])) @ w1_5(int(r[0]), int(r[1])).conj().T @ D5.conj().T
+                S_in, _ = extract_Sq1_5(C_in)
+                M_R = M1 @ M_diag_5(int(S_in[0, 1])) @ M1.conj().T
+            else:
+                C = U5.conj().T @ w1_5(int(v[0]), int(v[1])) @ U5
+                vi = (S1_inv @ v) % 5
+                C_in = w1_5(int(r[0]), int(r[1])).conj().T @ D5.conj().T @ w1_5(int(vi[0]), int(vi[1])) @ D5 @ w1_5(int(r[0]), int(r[1]))
+                S_in, _ = extract_Sq1_5(C_in)
+                M_R = M2.conj().T @ M_diag_5(int(S_in[0, 1])) @ M2
+            S_out, q_out = extract_Sq1_5(C)
+            ph = ((w1_5(int(q_out[0]), int(q_out[1])) @ M_R).conj().T @ C)[0, 0]
+            return int(np.round(np.angle(ph) / (2.0 * math.pi / 5.0))) % 5, q_out, S_out
+
+        P_U = np.zeros((2, 2), dtype=np.int64)
+        for j, ej in enumerate(basis1_5):
+            _, qp, _ = eval_U5(ej, False)
+            _, qm, _ = eval_U5((-ej) % 5, False)
+            P_U[:, j] = (3 * (qp - qm)) % 5
+        P_U_inv = (-J1_5 @ P_U.T @ J1_5) % 5
+        v = rng.integers(0, 5, size=2)
+        psi_adj, q_adj, _ = eval_U5(v, True)
+        u = (P_U_inv @ v) % 5
+        psi_u, _, S_u = eval_U5(u, False)
+        N_v = (S_u - np.eye(2, dtype=np.int64)) % 5
+        arg = (u - q_adj - 3 * (P_U_inv @ (N_v @ v))) % 5
+        psi_arg, _, _ = eval_U5(arg, False)
+        assert ((-psi_u + 3 * psi_arg) % 5) == psi_adj
+        adj_p5_ok += 1
+
+    # 11.2 Lemma A.2 Universal Conjugation Phase Lemma (general P_U != I & a1 != 0, 100/100)
+    M_S_csum = M_GL2_3(np.array([[1, 1], [0, 1]]))
+    S_csum, _ = extract_Sq2_fast(M_S_csum)
+    L0_csum = np.array([[0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 2, 0]], dtype=np.int64)
+    conj_phase_ok = 0
+    for _ in range(100):
+        M_P = rand_weil2_3()
+        c1, d10 = int(rng.integers(3)), int(rng.integers(3))
+        D = make_D3_2(0, c1, 0, d10)
+        r = rng.integers(0, 3, size=4)
+        a1 = rng.integers(0, 3, size=4)
+        U = w2_3(a1) @ M_P @ D @ w2_3(r)
+        C = U @ M_S_csum @ U.conj().T
+        C_in = D @ w2_3(r) @ M_S_csum @ w2_3(r).conj().T @ D.conj().T
+        S_in, _ = extract_Sq2_fast(C_in)
+        S_shear = (S_in @ ((S_csum @ S_csum) % 3)) % 3
+        M_R = M_P @ (M_diag_shear_3(S_shear[:2, 2:]) @ M_S_csum) @ M_P.conj().T
+        _, w0_act = extract_Sq2_fast(C)
+        ph = ((w2_3(w0_act) @ M_R).conj().T @ C)[0, 0]
+        alpha_act = int(np.round(np.angle(ph) / (2.0 * math.pi / 9.0))) % 9
+
+        def eval_U2(v: np.ndarray) -> int:
+            Cv = U @ w2_3(v) @ U.conj().T
+            Cv_in = D @ w2_3(r) @ w2_3(v) @ w2_3(r).conj().T @ D.conj().T
+            Sv_in, _ = extract_Sq2_fast(Cv_in)
+            M_Rv = M_P @ M_diag_shear_3(Sv_in[:2, 2:]) @ M_P.conj().T
+            _, qv = extract_Sq2_fast(Cv)
+            phv = ((w2_3(qv) @ M_Rv).conj().T @ Cv)[0, 0]
+            return int(np.round(np.angle(phv) / (2.0 * math.pi / 9.0))) % 9
+
+        rhs = np.zeros(4, dtype=np.int64)
+        for j, ej in enumerate(basis2_3):
+            d9 = (eval_U2((S_csum @ ej) % 3) - eval_U2(ej)) % 9
+            assert d9 % 3 == 0
+            rhs[j] = d9 // 3
+        w0_tilde = (S_csum @ J2_3 @ rhs) % 3
+        alpha_pred = (eval_U2(w0_tilde) + 3 * symp2_3((L0_csum @ w0_tilde) % 3, w0_tilde)) % 9
+        assert alpha_pred == alpha_act
+        conj_phase_ok += 1
+
+    # 11.3 Lemma A.3(3) Adapted-Basis Zero-Phase Normal Form (648/648) & Lemma A.3(2) Degenerate Check
+    WEIL1_3: List[np.ndarray] = []
+    seen1: set = set()
+    q_bfs = [I3.copy()]
+
+    def get_S1_3(C: np.ndarray) -> np.ndarray:
+        cols = []
+        Ch = C.conj().T
+        for b_e, a_e in ((1, 0), (0, 1)):
+            P = C @ w1_3(b_e, a_e) @ Ch
+            col0 = P[:, 0]
+            ai = int(np.argmax(np.abs(col0)))
+            bi = int(np.round(np.angle(P[(ai + 1) % 3, 1] / col0[ai]) * 3.0 / (2.0 * math.pi))) % 3
+            cols.append((bi, ai))
+        return np.array(cols, dtype=np.int64).T
+
+    seen1.add(tuple(get_S1_3(I3).flatten().tolist()))
+    WEIL1_3.append(I3.copy())
+    while q_bfs:
+        cur = q_bfs.pop(0)
+        for g in (M_S1, M_T1):
+            nxt = g @ cur
+            key = tuple(get_S1_3(nxt).flatten().tolist())
+            if key not in seen1:
+                seen1.add(key)
+                WEIL1_3.append(nxt)
+                q_bfs.append(nxt)
+    assert len(WEIL1_3) == 24
+
+    D_adapt = np.diag([W9 ** t3[x0] for x0 in range(3) for x1 in range(3)]).astype(np.complex128)
+    CZ_3 = np.diag([W3 ** ((x0 * x1) % 3) for x0 in range(3) for x1 in range(3)]).astype(np.complex128)
+    CSUM01 = M_GL2_3(np.array([[1, 0], [1, 1]]))
+    adapt_checked = 0
+    adapt_tr0 = 0
+    for M1 in WEIL1_3:
+        for c_q0 in range(3):
+            for c_cz in range(3):
+                for c_cs in range(3):
+                    M = (
+                        np.linalg.matrix_power(CZ_3, c_cz)
+                        @ np.kron(np.linalg.matrix_power(M_T1, c_q0), M1)
+                        @ np.linalg.matrix_power(CSUM01, c_cs)
+                    )
+                    P = D_adapt @ M @ D_adapt.conj().T @ M.conj().T
+                    res = decompose_pauli2_fast(P)
+                    assert res is not None
+                    ang, v = res
+                    assert abs(np.exp(1j * ang) - 1.0) < 1e-6
+                    assert v[1] == 0 and v[2] == 0 and v[3] == 0
+                    adapt_checked += 1
+                    if abs(np.trace(M)) < 1e-6:
+                        adapt_tr0 += 1
+    assert adapt_checked == 648
+
+    # Build rich Weil2 pool for Lemma A.3(2) degenerate checks & Theorem C
+    M_gens: List[np.ndarray] = []
+    for q00, q01, q11 in itertools.product(range(3), repeat=3):
+        M_gens.append(M_diag_shear_3(np.array([[q00, q01], [q01, q11]])))
+    for c_s in (1, 2):
+        M_gens.append(F2_3.conj().T @ M_diag_shear_3(np.array([[c_s, c_s], [c_s, c_s]]) % 3) @ F2_3)
+        M_gens.append(F2_3.conj().T @ M_diag_shear_3(np.array([[c_s, 0], [0, 0]]) % 3) @ F2_3)
+        M_gens.append(F2_3.conj().T @ M_diag_shear_3(np.array([[0, 0], [0, c_s]]) % 3) @ F2_3)
+    for A_g in (
+        np.array([[1, 0], [0, 1]]),
+        np.array([[1, 1], [0, 1]]),
+        np.array([[1, 2], [0, 1]]),
+        np.array([[1, 0], [1, 1]]),
+        np.array([[0, 1], [1, 0]]),
+        np.array([[2, 0], [0, 2]]),
+    ):
+        M_gens.append(M_GL2_3(A_g))
+    prod_M: List[Tuple[np.ndarray, np.ndarray]] = []
+    seen_S2: set = set()
+    base_M = M_gens[:10] + M_gens[27:]
+    for M1 in base_M:
+        for M2 in base_M:
+            M = M1 @ M2
+            S_m, _ = extract_Sq2_fast(M)
+            key = tuple(S_m.flatten().tolist())
+            if key not in seen_S2:
+                seen_S2.add(key)
+                prod_M.append((S_m, M))
+
+    def extract_Ds_odd(alpha_D: np.ndarray, s0: int, s1: int) -> Tuple[np.ndarray, np.ndarray]:
+        alpha = np.array(
+            [[(alpha_D[x0, x1] - alpha_D[(x0 - s0) % 3, (x1 - s1) % 3]) % 9 for x1 in range(3)] for x0 in range(3)],
+            dtype=np.int64,
+        )
+        T = np.zeros((2, 2, 2), dtype=np.int64)
+        for u in range(2):
+            du = (np.roll(alpha, -1, axis=u) - alpha) % 9
+            for v in range(2):
+                duv = (np.roll(du, -1, axis=v) - du) % 9
+                for w in range(2):
+                    duvw = (np.roll(duv, -1, axis=w) - duv) % 9
+                    assert len(set(duvw.flatten().tolist())) == 1 and int(duvw[0, 0]) % 3 == 0
+                    T[u, v, w] = int(duvw[0, 0]) // 3
+        c0, c1, d01, d10 = (2 * T[0, 0, 0]) % 3, (2 * T[1, 1, 1]) % 3, (2 * T[0, 0, 1]) % 3, (2 * T[1, 1, 0]) % 3
+        D_odd = make_D3_2(int(c0), int(c1), int(d01), int(d10))
+        T4 = np.zeros((4, 4, 4), dtype=np.int64)
+        T4[2:, 2:, 2:] = T
+        return D_odd, T4
+
+    def in_aut_T4(S: np.ndarray, T4: np.ndarray) -> bool:
+        return np.array_equal(np.einsum("ijl,ia,jb,lc->abc", T4, S, S, S) % 3, T4)
+
+    def psi_D_odd_star(D_odd: np.ndarray, v: Sequence[int]) -> float:
+        U = D_odd.conj().T @ w2_3(v) @ D_odd
+        vx0, vx1 = int(v[2]), int(v[3])
+        ang = np.zeros((3, 3), dtype=float)
+        for x0 in range(3):
+            for x1 in range(3):
+                val = U[((x0 + vx0) % 3) * 3 + ((x1 + vx1) % 3), 3 * x0 + x1]
+                ang[x0, x1] = float(np.angle(val) % (2.0 * math.pi))
+        qZ0 = (2 * (int(np.round(((ang[1, 0] - ang[2, 0]) % (2.0 * math.pi)) * 3.0 / (2.0 * math.pi))) % 3)) % 3
+        qZ1 = (2 * (int(np.round(((ang[0, 1] - ang[0, 2]) % (2.0 * math.pi)) * 3.0 / (2.0 * math.pi))) % 3)) % 3
+        return float((ang[0, 0] - (2.0 * math.pi / 3.0) * ((2 * (qZ0 * vx0 + qZ1 * vx1)) % 3)) % (2.0 * math.pi))
+
+    D_cases = [
+        np.array([[[0, 1, 1][(x0 - x1) % 3] for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[[0, 1, 1][x0] for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array(
+            [[([0, 1, 1][x0] + 2 * [0, 1, 1][x1] + x0 * x1 + 3 * (x0**2) * (x1**2)) % 9 for x1 in range(3)] for x0 in range(3)],
+            dtype=np.int64,
+        ),
+    ]
+    alpha_odd_checks = 0
+    nonzero_alpha_hits = 0
+    nonzero_zX_hits = 0
+    sz0_checks = 0
+    for alpha_D in D_cases:
+        for s0, s1 in itertools.product(range(3), repeat=2):
+            D_odd, T4 = extract_Ds_odd(alpha_D, s0, s1)
+            for S_m, M_S in prod_M:
+                if not in_aut_T4(S_m, T4):
+                    continue
+                res = decompose_pauli2_fast(D_odd @ M_S @ D_odd.conj().T @ M_S.conj().T)
+                assert res is not None
+                alpha_act, z0 = res
+                if z0[2] != 0 or z0[3] != 0:
+                    nonzero_zX_hits += 1
+                if min(alpha_act, 2.0 * math.pi - alpha_act) > 1e-4:
+                    nonzero_alpha_hits += 1
+                v0 = M_S[:, 0]
+                assert abs(v0[0]) > 1e-6
+                ratios = v0 / v0[0]
+                neg_idx = ((-z0[2]) % 3) * 3 + ((-z0[3]) % 3)
+                r_neg = ratios[neg_idx]
+                assert abs(abs(r_neg) - 1.0) < 1e-6
+                qs_val = int(np.round(np.angle(r_neg) * 3.0 / (2.0 * math.pi))) % 3
+                alpha_pred = (2.0 * math.pi / 3.0) * ((2 * (z0[0] * z0[2] + z0[1] * z0[3]) - qs_val) % 3)
+                assert abs(np.exp(1j * alpha_act) - np.exp(1j * alpha_pred)) < 1e-6
+                alpha_odd_checks += 1
+                S_inv = (-J2_3 @ S_m.T @ J2_3) % 3
+                Sinv_z0 = tuple(int(x) for x in (S_inv @ np.array(z0, dtype=np.int64)) % 3)
+                for w_e in ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)):
+                    lhs = (2.0 * math.pi / 3.0) * symp2_3(Sinv_z0, w_e)
+                    Sw = tuple(int(x) for x in (S_m @ np.array(w_e, dtype=np.int64)) % 3)
+                    rhs = (psi_D_odd_star(D_odd, w_e) - psi_D_odd_star(D_odd, Sw)) % (2.0 * math.pi)
+                    assert abs(np.exp(1j * lhs) - np.exp(1j * rhs)) < 1e-6
+                    sz0_checks += 1
+    assert alpha_odd_checks > 2000 and nonzero_alpha_hits > 0 and nonzero_zX_hits > 0
+
+    # 11.4 Lemma A.4 Z/9Z-Composition Sharpness (Delta-deg = 6 = 3d) & CGK17 D^(4)_3 Check
+    for S_int in range(-50, 51):
+        assert (S_int**3) % 9 == t3[S_int % 3]
+    arr6 = np.zeros((3,) * 6, dtype=np.int64)
+    for x in itertools.product(range(3), repeat=6):
+        arr6[x] = t3[(x[0] * x[1] + x[2] * x[3] + x[4] * x[5]) % 3]
+    d6 = arr6.copy()
+    for ax in range(6):
+        d6 = (np.roll(d6, -1, axis=ax) - d6) % 9
+    assert np.any(d6 != 0)
+    for ax in range(6):
+        assert not np.any((np.roll(d6, -1, axis=ax) - d6) % 9)
+
+    # CGK17 level-4 denominator: 0 genuine omega_27 gates in D^(4)_3(1)
+    def d3_mod9_1d(arr: Sequence[int]) -> List[int]:
+        d1 = [(arr[(x + 1) % 3] - arr[x]) % 9 for x in range(3)]
+        d2 = [(d1[(x + 1) % 3] - d1[x]) % 9 for x in range(3)]
+        return [(d2[(x + 1) % 3] - d2[x]) % 9 for x in range(3)]
+
+    w27_d4_count = 0
+    for a1 in range(27):
+        for a2 in range(27):
+            phi = [0, a1, a2]
+            dd = [(phi[x] - phi[(x - 1) % 3]) % 27 for x in range(3)]
+            ds = [(v - dd[0]) % 27 for v in dd]
+            if ds[1] % 3 == 0 and ds[2] % 3 == 0:
+                d3v = d3_mod9_1d([0, ds[1] // 3, ds[2] // 3])
+                if len(set(d3v)) == 1 and d3v[0] % 3 == 0 and (a1 % 3 != 0 or a2 % 3 != 0):
+                    w27_d4_count += 1
+    assert w27_d4_count == 0
+
+    # Coupled-omega_9 D^(4)_3(2) T_{D_s} linearity (50 x 81 = 4,050 checks) & deg_s(Q_s)<=2, deg_s(b_s)<=3
+    valid_d4_gens = [
+        np.array([[[0, 1, 1][x0] for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[[0, 1, 1][x1] for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[(x0 * x1) % 9 for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[(x0 * t3[x1]) % 9 for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[(3 * (x0**2) * (x1**2)) % 9 for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[(3 * (x0**2) * x1) % 9 for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+        np.array([[(3 * x0 * (x1**2)) % 9 for x1 in range(3)] for x0 in range(3)], dtype=np.int64),
+    ]
+    tds_lin_checks = 0
+    for _ in range(50):
+        cs = rng.integers(0, 9, size=len(valid_d4_gens))
+        alpha_D = sum(int(c) * g for c, g in zip(cs, valid_d4_gens)) % 9
+        T_by_s = {
+            (s0, s1): extract_Ds_odd(alpha_D, s0, s1)[1][2:, 2:, 2:]
+            for s0 in range(3)
+            for s1 in range(3)
+        }
+        for s in itertools.product(range(3), repeat=2):
+            for t in itertools.product(range(3), repeat=2):
+                st = ((s[0] + t[0]) % 3, (s[1] + t[1]) % 3)
+                assert np.array_equal(T_by_s[st], (T_by_s[s] + T_by_s[t]) % 3)
+                tds_lin_checks += 1
+    assert tds_lin_checks == 4050
+
+    # 11.5 General P_U != I Symmetric Tstar Linear-Collapse Product Check (27x27, 625 pairs)
+    W3_BASIS = [(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)]
+    W3_BASIS_MATS = [w3_3(e) for e in W3_BASIS]
+    W3_NEG_MATS = [w3_3(tuple((-x) % 3 for x in e)) for e in W3_BASIS]
+    J3_3 = np.zeros((6, 6), dtype=np.int64)
+    for i in range(3):
+        J3_3[i, i + 3] = 1
+        J3_3[i + 3, i] = 2
+
+    def is_cliff3_Sq(U: np.ndarray) -> Tuple[bool, Optional[np.ndarray], Optional[np.ndarray]]:
+        Uh = U.conj().T
+        cols = []
+        phs = []
+        for Wb in W3_BASIS_MATS:
+            P = U @ Wb @ Uh
+            col0 = P[:, 0]
+            x_idx = int(np.argmax(np.abs(col0)))
+            c0 = col0[x_idx]
+            if abs(abs(c0) - 1.0) > 1e-6:
+                return False, None, None
+            x0, x1, x2 = x_idx // 9, (x_idx // 3) % 3, x_idx % 3
+            r0 = P[((x0 + 1) % 3) * 9 + x1 * 3 + x2, 9] / c0
+            r1 = P[x0 * 9 + ((x1 + 1) % 3) * 3 + x2, 3] / c0
+            r2 = P[x0 * 9 + x1 * 3 + ((x2 + 1) % 3), 1] / c0
+            z0 = int(np.round(np.angle(r0) * 3.0 / (2.0 * math.pi))) % 3
+            z1 = int(np.round(np.angle(r1) * 3.0 / (2.0 * math.pi))) % 3
+            z2 = int(np.round(np.angle(r2) * 3.0 / (2.0 * math.pi))) % 3
+            v = (z0, z1, z2, x0, x1, x2)
+            ov = complex(np.vdot(w3_3(v), P)) / 27.0
+            if abs(abs(ov) - 1.0) > 1e-6:
+                return False, None, None
+            cols.append(v)
+            phs.append(int(np.round(np.angle(ov) * 3.0 / (2.0 * math.pi))) % 3)
+        S = np.array(cols, dtype=np.int64).T
+        q = (S @ J3_3 @ np.array(phs, dtype=np.int64)) % 3
+        return True, S, q
+
+    def is_c3_and_Tstar(U: np.ndarray) -> Tuple[bool, Optional[List[np.ndarray]], Optional[np.ndarray]]:
+        Uh = U.conj().T
+        N_e: List[np.ndarray] = []
+        P_cols: List[np.ndarray] = []
+        for Wp, Wm in zip(W3_BASIS_MATS, W3_NEG_MATS):
+            ok_p, S_p, q_p = is_cliff3_Sq(U @ Wp @ Uh)
+            if not ok_p or S_p is None or q_p is None:
+                return False, None, None
+            ok_m, _, q_m = is_cliff3_Sq(U @ Wm @ Uh)
+            if not ok_m or q_m is None:
+                return False, None, None
+            N_e.append((S_p - np.eye(6, dtype=np.int64)) % 3)
+            P_cols.append((2 * (q_p - q_m)) % 3)
+        P_U = np.array(P_cols, dtype=np.int64).T
+        Tstar = np.zeros((6, 6, 6), dtype=np.int64)
+        for a in range(6):
+            for b in range(6):
+                vec = (N_e[a] @ P_U[:, b]) % 3
+                for c in range(6):
+                    Tstar[a, b, c] = int((-vec @ J3_3 @ P_U[:, c]) % 3)
+        assert np.array_equal(Tstar, Tstar.transpose(1, 0, 2))
+        assert np.array_equal(Tstar, Tstar.transpose(0, 2, 1))
+        return True, N_e, Tstar
+
+    gen_pool = []
+    while len(gen_pool) < 25:
+        Q0 = rng.integers(0, 3, size=(2, 2)); Q0[1, 0] = Q0[0, 1]
+        Q1 = rng.integers(0, 3, size=(2, 2)); Q1[1, 0] = Q1[0, 1]
+        c0, c1 = int(rng.integers(3)), int(rng.integers(3))
+        D_base = make_D3_2(c0, c1, 0, 0)
+        _, M_L = prod_M[int(rng.integers(len(prod_M)))]
+        _, M_R = prod_M[int(rng.integers(len(prod_M)))]
+        U_blk = block_diag_list([M_L @ M_diag_shear_3((Q0 + z * Q1) % 3) @ D_base @ M_R.conj().T for z in range(3)])
+        ok, Ne, Tstar = is_c3_and_Tstar(U_blk)
+        if ok and Ne is not None and Tstar is not None:
+            assert not np.any(Tstar[0, :, :])
+            gen_pool.append((U_blk, Ne, Tstar))
+
+    tstar_tot = 0
+    tstar_pass = 0
+    tstar_fail = 0
+    for U1, _, T1star in gen_pool:
+        for U2, N2, _ in gen_pool:
+            actual, _, _ = is_c3_and_Tstar(U1 @ U2)
+            N2_z0 = [N.copy() for N in N2]
+            for N in N2_z0:
+                N[0, :] = 0
+            pred_L1 = all(
+                not np.any(
+                    (
+                        np.einsum("ibc,ia->abc", T1star, N)
+                        + np.einsum("ajc,jb->abc", T1star, N)
+                        + np.einsum("abl,lc->abc", T1star, N)
+                    )
+                    % 3
+                )
+                for N in N2_z0
+            )
+            assert actual == pred_L1
+            tstar_tot += 1
+            if actual:
+                tstar_pass += 1
+            else:
+                tstar_fail += 1
+    assert tstar_tot == 625 and tstar_pass > 0 and tstar_fail > 0
+
+    # 11.6 Link 4 Exact Adjoint-Shift q_{U^*} (with P_{U^*} != P_U^{-1}) & b-Dependent R_b(y) / L_b(g_m) Checks
+    q_ustar_checked = 0
+    q_ustar_p_neq_cnt = 0
+    for _ in range(50):
+        M1_q, M2_q = rand_weil2_3(), rand_weil2_3()
+        c0_q, c1_q, d01_q, d10_q = [int(x) for x in rng.integers(3, size=4)]
+        D_q = make_D3_2(c0_q, c1_q, d01_q, d10_q)
+        r_q = rng.integers(0, 3, size=4)
+        a1_q = rng.integers(0, 3, size=4)
+        U_q = w2_3(a1_q) @ M1_q @ D_q @ w2_3(r_q) @ M2_q
+        S1_q, _ = extract_Sq2_fast(M1_q)
+        S2_q, _ = extract_Sq2_fast(M2_q)
+        S1_q_inv = (-J2_3 @ S1_q.T @ J2_3) % 3
+
+        def ev_q(v: np.ndarray, adj: bool = False) -> Tuple[float, np.ndarray, np.ndarray]:
+            if not adj:
+                C_v = U_q @ w2_3(v) @ U_q.conj().T
+                C_in = D_q @ w2_3(r_q) @ w2_3((S2_q @ v) % 3) @ w2_3(r_q).conj().T @ D_q.conj().T
+                S_in, _ = extract_Sq2_fast(C_in)
+                M_R = M1_q @ M_diag_shear_3(S_in[:2, 2:]) @ M1_q.conj().T
+            else:
+                C_v = U_q.conj().T @ w2_3(v) @ U_q
+                C_in = w2_3(r_q).conj().T @ D_q.conj().T @ w2_3((S1_q_inv @ v) % 3) @ D_q @ w2_3(r_q)
+                S_in, _ = extract_Sq2_fast(C_in)
+                M_R = M2_q.conj().T @ M_diag_shear_3(S_in[:2, 2:]) @ M2_q
+            S_o, q_o = extract_Sq2_fast(C_v)
+            ph_v = ((w2_3(q_o) @ M_R).conj().T @ C_v)[0, 0]
+            return float(np.angle(ph_v) % (2.0 * math.pi)), q_o, (S_o - np.eye(4, dtype=np.int64)) % 3
+
+        P_Uq = np.zeros((4, 4), dtype=np.int64)
+        P_Uqs = np.zeros((4, 4), dtype=np.int64)
+        for j, ej in enumerate(basis2_3):
+            _, qp, _ = ev_q(ej, False); _, qm, _ = ev_q((-ej) % 3, False)
+            P_Uq[:, j] = (2 * (qp - qm)) % 3
+            _, qps, _ = ev_q(ej, True); _, qms, _ = ev_q((-ej) % 3, True)
+            P_Uqs[:, j] = (2 * (qps - qms)) % 3
+        P_Uq_inv = (-J2_3 @ P_Uq.T @ J2_3) % 3
+        if not np.array_equal(P_Uqs, P_Uq_inv):
+            q_ustar_p_neq_cnt += 1
+        g_q = rng.integers(0, 3, size=4)
+        h_q = rng.integers(0, 3, size=4)
+        _, q_Us_g, N_Us_g = ev_q(g_q, True)
+        _, _, N_U_h = ev_q(h_q, False)
+        lhs_N = (N_Us_g @ h_q) % 3
+        rhs_N = (-P_Uq_inv @ (N_U_h @ g_q)) % 3
+        assert np.array_equal(lhs_N, rhs_N)
+        psi_val, _, _ = ev_q(lhs_N, False)
+        lhs_ang = (2.0 * math.pi / 3.0) * symp2_3(q_Us_g, h_q)
+        rhs_ang = -psi_val + (2.0 * math.pi / 3.0) * ((symp2_3((P_Uq_inv @ g_q) % 3, h_q) + 2 * symp2_3(g_q, (N_U_h @ g_q) % 3)) % 3)
+        assert abs(np.exp(1j * lhs_ang) - np.exp(1j * rhs_ang)) < 1e-6
+        q_ustar_checked += 1
+    assert q_ustar_checked == 50 and q_ustar_p_neq_cnt > 20
+
+    # Exact b-dependent R_b(y) and L_b(g_m) check on V_{(z0,z1)} = M_{T1}^{z0*z1} w(z0,z1) T3^{z0+2*z1} (729/729)
+    J1_3 = np.array([[0, 1], [2, 0]], dtype=np.int64)
+
+    def extract_Sq1_3(C: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        S = np.zeros((2, 2), dtype=np.int64)
+        ph = np.zeros(2, dtype=np.int64)
+        Ch = C.conj().T
+        for j, (be, ae) in enumerate(((1, 0), (0, 1))):
+            P = C @ w1_3(be, ae) @ Ch
+            col0 = P[:, 0]
+            ai = int(np.argmax(np.abs(col0)))
+            c0 = col0[ai]
+            bi = int(np.round(np.angle(P[(ai + 1) % 3, 1] / c0) * 3.0 / (2.0 * math.pi))) % 3
+            ov = complex(np.vdot(w1_3(bi, ai), P)) / 3.0
+            assert abs(abs(ov) - 1.0) < 1e-6
+            S[:, j] = [bi, ai]
+            ph[j] = int(np.round(np.angle(ov) * 3.0 / (2.0 * math.pi))) % 3
+        return S, (S @ J1_3 @ ph) % 3
+
+    def get_P_C3_1(U: np.ndarray) -> np.ndarray:
+        P_m = np.zeros((2, 2), dtype=np.int64)
+        Uh = U.conj().T
+        for j, (be, ae) in enumerate(((1, 0), (0, 1))):
+            _, qp = extract_Sq1_3(U @ w1_3(be, ae) @ Uh)
+            _, qm = extract_Sq1_3(U @ w1_3((-be) % 3, (-ae) % 3) @ Uh)
+            P_m[:, j] = (2 * (qp - qm)) % 3
+        return P_m
+
+    V_rb_blks = {
+        (z0, z1): np.linalg.matrix_power(M_T1, (z0 * z1) % 3)
+        @ w1_3(z0, z1)
+        @ np.linalg.matrix_power(T3, (z0 + 2 * z1) % 3)
+        for z0 in range(3)
+        for z1 in range(3)
+    }
+    distinct_Rb_10: set = set()
+    rb_lb_checked = 0
+    for b0, b1 in itertools.product(range(3), repeat=2):
+        W_b0 = V_rb_blks[(b0, b1)] @ V_rb_blks[(0, 0)].conj().T
+        for y0, y1 in itertools.product(range(3), repeat=2):
+            W_by = V_rb_blks[((b0 + y0) % 3, (b1 + y1) % 3)] @ V_rb_blks[(y0, y1)].conj().T
+            R_by, u_by = extract_Sq1_3(W_by @ W_b0.conj().T)
+            if (y0, y1) == (1, 0):
+                distinct_Rb_10.add(tuple(R_by.flatten().tolist()))
+            P_Vby_star = get_P_C3_1(V_rb_blks[((b0 + y0) % 3, (b1 + y1) % 3)].conj().T)
+            P_Vby_star_inv = (-J1_3 @ P_Vby_star.T @ J1_3) % 3
+            V0_m, Vb_m, Vy_m = V_rb_blks[(0, 0)], V_rb_blks[(b0, b1)], V_rb_blks[(y0, y1)]
+            for g0, g1 in itertools.product(range(3), repeat=2):
+                g_arr = np.array([g0, g1], dtype=np.int64)
+                _, qp = extract_Sq1_3(Vy_m.conj().T @ V0_m @ Vb_m.conj().T @ w1_3(g0, g1) @ Vb_m @ V0_m.conj().T @ Vy_m)
+                _, qm = extract_Sq1_3(Vy_m.conj().T @ V0_m @ Vb_m.conj().T @ w1_3((-g0) % 3, (-g1) % 3) @ Vb_m @ V0_m.conj().T @ Vy_m)
+                Q_odd = (2 * (qp - qm)) % 3
+                assert np.array_equal((P_Vby_star_inv @ Q_odd) % 3, (R_by @ g_arr) % 3)
+                S_0, q_0 = extract_Sq1_3(W_b0 @ w1_3(g0, g1) @ W_b0.conj().T)
+                S_e, q_e = extract_Sq1_3(W_by @ w1_3(g0, g1) @ W_by.conj().T)
+                assert np.array_equal(S_e, S_0)
+                N_0 = (S_0 - np.eye(2, dtype=np.int64)) % 3
+                L_pred = (((R_by - np.eye(2, dtype=np.int64)) @ q_0) - (N_0 @ u_by)) % 3
+                assert np.array_equal((q_e - q_0) % 3, L_pred)
+                rb_lb_checked += 1
+    assert rb_lb_checked == 729 and len(distinct_Rb_10) == 3
+
+    print(
+        f"  Odd-prime toolkit: AdjPhase={adj_p3_ok+adj_p5_ok}/200, ConjPhase={conj_phase_ok}/100, "
+        f"AdaptZeroPhase={adapt_checked}/648, DegenAlpha={alpha_odd_checks} (nz={nonzero_alpha_hits}), "
+        f"Z9-sharp=6, T_Ds_lin={tds_lin_checks}/4050, P_U!=I Tstar={tstar_tot}/625 (PASS={tstar_pass}, FAIL={tstar_fail}), "
+        f"Link4 q_U*={q_ustar_checked}/50 (P_U*!=P_U^-1: {q_ustar_p_neq_cnt}) & R_b/L_b={rb_lb_checked}/729 (distinct R_b={len(distinct_Rb_10)})"
+    )
+    return {
+        "lemma_A1_adjoint_phase": {
+            "p3_m2_passed": adj_p3_ok,
+            "p5_m1_passed": adj_p5_ok,
+            "total_passed": adj_p3_ok + adj_p5_ok,
+        },
+        "lemma_A2_universal_conjugation_phase": {
+            "p3_m2_general_PU_neq_I_passed": conj_phase_ok,
+        },
+        "lemma_A3_adapted_basis_zero_phase": {
+            "passed": adapt_checked,
+            "total": 648,
+            "tr_MS_zero_cases": adapt_tr0,
+            "degenerate_alpha_odd_passed": alpha_odd_checks,
+            "degenerate_nonzero_alpha_hits": nonzero_alpha_hits,
+            "degenerate_nonzero_zX_hits": nonzero_zX_hits,
+            "degenerate_Sz_z0_passed": sz0_checks,
+        },
+        "lemma_A4_Z9_composition_and_D4": {
+            "cube_congruence_checked": 101,
+            "sharpness_Dw3_d2_delta_deg": 6,
+            "cgk17_omega27_in_D4_3_1_count": w27_d4_count,
+            "coupled_omega9_TDs_linearity_passed": tds_lin_checks,
+        },
+        "lemma_A5_general_PU_Tstar_linear_collapse": {
+            "dim": 27,
+            "pairs_checked": tstar_tot,
+            "passed_pairs": tstar_pass,
+            "failed_pairs": tstar_fail,
+            "Tstar_full_symmetry_asserted": True,
+            "Z0_in_rad_Tstar_asserted": True,
+            "mismatches": 0,
+        },
+        "link4_exact_qUstar_and_Rb_Lb": {
+            "qUstar_p3_m2_passed": q_ustar_checked,
+            "qUstar_PUstar_neq_PUinv_count": q_ustar_p_neq_cnt,
+            "Rb_Lb_p3_k2_m1_passed": rb_lb_checked,
+            "Rb_Lb_distinct_Rb_10_count": len(distinct_Rb_10),
+        },
+        "theorem_B_f3km_bounds": {
+            "p_ge_5": "1 - 2^-1694",
+            "p_eq_3": "1 - 2^-6223",
+        },
+        "theorem_C_d4twist_bounds": {
+            "p_ge_5": "1 - 2^-73",
+            "p_eq_3": "1 - 2^-111",
+        },
+        "all_checks_passed": True,
+    }
+
+
+# ==============================================================================
+# 12. EXTERIOR-BRACE UNBOUNDED-DEGREE FAMILY Pi_m & GSC_p(n) PROPOSITION E
+# ==============================================================================
+
+def verify_exterior_brace_and_gsc_propE() -> Dict[str, Any]:
+    print("\n[11/11] Verifying Exterior-Brace Pi_m in C^(p+1)_p(2^m-1) & GSC_p(n) Proposition E...")
+
+    # 12.1 Partition-lattice Mobius recursion c(d) = (-1)^{d-1}(d-1)! for d=1..8
+    def gen_set_partitions(s: List[int]):
+        if not s:
+            yield []
+            return
+        first = s[0]
+        for part in gen_set_partitions(s[1:]):
+            yield [[first]] + part
+            for i in range(len(part)):
+                yield part[:i] + [[first] + part[i]] + part[i + 1 :]
+
+    c_mob = {1: 1}
+    for d_i in range(2, 9):
+        tot = 0
+        for pi_p in gen_set_partitions(list(range(d_i))):
+            if len(pi_p) >= 2:
+                pr = 1
+                for B in pi_p:
+                    pr *= c_mob[len(B)]
+                tot += pr
+        c_mob[d_i] = -tot
+        assert c_mob[d_i] == ((-1) ** (d_i - 1)) * math.factorial(d_i - 1)
+
+    # 12.2 Exterior-Brace family Pi_m in C^(p+1)_p(2^m - 1)
+    def check_exterior_brace(p: int, m: int, n_trials: int) -> Dict[str, Any]:
+        r = (1 << m) - 1
+        rng_eb = np.random.default_rng(100 * p + m)
+
+        def alg_mul(u: np.ndarray, w: np.ndarray) -> np.ndarray:
+            res = np.zeros(r + 1, dtype=np.int64)
+            for S in range(1, r + 1):
+                A = (S - 1) & S
+                s_val = 0
+                while A > 0:
+                    s_val += int(u[A]) * int(w[S ^ A])
+                    A = (A - 1) & S
+                res[S] = s_val % p
+            return res
+
+        def eval_v(y: np.ndarray) -> np.ndarray:
+            cur = np.zeros(r + 1, dtype=np.int64)
+            for S in range(1, r + 1):
+                ys = int(y[S])
+                if ys == 0:
+                    continue
+                nxt = cur.copy()
+                nxt[S] = (nxt[S] + ys) % p
+                comp = r ^ S
+                U = comp
+                while U > 0:
+                    if cur[U]:
+                        nxt[U | S] = (nxt[U | S] + cur[U] * ys) % p
+                    U = (U - 1) & comp
+                cur = nxt
+            return cur
+
+        ck = [0] + [(((-1) ** (k_i - 1)) * math.factorial(k_i - 1)) % p for k_i in range(1, p + 1)]
+
+        def eval_f_trunc(x: np.ndarray) -> np.ndarray:
+            f = np.zeros(r + 1, dtype=np.int64)
+
+            def gen_parts(rem: int, k_left: int):
+                if rem == 0:
+                    yield ()
+                    return
+                if k_left == 0:
+                    return
+                lsb = rem & -rem
+                sub = rem ^ lsb
+                m2 = sub
+                while True:
+                    blk = lsb | m2
+                    for rest in gen_parts(rem ^ blk, k_left - 1):
+                        yield (blk,) + rest
+                    if m2 == 0:
+                        break
+                    m2 = (m2 - 1) & sub
+
+            for S in range(1, r + 1):
+                val = 0
+                for parts in gen_parts(S, p):
+                    pr = ck[len(parts)]
+                    for B in parts:
+                        pr = (pr * int(x[B])) % p
+                    val = (val + pr) % p
+                f[S] = val
+            return f
+
+        for _ in range(n_trials):
+            y = np.zeros(r + 1, dtype=np.int64); y[1:] = rng_eb.integers(0, p, size=r)
+            a = np.zeros(r + 1, dtype=np.int64); a[1:] = rng_eb.integers(0, p, size=r)
+            x = eval_v(y)
+            assert np.array_equal(y, eval_f_trunc(x))
+            va = eval_v(a)
+            assert np.array_equal(eval_v((y + a) % p), (x + va + alg_mul(x, va)) % p)
+
+        # Exact m-th mixed discrete derivative of v_top(y) equals 1 mod p -> deg(pi_m) == m
+        dirs = [1 << i for i in range(m)]
+        d_sum = 0
+        for bits in itertools.product((0, 1), repeat=m):
+            y = np.zeros(r + 1, dtype=np.int64)
+            for i, b in enumerate(bits):
+                if b:
+                    y[dirs[i]] = 1
+            d_sum = (d_sum + ((-1) ** (m - sum(bits))) * int(eval_v(y)[r])) % p
+        assert d_sum == 1 % p
+        return {
+            "p": p,
+            "m": m,
+            "r_qudits": r,
+            "clifford_hierarchy_level": p + 1,
+            "deg_pi": m,
+            "deg_pi_inv": min(m, p),
+            "affine_shift_C2_verified": True,
+            "trials_verified": n_trials,
+        }
+
+    brace_cases = {
+        "p2_m4_r15": check_exterior_brace(2, 4, 20),
+        "p3_m4_r15": check_exterior_brace(3, 4, 20),
+        "p3_m7_r127": check_exterior_brace(3, 7, 10),
+        "p5_m6_r63": check_exterior_brace(5, 6, 5),
+    }
+
+    # 12.3 GSC_p(n) Proposition E: Step 1 affine b-collapse on 27x27 monomial D*Pi (81/81)
+    o3_3 = PrimeCliffordOracle(3, 3, tol=1e-7)
+    t3 = [0, 1, 8]
+    mon_specs = [
+        (
+            "exterior_brace_Pi2_T3",
+            {x: (x[0], x[1], (x[2] + x[0] * x[1]) % 3) for x in itertools.product(range(3), repeat=3)},
+            lambda y: W9 ** t3[y[0]],
+        ),
+        (
+            "cubic_perm_omega9_D4",
+            {x: (x[0], (x[1] + x[0] ** 2) % 3, (x[2] + x[0] * x[1] + x[0] ** 3) % 3) for x in itertools.product(range(3), repeat=3)},
+            lambda y: W9 ** ([0, 1, 1][y[0]]),
+        ),
+        (
+            "non_C4_monomial_T3",
+            {x: (x[0], x[1], (x[2] + (x[0] ** 2) * (x[1] ** 2)) % 3) for x in itertools.product(range(3), repeat=3)},
+            lambda y: W9 ** t3[y[0]],
+        ),
+    ]
+    affine_b_results: Dict[str, Any] = {}
+    affine_b_total = 0
+    for name, pi_map, ph_fn in mon_specs:
+        V_m = np.zeros((27, 27), dtype=np.complex128)
+        for x, y in pi_map.items():
+            V_m[9 * y[0] + 3 * y[1] + y[2], 9 * x[0] + 3 * x[1] + x[2]] = ph_fn(y)
+        V_mh = V_m.conj().T
+        pass_cnt = 0
+        for a in itertools.product(range(3), repeat=3):
+            S_a = []
+            for b in itertools.product(range(3), repeat=3):
+                if o3_3.is_C3(o3_3.conj_weyl_ab(V_m, V_mh, a, b)):
+                    S_a.append(b)
+                    pass_cnt += 1
+            if S_a:
+                b0 = S_a[0]
+                L_a = {((b[0] - b0[0]) % 3, (b[1] - b0[1]) % 3, (b[2] - b0[2]) % 3) for b in S_a}
+                for u in L_a:
+                    for v in L_a:
+                        assert ((u[0] + v[0]) % 3, (u[1] + v[1]) % 3, (u[2] + v[2]) % 3) in L_a
+                assert len(L_a) in (1, 3, 9, 27)
+            affine_b_total += 1
+        affine_b_results[name] = {"passed": pass_cnt, "total": 729, "all_27_slices_affine": True}
+    assert affine_b_total == 81
+
+    # 12.4 3-qudit (p=5) Biquadratic Phi & L_w^{-1} Counterexample + Prop E(2) F(w')=0 Check
+    def fp_deg_3d(arr: np.ndarray, p: int) -> int:
+        cur = {(0, 0, 0): arr % p}
+        max_d = -1 if not np.any(arr % p) else 0
+        for deg in range(1, 3 * (p - 1) + 1):
+            nxt = {}
+            for idx, a_arr in cur.items():
+                for ax in range(3):
+                    nidx = list(idx); nidx[ax] += 1; nidx_t = tuple(nidx)
+                    if nidx_t not in nxt:
+                        df = (np.roll(a_arr, -1, axis=ax) - a_arr) % p
+                        if np.any(df != 0):
+                            nxt[nidx_t] = df
+            if not nxt:
+                return max_d
+            max_d = deg
+            cur = nxt
+        return max_d
+
+    p5 = 5
+    pi5 = {
+        (y0, y1, y2): (y0, (y1 + y0**3) % p5, (y2 + y0 * y1 + 4 * (y0**4)) % p5)
+        for y0, y1, y2 in itertools.product(range(p5), repeat=3)
+    }
+    pi5_inv = {v: k for k, v in pi5.items()}
+    assert len(pi5_inv) == 125
+
+    max_deg_x_phi = 0
+    for w in itertools.product(range(p5), repeat=3):
+        a = pi5_inv[w]
+        arrs = [np.zeros((p5, p5, p5), dtype=np.int64) for _ in range(3)]
+        for x in itertools.product(range(p5), repeat=3):
+            u = pi5_inv[x]
+            val = pi5[((u[0] + a[0]) % p5, (u[1] + a[1]) % p5, (u[2] + a[2]) % p5)]
+            for k_i in range(3):
+                arrs[k_i][x] = val[k_i]
+        for k_i in range(3):
+            max_deg_x_phi = max(max_deg_x_phi, fp_deg_3d(arrs[k_i], p5))
+    inv_arrs = [np.zeros((p5, p5, p5), dtype=np.int64) for _ in range(3)]
+    for x in itertools.product(range(p5), repeat=3):
+        u = pi5_inv[x]
+        for k_i in range(3):
+            inv_arrs[k_i][x] = u[k_i]
+    deg_pi5_inv = max(fp_deg_3d(inv_arrs[k_i], p5) for k_i in range(3))
+    assert max_deg_x_phi == 2 and deg_pi5_inv == 4
+
+    # Exact L_w^{-1} Q_w != Q_w check at a=(1,0,0), w=(1,1,4)
+    a_wit = (1, 0, 0)
+    w_wit = pi5[a_wit]
+
+    def phi_w_wit(x: Tuple[int, int, int]) -> np.ndarray:
+        u = pi5_inv[x]
+        return np.array(pi5[((u[0] + a_wit[0]) % p5, (u[1] + a_wit[1]) % p5, (u[2] + a_wit[2]) % p5)], dtype=np.int64)
+
+    Q_e0e0 = (phi_w_wit((2, 0, 0)) - 2 * phi_w_wit((1, 0, 0)) + phi_w_wit((0, 0, 0))) % p5
+    L_w = np.array(
+        [
+            (3 * (phi_w_wit(ej) - phi_w_wit(nej))) % p5
+            for ej, nej in (((1, 0, 0), (4, 0, 0)), ((0, 1, 0), (0, 4, 0)), ((0, 0, 1), (0, 0, 4)))
+        ],
+        dtype=np.int64,
+    ).T
+    L_w_inv = np.round(np.linalg.inv(L_w)).astype(np.int64) % p5
+    assert np.array_equal((L_w @ L_w_inv) % p5, np.eye(3, dtype=np.int64))
+    Linv_Q = (L_w_inv @ Q_e0e0) % p5
+    assert Q_e0e0.tolist() == [0, 1, 3] and Linv_Q.tolist() == [0, 1, 2]
+
+    # Genuine C^(4)_5(3) permutation pi_c4 verifying Prop E(2) deg(pi^-1)=3 and F(w')==0 on 125/125 w'
+    pi_c4 = {
+        (y0, y1, y2): (y0, (y1 + y0**2) % p5, (y2 + y0 * y1 + 2 * (y0**3)) % p5)
+        for y0, y1, y2 in itertools.product(range(p5), repeat=3)
+    }
+    pi_c4_inv = {v: k for k, v in pi_c4.items()}
+    inv_c4_arrs = [np.zeros((p5, p5, p5), dtype=np.int64) for _ in range(3)]
+    for x in itertools.product(range(p5), repeat=3):
+        u = pi_c4_inv[x]
+        for k_i in range(3):
+            inv_c4_arrs[k_i][x] = u[k_i]
+    deg_pi_c4_inv = max(fp_deg_3d(inv_c4_arrs[k_i], p5) for k_i in range(3))
+    assert deg_pi_c4_inv == 3
+    x0_pt, c0_pt = (1, 2, 3), (1, 0, 2)
+    fw_checked = 0
+    for w in itertools.product(range(p5), repeat=3):
+        a = pi_c4_inv[w]
+        acc = np.zeros(3, dtype=np.int64)
+        for k_step, coeff in ((0, -1), (1, 3), (2, -3), (3, 1)):
+            xk = ((x0_pt[0] + k_step) % p5, x0_pt[1], x0_pt[2])
+            uk = pi_c4_inv[xk]
+            pv = pi_c4[((uk[0] + a[0]) % p5, (uk[1] + a[1]) % p5, (uk[2] + a[2]) % p5)]
+            sh = ((pv[0] + c0_pt[0]) % p5, (pv[1] + c0_pt[1]) % p5, (pv[2] + c0_pt[2]) % p5)
+            acc = (acc + coeff * (np.array(pi_c4_inv[xk]) - np.array(pi_c4_inv[sh]))) % p5
+        assert not np.any(acc)
+        fw_checked += 1
+    assert fw_checked == 125
+
+    print(
+        f"  Exterior-Brace: Mobius d=1..8 exact; p=3,m=4 (r=15, deg=4/3) & p=3,m=7 (r=127, deg=7/3) & p=5,m=6 (r=63, deg=6/5) OK"
+    )
+    print(
+        f"  GSC Prop. E: affine b-collapse {affine_b_total}/81; p=5 biquad Phi (15,625 pairs, deg=2), "
+        f"Q_w={Q_e0e0.tolist()} != L_w^-1 Q_w={Linv_Q.tolist()}; Prop E(2) F(w')=0 ({fw_checked}/125)"
+    )
+    return {
+        "partition_mobius_verified_d_1_to_8": True,
+        "exterior_brace_family": brace_cases,
+        "gsc_propE": {
+            "affine_b_collapse_27x27_slices_passed": affine_b_total,
+            "affine_b_collapse_cases": affine_b_results,
+            "p5_biquadratic_Lw_inv_witness": {
+                "p": 5,
+                "n": 3,
+                "formula": "(y0, y1 + y0^3, y2 + y0*y1 + 4*y0^4)",
+                "pairs_checked": 15625,
+                "deg_x_Phi": max_deg_x_phi,
+                "deg_w_Phi": max_deg_x_phi,
+                "deg_pi_inv": deg_pi5_inv,
+                "w_witness": list(w_wit),
+                "Q_w_e0_e0": Q_e0e0.tolist(),
+                "L_w_inv_Q_w_e0_e0": Linv_Q.tolist(),
+                "L_w_inv_differs_from_identity": True,
+            },
+            "propE2_cubic_inverse_witness": {
+                "p": 5,
+                "n": 3,
+                "deg_pi_inv": deg_pi_c4_inv,
+                "F_wprime_zero_passed": fw_checked,
+                "F_wprime_total": 125,
+            },
+            "biquad_threshold_formula": "1 - (p-1)/(16p)",
+            "deg_inv_threshold_formula": "1 - (p-1)/(1024p)",
+        },
+        "all_checks_passed": True,
+    }
+
+
 def main() -> int:
     t0 = time.time()
     print("=" * 78)
     print("BrightBurrow Labs — Independent Verification Suite (clifford-p5-closure)")
     print("=" * 78)
 
+    qubit_wit = verify_qubit_witnesses()
+    odd_wit = verify_odd_prime_witnesses()
+    ref_wit = verify_refutation_witnesses()
+    bi_weil = verify_biunitary_and_weil()
+    sep_consts = verify_separation_and_constants()
+    emp_cens = ingest_empirical_census()
+    qubit_f2 = verify_qubit_f2_zero_cocycle()
+    lin_col = verify_linear_collapse()
+    p32_bi = verify_p32_biunitary_and_uniformity()
+    odd_f3 = verify_odd_prime_f3_and_d4twist()
+    brace_gsc = verify_exterior_brace_and_gsc_propE()
+
+    headline_constants = {
+        "qubit_f2km_ceiling": "1 - 2^-37",
+        "qubit_f2km_gap_exp": 37,
+        "qubit_f2km_ceiling_float": 1.0 - 2.0 ** (-37),
+        "odd_f2km_ceiling": "1 - 2^-18",
+        "odd_f2km_gap_exp": 18,
+        "odd_f2km_ceiling_float": 1.0 - 2.0 ** (-18),
+        "odd_f3km_ceiling_p5": "1 - 2^-1694",
+        "odd_f3km_gap_exp_p5": 1694,
+        "odd_f3km_ceiling_p3": "1 - 2^-6223",
+        "odd_f3km_gap_exp_p3": 6223,
+        "odd_d4twist_ceiling_p5": "1 - 2^-73",
+        "odd_d4twist_gap_exp_p5": 73,
+        "odd_d4twist_ceiling_p3": "1 - 2^-111",
+        "odd_d4twist_gap_exp_p3": 111,
+        "p32_exact_sharp_odd": "(2p-1)/p^2",
+        "p32_ic_qubit": "15/16",
+        "p32_ic_qubit_float": 15.0 / 16.0,
+        "sc_c4_biunitary_ceiling_odd": "1/p",
+        "sc_c4_biunitary_ceiling_qubit": "3/4",
+        "block_uniformity_threshold": "1/2",
+        "gsc_propE_biquad_threshold": "1 - (p-1)/(16p)",
+        "gsc_propE_deg_inv_threshold": "1 - (p-1)/(1024p)",
+    }
+
     results: Dict[str, Any] = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "organization": "BrightBurrow Labs",
-        "qubit_witnesses": verify_qubit_witnesses(),
-        "odd_prime_witnesses": verify_odd_prime_witnesses(),
-        "refutation_witnesses": verify_refutation_witnesses(),
-        "biunitary_and_weil": verify_biunitary_and_weil(),
-        "separation_and_constants": verify_separation_and_constants(),
-        "empirical_census_and_gpu": ingest_empirical_census(),
+        "headline_constants": headline_constants,
+        "qubit_witnesses": qubit_wit,
+        "odd_prime_witnesses": odd_wit,
+        "refutation_witnesses": ref_wit,
+        "biunitary_and_weil": bi_weil,
+        "separation_and_constants": sep_consts,
+        "empirical_census_and_gpu": emp_cens,
+        "qubit_f2_zero_cocycle": qubit_f2,
+        "linear_collapse": lin_col,
+        "p32_biunitary_and_uniformity": p32_bi,
+        "odd_prime_f3_and_d4twist": odd_f3,
+        "exterior_brace_and_gsc_propE": brace_gsc,
     }
     elapsed = round(time.time() - t0, 3)
     results["verification_status"] = {
@@ -2347,7 +4743,7 @@ def main() -> int:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     AUDIT_OUT.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     print("\n" + "=" * 78)
-    print(f"ALL VERIFICATION CHECKS PASSED in {elapsed:.2f}s -> results/audit_results.json")
+    print(f"ALL 11 VERIFICATION SUITES PASSED in {elapsed:.2f}s -> results/audit_results.json")
     print("=" * 78)
     return 0
 

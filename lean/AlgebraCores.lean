@@ -18,6 +18,17 @@
   6. Universal Discrete-Derivative Zero-Set Lemma (Lemma 7.3, ALL finite abelian groups).
   7. Universal Wire-Collision Count (Thm. 6(4), ALL primes p >= 2 and ALL r >= 0).
   8. Universal Odd-Prime V_p^(7) Rank-1 Quadratic Syzygy (Thm. O6 over Z, hence ALL odd primes p >= 3).
+  9. Universal 3-Line Linear Collapse Lemma (ALL primes p >= 2 via AbGroup; ALL odd primes p >= 3
+     with NO I - N hypothesis, strictly upgrading Degree-2 Collapse).
+  10. Exact Sharp P^(3),2_p Parity-Split Identity (ALL odd primes p >= 3 / 2-cancellative rings).
+  11. Universal Block-Uniformity Core (ALL primes p >= 2, arbitrary levels r >= 2, bi-unitary form,
+      and finite abelian group density > 1/2 difference-set covering).
+  12. Z/4Z-Lift Weight Drop Core on F_2^k (exact mod-4 square, XOR-lift, binomial lift, 2-scaling,
+      full weight-space derivative drop, (W+1)-fold annihilation, and 2g mod 4 -> deg_F2(g) <= W).
+  13. Exterior-Brace Factorial Vanishing (exact p | (d-1)! for all d >= p+1, signed Mobius
+      coefficient vanishing over Z, and exact prime cutoff iff).
+  14. Z/9Z Cube-Carry Core (Lemma A.4: exact (c+3k)^3 - (c+3k) === c^3 - c - 3k (mod 9),
+      cube invariance, S^3 === t_3(S mod 3) (mod 9), and 4th discrete derivative vanishing on F_3).
 -/
 
 namespace CliffordP5
@@ -2374,5 +2385,1275 @@ theorem thmO6_Vp7_all_14_generators_pass (k : Fin 14) :
   by_cases h5 : k.val = 12
   · simp [h5]
   · simp [h5]
+
+-- ============================================================================
+-- SECTION 9: UNIVERSAL 3-LINE LINEAR COLLAPSE LEMMA (ALL p >= 2 & ODD p >= 3)
+-- ============================================================================
+
+section LinearCollapseAllPrimes
+variable {H : Type u} [AbGroup H]
+open AbGroup
+
+/-- Homogeneous degree-1, degree-2, degree-3 variations of a trilinear form `T` taking
+    values in ANY additive abelian group `H` (including ANY commutative ring of ANY
+    characteristic, in particular `F_2` and `Z/4Z`). -/
+def trilinL1_ab {V : Type v} (N : V → V) (T : V → V → V → H) (u v w : V) : H :=
+  hadd (hadd (T (N u) v w) (T u (N v) w)) (T u v (N w))
+
+def trilinL2_ab {V : Type v} (N : V → V) (T : V → V → V → H) (u v w : V) : H :=
+  hadd (hadd (T (N u) (N v) w) (T (N u) v (N w))) (T u (N v) (N w))
+
+def trilinL3_ab {V : Type v} (N : V → V) (T : V → V → V → H) (u v w : V) : H :=
+  T (N u) (N v) (N w)
+
+private theorem hadd_left_cancel_lc {a b c : H} (h : hadd a b = hadd a c) : b = c := by
+  have h1 : hadd (hneg a) (hadd a b) = hadd (hneg a) (hadd a c) := congrArg (hadd (hneg a)) h
+  rw [← add_assoc, ← add_assoc, add_left_neg, zero_add, zero_add] at h1
+  exact h1
+
+private theorem hadd_swap4_lc (p q r s : H) :
+    hadd (hadd p q) (hadd r s) = hadd (hadd p r) (hadd q s) := by
+  rw [add_assoc p q, ← add_assoc q r, add_comm q r, add_assoc r q, ← add_assoc p r]
+
+/-- Universal Linear Collapse Lemma — Part 1 (ALL primes `p >= 2`, ANY commutative ring
+    or additive abelian group `H` of ANY characteristic):
+    For any `T : V -> V -> V -> H` and `N : V -> V` with `N^2(V) ⊆ rad(T)`:
+      `(L_1 + L_2 + L_3 = 0)  ↔  (L_1 + L_2 = 0  ∧  L_3 = 0)`.
+    Moreover `L_1 + L_2 = 0` already forces `L_3 = 0` automatically! -/
+theorem lem_linear_collapse_all_primes_core {V : Type v}
+    (N : V → V) (T : V → V → V → H)
+    (hrad1 : ∀ x y z, T (N (N x)) y z = hzero)
+    (hrad2 : ∀ x y z, T x (N (N y)) z = hzero) :
+    (∀ u v w, hadd (hadd (trilinL1_ab N T u v w) (trilinL2_ab N T u v w))
+                   (trilinL3_ab N T u v w) = hzero) ↔
+    ((∀ u v w, hadd (trilinL1_ab N T u v w) (trilinL2_ab N T u v w) = hzero) ∧
+     (∀ u v w, trilinL3_ab N T u v w = hzero)) := by
+  constructor
+  · intro hall
+    have hL3 : ∀ u v w, trilinL3_ab N T u v w = hzero := by
+      intro u v w
+      have hev := hall (N u) (N v) w
+      simp only [trilinL1_ab, trilinL2_ab, trilinL3_ab, hrad1, hrad2, zero_add, hadd_zero] at hev
+      exact hev
+    have hL12 : ∀ u v w, hadd (trilinL1_ab N T u v w) (trilinL2_ab N T u v w) = hzero := by
+      intro u v w
+      have h := hall u v w
+      rw [hL3 u v w, hadd_zero] at h
+      exact h
+    exact ⟨hL12, hL3⟩
+  · intro ⟨hL12, hL3⟩ u v w
+    rw [hL12 u v w, hL3 u v w, zero_add]
+
+/-- Universal Linear Collapse Lemma — Full `I + N ∈ Aut(T)` Form (ALL primes `p >= 2`,
+    including characteristic 2):
+    If `T` is trilinear on `(V, vadd)` into ANY abelian group `H` and `N^2(V) ⊆ rad(T)`, then
+      `I + N ∈ Aut(T)  ↔  L_1 + L_2 = 0`
+    (with `L_3 = 0` automatic). -/
+theorem lem_linear_collapse_all_primes_aut {V : Type v}
+    (vadd : V → V → V) (N : V → V) (T : V → V → V → H)
+    (hT_add1 : ∀ a b y z, T (vadd a b) y z = hadd (T a y z) (T b y z))
+    (hT_add2 : ∀ x a b z, T x (vadd a b) z = hadd (T x a z) (T x b z))
+    (hT_add3 : ∀ x y a b, T x y (vadd a b) = hadd (T x y a) (T x y b))
+    (hrad1 : ∀ x y z, T (N (N x)) y z = hzero)
+    (hrad2 : ∀ x y z, T x (N (N y)) z = hzero) :
+    (∀ u v w, T (vadd u (N u)) (vadd v (N v)) (vadd w (N w)) = T u v w) ↔
+    (∀ u v w, hadd (trilinL1_ab N T u v w) (trilinL2_ab N T u v w) = hzero) := by
+  have h8 : ∀ a0 a1 a2 a3 a4 a5 a6 a7 : H,
+      hadd (hadd (hadd a0 a1) (hadd a2 a3)) (hadd (hadd a4 a5) (hadd a6 a7)) =
+      hadd a0 (hadd (hadd (hadd (hadd a4 a2) a1) (hadd (hadd a6 a5) a3)) a7) := by
+    intro a0 a1 a2 a3 a4 a5 a6 a7
+    rw [hadd_swap4_lc (hadd a0 a1) (hadd a2 a3) (hadd a4 a5) (hadd a6 a7)]
+    rw [add_assoc a0 a1 (hadd a4 a5), add_assoc a0]
+    congr 1
+    rw [← add_assoc (hadd a2 a3) a6 a7,
+        ← add_assoc (hadd a1 (hadd a4 a5)) (hadd (hadd a2 a3) a6) a7]
+    congr 1
+    rw [add_comm (hadd a2 a3) a6, ← add_assoc a1 a4 a5,
+        add_comm a1 a4, hadd_swap4_lc (hadd a4 a1) a5 a6 (hadd a2 a3)]
+    rw [add_comm a5 (hadd a2 a3), add_assoc a2 a3 a5,
+        add_comm a3 a5, hadd_swap4_lc (hadd a4 a1) a6 a2 (hadd a5 a3)]
+    congr 1
+    · rw [add_assoc a4 a1 a2, add_comm a1 a2, ← add_assoc a4 a2 a1]
+    · rw [← add_assoc a6 a5 a3]
+  have hexp : ∀ u v w,
+      T (vadd u (N u)) (vadd v (N v)) (vadd w (N w)) =
+      hadd (T u v w) (hadd (hadd (trilinL1_ab N T u v w) (trilinL2_ab N T u v w))
+                           (trilinL3_ab N T u v w)) := by
+    intro u v w
+    simp only [hT_add1, hT_add2, hT_add3, trilinL1_ab, trilinL2_ab, trilinL3_ab]
+    exact h8 _ _ _ _ _ _ _ _
+  constructor
+  · intro haut
+    have hall : ∀ u v w, hadd (hadd (trilinL1_ab N T u v w) (trilinL2_ab N T u v w))
+                              (trilinL3_ab N T u v w) = hzero := by
+      intro u v w
+      apply hadd_left_cancel_lc (a := T u v w)
+      rw [← hexp, haut u v w, hadd_zero]
+    exact ((lem_linear_collapse_all_primes_core N T hrad1 hrad2).mp hall).1
+  · intro hL12
+    have hL3 : ∀ u v w, trilinL3_ab N T u v w = hzero := by
+      intro u v w
+      have hev := hL12 (N u) (N v) w
+      simp only [trilinL1_ab, trilinL2_ab, hrad1, hrad2, zero_add, hadd_zero] at hev
+      exact hev
+    intro u v w
+    rw [hexp, hL12 u v w, hL3 u v w, zero_add, hadd_zero]
+
+end LinearCollapseAllPrimes
+
+section LinearCollapseOddPrimes
+variable {R : Type u} [CommRingTwoCancel R]
+
+/-- Universal Linear Collapse Lemma — Part 2 (ALL odd primes `p >= 3` / ANY 2-cancellative
+    commutative ring `R`, NO `I - N` hypothesis needed!!):
+    Strictly upgrades `thmO3_universal_degree2_collapse_core`: for any `T : V -> V -> V -> R`
+    and `N : V -> V` with `N^2(V) ⊆ rad(T)`,
+      `(L_1 + L_2 + L_3 = 0)  ↔  (L_1 = 0  ∧  L_2 = 0  ∧  L_3 = 0)`. -/
+theorem lem_linear_collapse_odd_core {V : Type v}
+    (N : V → V) (T : V → V → V → R)
+    (hrad1 : ∀ x y z, T (N (N x)) y z = rzero)
+    (hrad2 : ∀ x y z, T x (N (N y)) z = rzero)
+    (hrad3 : ∀ x y z, T x y (N (N z)) = rzero) :
+    (∀ u v w, radd (radd (trilinL1 N T u v w) (trilinL2 N T u v w)) (trilinL3 N T u v w) = rzero) ↔
+    ((∀ u v w, trilinL1 N T u v w = rzero) ∧
+     (∀ u v w, trilinL2 N T u v w = rzero) ∧
+     (∀ u v w, trilinL3 N T u v w = rzero)) := by
+  constructor
+  · intro hall
+    -- Step 1: Evaluate L1 + L2 + L3 = 0 at (N u, N v, w) to kill L2 and L3 and get L3 = 0.
+    have hL3 : ∀ u v w, trilinL3 N T u v w = rzero := by
+      intro u v w
+      have hev := hall (N u) (N v) w
+      simp only [trilinL1, trilinL2, trilinL3, hrad1, hrad2, CommRingTwoCancel.zero_add, radd_zero] at hev
+      exact hev
+    have hL12 : ∀ u v w, radd (trilinL1 N T u v w) (trilinL2 N T u v w) = rzero := by
+      intro u v w
+      have h := hall u v w
+      rw [hL3 u v w, radd_zero] at h
+      exact h
+    -- Step 2: Evaluate L1 + L2 = 0 at (u, N v, w), (N u, v, w), (u, v, N w) to obtain
+    -- A + B = 0, A + C = 0, C + B = 0; 2-cancellation kills A = B = C = 0, hence L2 = 0.
+    have hL2 : ∀ u v w, trilinL2 N T u v w = rzero := by
+      intro u v w
+      let A := T (N u) (N v) w
+      let B := T u (N v) (N w)
+      let C := T (N u) v (N w)
+      have hAB : radd A B = rzero := by
+        have hev := hL12 u (N v) w
+        simp only [trilinL1, trilinL2, hrad2, CommRingTwoCancel.zero_add, radd_zero] at hev
+        have h3 := hL3 u v w
+        simp only [trilinL3] at h3
+        rw [h3, radd_zero] at hev
+        exact hev
+      have hAC : radd A C = rzero := by
+        have hev := hL12 (N u) v w
+        simp only [trilinL1, trilinL2, hrad1, CommRingTwoCancel.zero_add, radd_zero] at hev
+        have h3 := hL3 u v w
+        simp only [trilinL3] at h3
+        rw [h3, radd_zero] at hev
+        exact hev
+      have hCB : radd C B = rzero := by
+        have hev := hL12 u v (N w)
+        simp only [trilinL1, trilinL2, hrad3, radd_zero] at hev
+        have h3 := hL3 u v w
+        simp only [trilinL3] at h3
+        rw [h3, radd_zero] at hev
+        exact hev
+      have hBC : B = C := radd_left_cancel (hAB.trans hAC.symm)
+      have hB0 : B = rzero := by
+        apply CommRingTwoCancel.two_cancel
+        rw [← hBC] at hCB
+        exact hCB
+      have hC0 : C = rzero := hBC.symm.trans hB0
+      have hA0 : A = rzero := by
+        rw [hB0, radd_zero] at hAB
+        exact hAB
+      change radd (radd A C) B = rzero
+      rw [hA0, hC0, hB0, CommRingTwoCancel.zero_add, CommRingTwoCancel.zero_add]
+    have hL1 : ∀ u v w, trilinL1 N T u v w = rzero := by
+      intro u v w
+      have h := hL12 u v w
+      rw [hL2 u v w, radd_zero] at h
+      exact h
+    exact ⟨hL1, hL2, hL3⟩
+  · intro ⟨hL1, hL2, hL3⟩ u v w
+    rw [hL1 u v w, hL2 u v w, hL3 u v w, CommRingTwoCancel.zero_add, CommRingTwoCancel.zero_add]
+
+/-- Universal Linear Collapse Lemma — Full `I + N ∈ Aut(T)` Form (ALL odd primes `p >= 3` /
+    ANY 2-cancellative commutative ring `R`, NO `I - N` hypothesis needed!!):
+    Strictly supersedes `thmO3_universal_degree2_collapse_aut`:
+      `I + N ∈ Aut(T)  ↔  L_1(N; T) = 0`
+    (with `L_2 = L_3 = 0` automatic). -/
+theorem lem_linear_collapse_odd_aut {V : Type v}
+    (vadd : V → V → V) (N : V → V) (T : V → V → V → R)
+    (hT_add1 : ∀ a b y z, T (vadd a b) y z = radd (T a y z) (T b y z))
+    (hT_add2 : ∀ x a b z, T x (vadd a b) z = radd (T x a z) (T x b z))
+    (hT_add3 : ∀ x y a b, T x y (vadd a b) = radd (T x y a) (T x y b))
+    (hrad1 : ∀ x y z, T (N (N x)) y z = rzero)
+    (hrad2 : ∀ x y z, T x (N (N y)) z = rzero)
+    (hrad3 : ∀ x y z, T x y (N (N z)) = rzero) :
+    (∀ u v w, T (vadd u (N u)) (vadd v (N v)) (vadd w (N w)) = T u v w) ↔
+    (∀ u v w, trilinL1 N T u v w = rzero) := by
+  have h8 : ∀ a0 a1 a2 a3 a4 a5 a6 a7 : R,
+      radd (radd (radd a0 a1) (radd a2 a3)) (radd (radd a4 a5) (radd a6 a7)) =
+      radd a0 (radd (radd (radd (radd a4 a2) a1) (radd (radd a6 a5) a3)) a7) := by
+    intro a0 a1 a2 a3 a4 a5 a6 a7
+    rw [radd_swap4 (radd a0 a1) (radd a2 a3) (radd a4 a5) (radd a6 a7)]
+    rw [CommRingTwoCancel.add_assoc a0 a1 (radd a4 a5), CommRingTwoCancel.add_assoc a0]
+    congr 1
+    rw [← CommRingTwoCancel.add_assoc (radd a2 a3) a6 a7,
+        ← CommRingTwoCancel.add_assoc (radd a1 (radd a4 a5)) (radd (radd a2 a3) a6) a7]
+    congr 1
+    rw [CommRingTwoCancel.add_comm (radd a2 a3) a6, ← CommRingTwoCancel.add_assoc a1 a4 a5,
+        CommRingTwoCancel.add_comm a1 a4, radd_swap4 (radd a4 a1) a5 a6 (radd a2 a3)]
+    rw [CommRingTwoCancel.add_comm a5 (radd a2 a3), CommRingTwoCancel.add_assoc a2 a3 a5,
+        CommRingTwoCancel.add_comm a3 a5, radd_swap4 (radd a4 a1) a6 a2 (radd a5 a3)]
+    congr 1
+    · rw [CommRingTwoCancel.add_assoc a4 a1 a2, CommRingTwoCancel.add_comm a1 a2,
+          ← CommRingTwoCancel.add_assoc a4 a2 a1]
+    · rw [← CommRingTwoCancel.add_assoc a6 a5 a3]
+  have hexp : ∀ u v w,
+      T (vadd u (N u)) (vadd v (N v)) (vadd w (N w)) =
+      radd (T u v w) (radd (radd (trilinL1 N T u v w) (trilinL2 N T u v w)) (trilinL3 N T u v w)) := by
+    intro u v w
+    simp only [hT_add1, hT_add2, hT_add3, trilinL1, trilinL2, trilinL3]
+    exact h8 _ _ _ _ _ _ _ _
+  constructor
+  · intro haut
+    have hall : ∀ u v w, radd (radd (trilinL1 N T u v w) (trilinL2 N T u v w))
+                              (trilinL3 N T u v w) = rzero := by
+      intro u v w
+      apply radd_left_cancel (a := T u v w)
+      rw [← hexp, haut u v w, radd_zero]
+    exact ((lem_linear_collapse_odd_core N T hrad1 hrad2 hrad3).mp hall).1
+  · intro hL1
+    have hL3 : ∀ u v w, trilinL3 N T u v w = rzero := by
+      intro u v w
+      have hev := hL1 (N u) (N v) w
+      simp only [trilinL1, hrad1, hrad2, CommRingTwoCancel.zero_add] at hev
+      exact hev
+    have hL2 : ∀ u v w, trilinL2 N T u v w = rzero := by
+      intro u v w
+      let A := T (N u) (N v) w
+      let B := T u (N v) (N w)
+      let C := T (N u) v (N w)
+      have hAB : radd A B = rzero := by
+        have hev := hL1 u (N v) w
+        simp only [trilinL1, hrad2, radd_zero] at hev
+        exact hev
+      have hAC : radd A C = rzero := by
+        have hev := hL1 (N u) v w
+        simp only [trilinL1, hrad1, CommRingTwoCancel.zero_add] at hev
+        exact hev
+      have hCB : radd C B = rzero := by
+        have hev := hL1 u v (N w)
+        simp only [trilinL1, hrad3, radd_zero] at hev
+        exact hev
+      have hBC : B = C := radd_left_cancel (hAB.trans hAC.symm)
+      have hB0 : B = rzero := by
+        apply CommRingTwoCancel.two_cancel
+        rw [← hBC] at hCB
+        exact hCB
+      have hC0 : C = rzero := hBC.symm.trans hB0
+      have hA0 : A = rzero := by
+        rw [hB0, radd_zero] at hAB
+        exact hAB
+      change radd (radd A C) B = rzero
+      rw [hA0, hC0, hB0, CommRingTwoCancel.zero_add, CommRingTwoCancel.zero_add]
+    intro u v w
+    rw [hexp, hL1 u v w, hL2 u v w, hL3 u v w, radd_zero, radd_zero, radd_zero]
+
+end LinearCollapseOddPrimes
+
+-- ============================================================================
+-- SECTION 10: EXACT SHARP P^(3),2_p PARITY-SPLIT IDENTITY (ALL ODD p >= 3)
+-- ============================================================================
+
+section P32ParitySplit
+variable {R : Type u} [CommRingTwoCancel R]
+
+/-- Exact Sharp `P^(3),2_p` Parity-Split Core (ALL rings with 2-cancellation, hence every
+    ring with 2 invertible including every odd prime field `F_p`, `p >= 3`):
+      `(c_1 + c_2 = 0  ∧  -c_1 + c_2 = 0)  ↔  (c_1 = 0  ∧  c_2 = 0)`. -/
+theorem p32_parity_split_core (c1 c2 : R) :
+    (radd c1 c2 = rzero ∧ radd (rneg c1) c2 = rzero) ↔
+    (c1 = rzero ∧ c2 = rzero) := by
+  constructor
+  · intro ⟨hplus, hminus⟩
+    have hc2 : c2 = rzero := by
+      apply CommRingTwoCancel.two_cancel
+      have hsum : radd (radd c1 c2) (radd (rneg c1) c2) = rzero := by
+        rw [hplus, hminus, CommRingTwoCancel.zero_add]
+      rw [radd_swap4 c1 c2 (rneg c1) c2, radd_right_neg, CommRingTwoCancel.zero_add] at hsum
+      exact hsum
+    have hc1 : c1 = rzero := by
+      rw [hc2, radd_zero] at hplus
+      exact hplus
+    exact ⟨hc1, hc2⟩
+  · intro ⟨hc1, hc2⟩
+    rw [hc1, hc2, rneg_zero, CommRingTwoCancel.zero_add]
+    exact ⟨rfl, rfl⟩
+
+/-- Symmetric-Set Odd/Even Splitting for `S_3(D U_2) = -S_3(D U_2)`:
+    If `S` is symmetric (`S h -> S (-h)`), `c_1` is odd (`c_1(-h) = -c_1(h)`), `c_2` is even
+    (`c_2(-h) = c_2(h)`), and `S h ↔ c_1(h) + c_2(h) = 0`, then `S h ↔ (c_1(h) = 0 ∧ c_2(h) = 0)`. -/
+theorem p32_symmetric_set_odd_even_split {H : Type v}
+    (hneg : H → H) (S : H → Prop) (c1 c2 : H → R)
+    (hS_sym : ∀ h, S h → S (hneg h))
+    (hc1_odd : ∀ h, c1 (hneg h) = rneg (c1 h))
+    (hc2_even : ∀ h, c2 (hneg h) = c2 h)
+    (hS_iff : ∀ h, S h ↔ radd (c1 h) (c2 h) = rzero) (h : H) :
+    S h ↔ (c1 h = rzero ∧ c2 h = rzero) := by
+  constructor
+  · intro hs
+    have hplus : radd (c1 h) (c2 h) = rzero := (hS_iff h).mp hs
+    have hminus : radd (rneg (c1 h)) (c2 h) = rzero := by
+      have hs' := (hS_iff (hneg h)).mp (hS_sym h hs)
+      rw [hc1_odd, hc2_even] at hs'
+      exact hs'
+    exact (p32_parity_split_core (c1 h) (c2 h)).mp ⟨hplus, hminus⟩
+  · intro ⟨h1, h2⟩
+    apply (hS_iff h).mpr
+    rw [h1, h2, CommRingTwoCancel.zero_add]
+
+/-- Matrix Parity Decomposition for `M(h, g) = N + [A(h), N] - A(h) N A(h)`:
+    When `A(-h) = -A(h)`, the commutator `C_1(h) = A(h) N - N A(h)` is strictly odd and
+    the quadratic term `C_2(h) = -A(h) N A(h)` is strictly even. -/
+theorem p32_matrix_conjugation_parity {H : Type v} {m : Nat}
+    (hneg : H → H) (N : Mat R m) (A : H → Mat R m)
+    (hA_odd : ∀ h, A (hneg h) = matNeg (A h)) (h : H) :
+    let C1 : H → Mat R m := fun x => matAdd (matMul (A x) N) (matNeg (matMul N (A x)))
+    let C2 : H → Mat R m := fun x => matNeg (matMul (matMul (A x) N) (A x))
+    C1 (hneg h) = matNeg (C1 h) ∧ C2 (hneg h) = C2 h := by
+  intro C1 C2
+  constructor
+  · apply matExt; intro i j
+    simp only [C1, hA_odd h, matNeg_mul, matMul_neg, matNeg_neg]
+    simp only [matAdd, matNeg, rneg_add, rneg_neg]
+  · simp only [C2, hA_odd h, matNeg_mul, matMul_neg, matNeg_neg]
+
+end P32ParitySplit
+
+-- ============================================================================
+-- SECTION 11: UNIVERSAL BLOCK-UNIFORMITY CORE (ALL PRIMES p >= 2)
+-- ============================================================================
+
+section BlockUniformity
+variable {K : Type u} {A : Type v} (M : StarScalarMonoid K A)
+
+/-- Abstract Bi-Invariance Equivalence (`thm:block-uniformity` core):
+    If `G` preserves a subset `C` under left and right multiplication and is closed under `*`,
+    and `X = C_1 Y C_2*` with unitary `C_1, C_2 ∈ G`, then `X ∈ C ↔ Y ∈ C`. -/
+theorem thm_block_uniformity_biinvariant_iff
+    {C G : A → Prop} {X Y C1 C2 : A}
+    (hG_dag : ∀ g, G g → G (M.astar g))
+    (hC_left : ∀ g Z, G g → C Z → C (M.amul g Z))
+    (hC_right : ∀ g Z, G g → C Z → C (M.amul Z g))
+    (hC1_G : G C1) (hC2_G : G C2)
+    (hC1_L : M.amul (M.astar C1) C1 = M.aone)
+    (hC2_L : M.amul (M.astar C2) C2 = M.aone)
+    (hrel : X = M.amul (M.amul C1 Y) (M.astar C2)) :
+    C X ↔ C Y := by
+  constructor
+  · intro hX
+    have hY_eq : Y = M.amul (M.amul (M.astar C1) X) C2 := by
+      rw [hrel]
+      simp only [M.amul_assoc]
+      rw [← M.amul_assoc (M.astar C1) C1, hC1_L, M.aone_mul, hC2_L, M.amul_aone]
+    rw [hY_eq]
+    exact hC_right C2 _ hC2_G (hC_left (M.astar C1) X (hG_dag C1 hC1_G) hX)
+  · intro hY
+    rw [hrel]
+    exact hC_right (M.astar C2) _ (hG_dag C2 hC2_G) (hC_left C1 Y hC1_G hY)
+
+/-- Universal Block-Uniformity Single-Block Identity & Set Equivalence (`thm:block-uniformity`(1),
+    ALL primes `p >= 2`, ALL hierarchy levels `r >= 2`):
+    With `M_j(z) = V_{z+a} W_{h_j} V_z*`, `M_j(0) = V_a W_{h_j} V_0*`, `C̃_j = M_j(z)* M_j(0)`,
+    and `W_{h_1}* W_{h_2} = α • W_u` (unit scalar `α`):
+      `V_z W_u V_z* = C̃_1 (V_0 W_u V_0*) C̃_2*`  (exact, scalar `α` cancels identically!)
+    and hence `V_z W_u V_z* ∈ C ↔ V_0 W_u V_0* ∈ C` for every `G`-bi-invariant set `C`. -/
+theorem thm_block_uniformity_single_block
+    {C G : A → Prop} {α : K}
+    {V_z V_0 V_za V_0a W_h1 W_h2 W_u : A}
+    (hα : M.kmul (M.kstar α) α = M.kone)
+    (hVza_L : M.amul (M.astar V_za) V_za = M.aone)
+    (hV0a_L : M.amul (M.astar V_0a) V_0a = M.aone)
+    (hWrel : M.amul (M.astar W_h1) W_h2 = M.asmul α W_u)
+    (hM10_R : M.amul (M.amul (M.amul V_0a W_h1) (M.astar V_0))
+                     (M.astar (M.amul (M.amul V_0a W_h1) (M.astar V_0))) = M.aone)
+    (hM20_R : M.amul (M.amul (M.amul V_0a W_h2) (M.astar V_0))
+                     (M.astar (M.amul (M.amul V_0a W_h2) (M.astar V_0))) = M.aone)
+    (hG_dag : ∀ g, G g → G (M.astar g))
+    (hC_left : ∀ g Z, G g → C Z → C (M.amul g Z))
+    (hC_right : ∀ g Z, G g → C Z → C (M.amul Z g))
+    (hC1_G : G (M.amul (M.astar (M.amul (M.amul V_za W_h1) (M.astar V_z)))
+                       (M.amul (M.amul V_0a W_h1) (M.astar V_0))))
+    (hC2_G : G (M.amul (M.astar (M.amul (M.amul V_za W_h2) (M.astar V_z)))
+                       (M.amul (M.amul V_0a W_h2) (M.astar V_0))))
+    (hC1_L : M.amul (M.astar (M.amul (M.astar (M.amul (M.amul V_za W_h1) (M.astar V_z)))
+                                     (M.amul (M.amul V_0a W_h1) (M.astar V_0))))
+                    (M.amul (M.astar (M.amul (M.amul V_za W_h1) (M.astar V_z)))
+                            (M.amul (M.amul V_0a W_h1) (M.astar V_0))) = M.aone)
+    (hC2_L : M.amul (M.astar (M.amul (M.astar (M.amul (M.amul V_za W_h2) (M.astar V_z)))
+                                     (M.amul (M.amul V_0a W_h2) (M.astar V_0))))
+                    (M.amul (M.astar (M.amul (M.amul V_za W_h2) (M.astar V_z)))
+                            (M.amul (M.amul V_0a W_h2) (M.astar V_0))) = M.aone) :
+    let M1z := M.amul (M.amul V_za W_h1) (M.astar V_z)
+    let M2z := M.amul (M.amul V_za W_h2) (M.astar V_z)
+    let M10 := M.amul (M.amul V_0a W_h1) (M.astar V_0)
+    let M20 := M.amul (M.amul V_0a W_h2) (M.astar V_0)
+    let C1 := M.amul (M.astar M1z) M10
+    let C2 := M.amul (M.astar M2z) M20
+    conjBy M V_z W_u = M.amul (M.amul C1 (conjBy M V_0 W_u)) (M.astar C2) ∧
+    (C (conjBy M V_z W_u) ↔ C (conjBy M V_0 W_u)) := by
+  intro M1z M2z M10 M20 C1 C2
+  have hprod_z : M.amul (M.astar M1z) M2z = M.asmul α (conjBy M V_z W_u) := by
+    simp only [M1z, M2z, conjBy, M.astar_mul, M.astar_star]
+    calc M.amul (M.amul V_z (M.amul (M.astar W_h1) (M.astar V_za)))
+                (M.amul (M.amul V_za W_h2) (M.astar V_z))
+        = M.amul V_z (M.amul (M.astar W_h1)
+            (M.amul (M.amul (M.astar V_za) V_za) (M.amul W_h2 (M.astar V_z)))) := by
+            simp only [M.amul_assoc]
+      _ = M.amul V_z (M.amul (M.amul (M.astar W_h1) W_h2) (M.astar V_z)) := by
+            rw [hVza_L, M.aone_mul]; simp only [M.amul_assoc]
+      _ = M.asmul α (M.amul (M.amul V_z W_u) (M.astar V_z)) := by
+            rw [hWrel, M.asmul_mul, M.amul_asmul, M.amul_assoc]
+  have hprod_0 : M.amul (M.astar M10) M20 = M.asmul α (conjBy M V_0 W_u) := by
+    simp only [M10, M20, conjBy, M.astar_mul, M.astar_star]
+    calc M.amul (M.amul V_0 (M.amul (M.astar W_h1) (M.astar V_0a)))
+                (M.amul (M.amul V_0a W_h2) (M.astar V_0))
+        = M.amul V_0 (M.amul (M.astar W_h1)
+            (M.amul (M.amul (M.astar V_0a) V_0a) (M.amul W_h2 (M.astar V_0)))) := by
+            simp only [M.amul_assoc]
+      _ = M.amul V_0 (M.amul (M.amul (M.astar W_h1) W_h2) (M.astar V_0)) := by
+            rw [hV0a_L, M.aone_mul]; simp only [M.amul_assoc]
+      _ = M.asmul α (M.amul (M.amul V_0 W_u) (M.astar V_0)) := by
+            rw [hWrel, M.asmul_mul, M.amul_asmul, M.amul_assoc]
+  have hfact : M.amul (M.astar M1z) M2z =
+      M.amul (M.amul C1 (M.amul (M.astar M10) M20)) (M.astar C2) := by
+    simp only [C1, C2, M.astar_mul, M.astar_star]
+    calc M.amul (M.astar M1z) M2z
+        = M.amul (M.amul (M.astar M1z) M.aone) (M.amul M.aone M2z) := by
+            rw [M.amul_aone, M.aone_mul]
+      _ = M.amul (M.amul (M.astar M1z) (M.amul M10 (M.astar M10)))
+                 (M.amul (M.amul M20 (M.astar M20)) M2z) := by
+            rw [hM10_R, hM20_R]
+      _ = M.amul (M.amul (M.amul (M.astar M1z) M10) (M.amul (M.astar M10) M20))
+                 (M.amul (M.astar M20) M2z) := by
+            simp only [M.amul_assoc]
+  have hid : conjBy M V_z W_u = M.amul (M.amul C1 (conjBy M V_0 W_u)) (M.astar C2) := by
+    rw [hprod_z, hprod_0, M.amul_asmul, M.asmul_mul] at hfact
+    have hc := congrArg (M.asmul (M.kstar α)) hfact
+    rw [M.asmul_smul, M.asmul_smul, hα, M.asmul_one, M.asmul_one] at hc
+    exact hc
+  exact ⟨hid, thm_block_uniformity_biinvariant_iff M hG_dag hC_left hC_right hC1_G hC2_G hC1_L hC2_L hid⟩
+
+/-- Universal Block-Uniformity Bi-Unitary Identity & Set Equivalence (`thm:block-uniformity`(2),
+    ALL primes `p >= 2`):
+    With `M_j(z) = V_{z+a_j} W_{h_j} V_z*`, `M_j(0) = V_{a_j} W_{h_j} V_0*`, `C_j = M_j(z) M_j(0)*`,
+    and `W_{h_1} W_{h_2}* = α • W_u` (unit scalar `α`):
+      `V_{z+a_1} W_u V_{z+a_2}* = C_1 (V_{a_1} W_u V_{a_2}*) C_2*`
+    and hence `V_{z+a_1} W_u V_{z+a_2}* ∈ C ↔ V_{a_1} W_u V_{a_2}* ∈ C`. -/
+theorem thm_block_uniformity_biunitary
+    {C G : A → Prop} {α : K}
+    {V_z V_0 V_za1 V_za2 V_a1 V_a2 W_h1 W_h2 W_u : A}
+    (hα : M.kmul (M.kstar α) α = M.kone)
+    (hVz_L : M.amul (M.astar V_z) V_z = M.aone)
+    (hV0_L : M.amul (M.astar V_0) V_0 = M.aone)
+    (hWrel : M.amul W_h1 (M.astar W_h2) = M.asmul α W_u)
+    (hM10_L : M.amul (M.astar (M.amul (M.amul V_a1 W_h1) (M.astar V_0)))
+                     (M.amul (M.amul V_a1 W_h1) (M.astar V_0)) = M.aone)
+    (hM20_L : M.amul (M.astar (M.amul (M.amul V_a2 W_h2) (M.astar V_0)))
+                     (M.amul (M.amul V_a2 W_h2) (M.astar V_0)) = M.aone)
+    (hG_dag : ∀ g, G g → G (M.astar g))
+    (hC_left : ∀ g Z, G g → C Z → C (M.amul g Z))
+    (hC_right : ∀ g Z, G g → C Z → C (M.amul Z g))
+    (hC1_G : G (M.amul (M.amul (M.amul V_za1 W_h1) (M.astar V_z))
+                       (M.astar (M.amul (M.amul V_a1 W_h1) (M.astar V_0)))))
+    (hC2_G : G (M.amul (M.amul (M.amul V_za2 W_h2) (M.astar V_z))
+                       (M.astar (M.amul (M.amul V_a2 W_h2) (M.astar V_0)))))
+    (hC1_L : M.amul (M.astar (M.amul (M.amul (M.amul V_za1 W_h1) (M.astar V_z))
+                                     (M.astar (M.amul (M.amul V_a1 W_h1) (M.astar V_0)))))
+                    (M.amul (M.amul (M.amul V_za1 W_h1) (M.astar V_z))
+                            (M.astar (M.amul (M.amul V_a1 W_h1) (M.astar V_0)))) = M.aone)
+    (hC2_L : M.amul (M.astar (M.amul (M.amul (M.amul V_za2 W_h2) (M.astar V_z))
+                                     (M.astar (M.amul (M.amul V_a2 W_h2) (M.astar V_0)))))
+                    (M.amul (M.amul (M.amul V_za2 W_h2) (M.astar V_z))
+                            (M.astar (M.amul (M.amul V_a2 W_h2) (M.astar V_0)))) = M.aone) :
+    let M1z := M.amul (M.amul V_za1 W_h1) (M.astar V_z)
+    let M2z := M.amul (M.amul V_za2 W_h2) (M.astar V_z)
+    let M10 := M.amul (M.amul V_a1 W_h1) (M.astar V_0)
+    let M20 := M.amul (M.amul V_a2 W_h2) (M.astar V_0)
+    let C1 := M.amul M1z (M.astar M10)
+    let C2 := M.amul M2z (M.astar M20)
+    let X := M.amul (M.amul V_za1 W_u) (M.astar V_za2)
+    let Y := M.amul (M.amul V_a1 W_u) (M.astar V_a2)
+    X = M.amul (M.amul C1 Y) (M.astar C2) ∧ (C X ↔ C Y) := by
+  intro M1z M2z M10 M20 C1 C2 X Y
+  have hprod_z : M.amul M1z (M.astar M2z) = M.asmul α X := by
+    simp only [M1z, M2z, X, M.astar_mul, M.astar_star]
+    calc M.amul (M.amul (M.amul V_za1 W_h1) (M.astar V_z))
+                (M.amul V_z (M.amul (M.astar W_h2) (M.astar V_za2)))
+        = M.amul V_za1 (M.amul W_h1
+            (M.amul (M.amul (M.astar V_z) V_z) (M.amul (M.astar W_h2) (M.astar V_za2)))) := by
+            simp only [M.amul_assoc]
+      _ = M.amul V_za1 (M.amul (M.amul W_h1 (M.astar W_h2)) (M.astar V_za2)) := by
+            rw [hVz_L, M.aone_mul]; simp only [M.amul_assoc]
+      _ = M.asmul α (M.amul (M.amul V_za1 W_u) (M.astar V_za2)) := by
+            rw [hWrel, M.asmul_mul, M.amul_asmul, M.amul_assoc]
+  have hprod_0 : M.amul M10 (M.astar M20) = M.asmul α Y := by
+    simp only [M10, M20, Y, M.astar_mul, M.astar_star]
+    calc M.amul (M.amul (M.amul V_a1 W_h1) (M.astar V_0))
+                (M.amul V_0 (M.amul (M.astar W_h2) (M.astar V_a2)))
+        = M.amul V_a1 (M.amul W_h1
+            (M.amul (M.amul (M.astar V_0) V_0) (M.amul (M.astar W_h2) (M.astar V_a2)))) := by
+            simp only [M.amul_assoc]
+      _ = M.amul V_a1 (M.amul (M.amul W_h1 (M.astar W_h2)) (M.astar V_a2)) := by
+            rw [hV0_L, M.aone_mul]; simp only [M.amul_assoc]
+      _ = M.asmul α (M.amul (M.amul V_a1 W_u) (M.astar V_a2)) := by
+            rw [hWrel, M.asmul_mul, M.amul_asmul, M.amul_assoc]
+  have hfact : M.amul M1z (M.astar M2z) =
+      M.amul (M.amul C1 (M.amul M10 (M.astar M20))) (M.astar C2) := by
+    simp only [C1, C2, M.astar_mul, M.astar_star]
+    calc M.amul M1z (M.astar M2z)
+        = M.amul (M.amul M1z M.aone) (M.amul M.aone (M.astar M2z)) := by
+            rw [M.amul_aone, M.aone_mul]
+      _ = M.amul (M.amul M1z (M.amul (M.astar M10) M10))
+                 (M.amul (M.amul (M.astar M20) M20) (M.astar M2z)) := by
+            rw [hM10_L, hM20_L]
+      _ = M.amul (M.amul (M.amul M1z (M.astar M10)) (M.amul M10 (M.astar M20)))
+                 (M.amul M20 (M.astar M2z)) := by
+            simp only [M.amul_assoc]
+  have hid : X = M.amul (M.amul C1 Y) (M.astar C2) := by
+    rw [hprod_z, hprod_0, M.amul_asmul, M.asmul_mul] at hfact
+    have hc := congrArg (M.asmul (M.kstar α)) hfact
+    rw [M.asmul_smul, M.asmul_smul, hα, M.asmul_one, M.asmul_one] at hc
+    exact hc
+  exact ⟨hid, thm_block_uniformity_biinvariant_iff M hG_dag hC_left hC_right hC1_G hC2_G hC1_L hC2_L hid⟩
+
+end BlockUniformity
+
+/-- Finite Abelian Group Difference-Set Covering (`|A| > |G| / 2 → A - A = G`):
+    Used in `thm:block-uniformity` to write every `u ∈ V_m` as `u = h_2 - h_1` with `h_1, h_2 ∈ A_a`. -/
+theorem finAbGroup_diff_covers_of_gt_half {N : Nat} (G : FinAbGroup N) (A : Fin N → Bool)
+    (hgt : N < 2 * countFin A) (u : Fin N) :
+    ∃ h1 h2 : Fin N, A h1 = true ∧ A h2 = true ∧ G.gsub h2 h1 = u := by
+  have hcomp : countFin (fun x => !A x) = N - countFin A := by
+    have := countFin_add_not A; omega
+  have hshift : countFin (fun x => !A (G.gadd x u)) = N - countFin A := by
+    rw [countFin_bijection (fun x => G.gadd x u) (fun x => G.gadd x (G.gneg u))
+          (fun x => by rw [G.add_assoc, G.add_right_neg, G.add_zero])
+          (fun y => by rw [G.add_assoc, G.add_left_neg, G.add_zero])
+          (fun y => !A y), hcomp]
+  let B : Fin N → Bool := fun x => !A x || !A (G.gadd x u)
+  have hBle : countFin B ≤ countFin (fun x => !A x) + countFin (fun x => !A (G.gadd x u)) :=
+    countFin_or_le _ _
+  have hAle : countFin A ≤ N := countFin_le A
+  have hBlt : countFin B < N := by rw [hcomp, hshift] at hBle; omega
+  have hpos : 0 < countFin (fun x => !B x) := by
+    have := countFin_add_not B; omega
+  obtain ⟨h1, hh1⟩ := exists_of_countFin_pos hpos
+  have h1t : A h1 = true := by
+    cases h : A h1
+    · simp [B, h] at hh1
+    · rfl
+  have h2t : A (G.gadd h1 u) = true := by
+    cases h : A (G.gadd h1 u)
+    · simp [B, h] at hh1
+    · rfl
+  refine ⟨h1, G.gadd h1 u, h1t, h2t, ?_⟩
+  simp only [FinAbGroup.gsub]
+  rw [G.add_comm h1 u, G.add_assoc u h1 (G.gneg h1), G.add_right_neg, G.add_zero]
+
+-- ============================================================================
+-- SECTION 12: Z/4Z-LIFT WEIGHT DROP CORE ON F_2^k (LEMMA `lem:z4-weight`)
+-- ============================================================================
+
+section Z4LiftWeight
+
+/-- Binary vector `z ∈ F_2^k`. -/
+abbrev VecF2 (k : Nat) := Fin k → Bool
+
+/-- Canonical `{0, 1} ⊂ Z` embedding of `Bool`. -/
+def boolToInt (b : Bool) : Int := if b then 1 else 0
+
+/-- Componentwise XOR on `F_2^k`. -/
+def vecXor {k : Nat} (a b : VecF2 k) : VecF2 k := fun i => xor (a i) (b i)
+
+/-- Single XOR discrete derivative `(Δ_u F)(z) := F(z ⊕ u) - F(z)` in `Z`. -/
+def xorDeriv {k : Nat} (u : VecF2 k) (F : VecF2 k → Int) : VecF2 k → Int :=
+  fun z => F (vecXor z u) - F z
+
+/-- Iterated `n`-fold XOR discrete derivative `Δ_{u_0} ... Δ_{u_{n-1}} F`. -/
+def xorDerivIter {k : Nat} : (n : Nat) → (Fin n → VecF2 k) → (VecF2 k → Int) → VecF2 k → Int
+  | 0, _, F => F
+  | n + 1, us, F =>
+      xorDerivIter n (fun i => us i.castSucc) (xorDeriv (us (Fin.last n)) F)
+
+/-- Multilinear monomial `∏_{i ∈ mask} z_i` in `{0, 1} ⊂ Z`. -/
+def monomF2 : {k : Nat} → (Fin k → Bool) → VecF2 k → Int
+  | 0, _, _ => 1
+  | k + 1, mask, z =>
+      (if mask (Fin.last k) then boolToInt (z (Fin.last k)) else 1) *
+      monomF2 (fun i : Fin k => mask i.castSucc) (fun i : Fin k => z i.castSucc)
+
+/-- Hamming weight `|mask|` of a monomial support mask. -/
+def maskWeight : {k : Nat} → (Fin k → Bool) → Nat
+  | 0, _ => 0
+  | k + 1, mask =>
+      maskWeight (fun i : Fin k => mask i.castSucc) + (if mask (Fin.last k) then 1 else 0)
+
+/-- `Z/4Z`-span of even monomials `2 * m` with `|mask| ≤ d`. -/
+inductive Z4EvenSpan {k : Nat} (d : Nat) : (VecF2 k → Int) → Prop
+  | evenMonom (mask : Fin k → Bool) (h : maskWeight mask ≤ d) :
+      Z4EvenSpan d (fun z => 2 * monomF2 mask z)
+  | add {F G : VecF2 k → Int} :
+      Z4EvenSpan d F → Z4EvenSpan d G → Z4EvenSpan d (fun z => F z + G z)
+  | smul (c : Int) {F : VecF2 k → Int} :
+      Z4EvenSpan d F → Z4EvenSpan d (fun z => c * F z)
+  | mod4_congr {F G : VecF2 k → Int} :
+      (∀ z, F z % 4 = G z % 4) → Z4EvenSpan d F → Z4EvenSpan d G
+
+/-- `Z/4Z`-weight space `W_W` (`lem:z4-weight`): `Z/4Z`-span of constants (weight 0),
+    `2 * m` with `|I| ≤ W` (weight `|I|`), and `m` with `|I| + 1 ≤ W` (weight `|I| + 1`). -/
+inductive Z4WeightSpan {k : Nat} (W : Nat) : (VecF2 k → Int) → Prop
+  | const (c : Int) : Z4WeightSpan W (fun _ => c)
+  | evenMonom (mask : Fin k → Bool) (h : maskWeight mask ≤ W) :
+      Z4WeightSpan W (fun z => 2 * monomF2 mask z)
+  | oddMonom (mask : Fin k → Bool) (h : maskWeight mask + 1 ≤ W) :
+      Z4WeightSpan W (fun z => monomF2 mask z)
+  | add {F G : VecF2 k → Int} :
+      Z4WeightSpan W F → Z4WeightSpan W G → Z4WeightSpan W (fun z => F z + G z)
+  | smul (c : Int) {F : VecF2 k → Int} :
+      Z4WeightSpan W F → Z4WeightSpan W (fun z => c * F z)
+  | mod4_congr {F G : VecF2 k → Int} :
+      (∀ z, F z % 4 = G z % 4) → Z4WeightSpan W F → Z4WeightSpan W G
+
+/-- Elementary mod-4 square identity: `(a + b)^2 ≡ a^2 + b^2 + 2ab (mod 4)` for all `a, b ∈ Z`. -/
+theorem lem_z4_square_mod4 (a b : Int) :
+    ((a + b) ^ 2) % 4 = (a ^ 2 + b ^ 2 + 2 * a * b) % 4 := by
+  have h : (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b := by grind
+  rw [h]
+
+/-- Exact mod-4 doubled-XOR identity: `2(f_1 ⊕ f_2) ≡ 2 f_1 + 2 f_2 (mod 4)`. -/
+theorem lem_z4_two_xor_mod4 (b1 b2 : Bool) :
+    (2 * boolToInt (xor b1 b2)) % 4 = (2 * boolToInt b1 + 2 * boolToInt b2) % 4 := by
+  cases b1 <;> cases b2 <;> decide
+
+/-- Exact mod-2-to-mod-4 binomial lift identity (`lem:z4-weight`(2) core):
+    For every integer `S ∈ Z`, `(S mod 2) ≡ S - 2 * C(S, 2) (mod 4)`. -/
+theorem lem_z4_mod2_lift_binom (S : Int) :
+    (S % 2) % 4 = (S - 2 * (S * (S - 1) / 2)) % 4 := by
+  let q := S / 4
+  let r := S % 4
+  have h4 : S = 4 * q + r := by omega
+  have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 := by omega
+  rcases hr_cases with hr | hr | hr | hr
+  · have hS : S = 4 * q := by omega
+    rw [hS]
+    have hmul : 4 * q * (4 * q - 1) = 2 * (2 * (q * (4 * q - 1))) := by grind
+    rw [hmul, Int.mul_ediv_cancel_left _ (by decide)]
+    omega
+  · have hS : S = 4 * q + 1 := by omega
+    rw [hS]
+    have hmul : (4 * q + 1) * (4 * q + 1 - 1) = 2 * (2 * ((4 * q + 1) * q)) := by grind
+    rw [hmul, Int.mul_ediv_cancel_left _ (by decide)]
+    omega
+  · have hS : S = 4 * q + 2 := by omega
+    rw [hS]
+    have hmul : (4 * q + 2) * (4 * q + 2 - 1) = 2 * ((2 * q + 1) * (4 * q + 1)) := by grind
+    rw [hmul, Int.mul_ediv_cancel_left _ (by decide)]
+    have hbin : (2 * q + 1) * (4 * q + 1) = 2 * (4 * q * q + 3 * q) + 1 := by grind
+    rw [hbin]
+    omega
+  · have hS : S = 4 * q + 3 := by omega
+    rw [hS]
+    have hmul : (4 * q + 3) * (4 * q + 3 - 1) = 2 * ((4 * q + 3) * (2 * q + 1)) := by grind
+    rw [hmul, Int.mul_ediv_cancel_left _ (by decide)]
+    have hbin : (4 * q + 3) * (2 * q + 1) = 2 * (4 * q * q + 5 * q + 1) + 1 := by grind
+    rw [hbin]
+    omega
+
+private theorem xorDerivIter_congr {k : Nat} (n : Nat) (us : Fin n → VecF2 k)
+    {F G : VecF2 k → Int} (h : ∀ z, F z = G z) (z : VecF2 k) :
+    xorDerivIter n us F z = xorDerivIter n us G z := by
+  induction n generalizing F G with
+  | zero => exact h z
+  | succ n ih =>
+    simp only [xorDerivIter]
+    exact ih (fun i => us i.castSucc) (fun x => by simp only [xorDeriv]; rw [h, h])
+
+/-- Exact `2`-scaling of iterated XOR discrete derivatives (exact in `Z`, hence mod `4`):
+    `Δ_{u_0} ... Δ_{u_{n-1}} (2g) = 2 · Δ_{u_0} ... Δ_{u_{n-1}} g`. -/
+theorem lem_z4_deriv_two_mul {k : Nat} (n : Nat) (us : Fin n → VecF2 k)
+    (g : VecF2 k → Int) (z : VecF2 k) :
+    xorDerivIter n us (fun x => 2 * g x) z = 2 * xorDerivIter n us g z := by
+  induction n generalizing g with
+  | zero => rfl
+  | succ n ih =>
+    simp only [xorDerivIter]
+    rw [xorDerivIter_congr n (fun i => us i.castSucc)
+          (fun x => by simp only [xorDeriv]; exact (Int.mul_sub 2 _ _).symm)]
+    exact ih (fun i => us i.castSucc) (xorDeriv (us (Fin.last n)) g)
+
+private def maskSnoc {k : Nat} (mask : Fin k → Bool) (b : Bool) : Fin (k + 1) → Bool :=
+  fun i => if h : i.val < k then mask ⟨i.val, h⟩ else b
+
+private theorem maskSnoc_castSucc {k : Nat} (mask : Fin k → Bool) (b : Bool) (i : Fin k) :
+    maskSnoc mask b i.castSucc = mask i := by
+  simp only [maskSnoc, Fin.val_castSucc, i.isLt, ↓reduceDIte]
+
+private theorem maskSnoc_last {k : Nat} (mask : Fin k → Bool) (b : Bool) :
+    maskSnoc mask b (Fin.last k) = b := by
+  have h : ¬ ((Fin.last k).val < k) := by simp
+  simp only [maskSnoc, h, ↓reduceDIte]
+
+private theorem monomF2_congr {k : Nat} {m1 m2 : Fin k → Bool}
+    (hm : ∀ i, m1 i = m2 i) (z : VecF2 k) :
+    monomF2 m1 z = monomF2 m2 z := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [monomF2, hm (Fin.last k)]
+    rw [ih (fun i => hm i.castSucc)]
+
+private theorem maskWeight_congr {k : Nat} {m1 m2 : Fin k → Bool}
+    (hm : ∀ i, m1 i = m2 i) :
+    maskWeight m1 = maskWeight m2 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [maskWeight, hm (Fin.last k), ih (fun i => hm i.castSucc)]
+
+private theorem maskWeight_snoc {k : Nat} (mask : Fin k → Bool) (b : Bool) :
+    maskWeight (maskSnoc mask b) = maskWeight mask + (if b then 1 else 0) := by
+  simp only [maskWeight, maskSnoc_last]
+  rw [maskWeight_congr (fun i => maskSnoc_castSucc mask b i)]
+
+private theorem monomF2_snoc_false {k : Nat} (mask : Fin k → Bool) (z : VecF2 (k + 1)) :
+    monomF2 (maskSnoc mask false) z = monomF2 mask (fun i => z i.castSucc) := by
+  simp only [monomF2, maskSnoc_last, Bool.false_eq_true, ↓reduceIte, Int.one_mul]
+  exact monomF2_congr (fun i => maskSnoc_castSucc mask false i) _
+
+private theorem monomF2_snoc_true {k : Nat} (mask : Fin k → Bool) (z : VecF2 (k + 1)) :
+    monomF2 (maskSnoc mask true) z =
+      boolToInt (z (Fin.last k)) * monomF2 mask (fun i => z i.castSucc) := by
+  simp only [monomF2, maskSnoc_last, ↓reduceIte]
+  rw [monomF2_congr (fun i => maskSnoc_castSucc mask true i)]
+
+private theorem monomF2_eq_one_of_weight_zero {k : Nat} (mask : Fin k → Bool)
+    (hw : maskWeight mask = 0) (z : VecF2 k) : monomF2 mask z = 1 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [maskWeight] at hw
+    cases hlast : mask (Fin.last k)
+    · simp only [monomF2, hlast, Bool.false_eq_true, ↓reduceIte, Int.one_mul]
+      exact ih (fun i => mask i.castSucc) (by simp [hlast] at hw; omega) (fun i => z i.castSucc)
+    · simp [hlast] at hw
+
+private theorem maskWeight_all_false (k : Nat) :
+    maskWeight (fun _ : Fin k => false) = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [maskWeight, ih]
+
+private theorem Z4EvenSpan_mono {k d1 d2 : Nat} (hle : d1 ≤ d2) {F : VecF2 k → Int}
+    (h : Z4EvenSpan d1 F) : Z4EvenSpan d2 F := by
+  induction h with
+  | evenMonom mask hm => exact Z4EvenSpan.evenMonom mask (Nat.le_trans hm hle)
+  | add _ _ ih1 ih2 => exact Z4EvenSpan.add ih1 ih2
+  | smul c _ ih => exact Z4EvenSpan.smul c ih
+  | mod4_congr heq _ ih => exact Z4EvenSpan.mod4_congr heq ih
+
+private theorem Z4WeightSpan_mono {k W1 W2 : Nat} (hle : W1 ≤ W2) {F : VecF2 k → Int}
+    (h : Z4WeightSpan W1 F) : Z4WeightSpan W2 F := by
+  induction h with
+  | const c => exact Z4WeightSpan.const c
+  | evenMonom mask hm => exact Z4WeightSpan.evenMonom mask (Nat.le_trans hm hle)
+  | oddMonom mask hm => exact Z4WeightSpan.oddMonom mask (Nat.le_trans hm hle)
+  | add _ _ ih1 ih2 => exact Z4WeightSpan.add ih1 ih2
+  | smul c _ ih => exact Z4WeightSpan.smul c ih
+  | mod4_congr heq _ ih => exact Z4WeightSpan.mod4_congr heq ih
+
+private theorem Z4EvenSpan_toWeight {k d : Nat} {F : VecF2 k → Int}
+    (h : Z4EvenSpan d F) : Z4WeightSpan d F := by
+  induction h with
+  | evenMonom mask hm => exact Z4WeightSpan.evenMonom mask hm
+  | add _ _ ih1 ih2 => exact Z4WeightSpan.add ih1 ih2
+  | smul c _ ih => exact Z4WeightSpan.smul c ih
+  | mod4_congr heq _ ih => exact Z4WeightSpan.mod4_congr heq ih
+
+private theorem Z4EvenSpan_lift {k d : Nat} {F : VecF2 k → Int} (h : Z4EvenSpan d F) :
+    Z4EvenSpan d (fun z : VecF2 (k + 1) => F (fun i => z i.castSucc)) := by
+  induction h with
+  | evenMonom mask hm =>
+    apply Z4EvenSpan.mod4_congr (F := fun z : VecF2 (k + 1) => 2 * monomF2 (maskSnoc mask false) z)
+    · intro z; rw [monomF2_snoc_false]
+    · apply Z4EvenSpan.evenMonom
+      rw [maskWeight_snoc]; simp [hm]
+  | add _ _ ih1 ih2 => exact Z4EvenSpan.add ih1 ih2
+  | smul c _ ih => exact Z4EvenSpan.smul c ih
+  | mod4_congr heq _ ih => exact Z4EvenSpan.mod4_congr (fun z => heq (fun i => z i.castSucc)) ih
+
+private theorem Z4EvenSpan_mulLast {k d : Nat} {F : VecF2 k → Int} (h : Z4EvenSpan d F) :
+    Z4EvenSpan (d + 1) (fun z : VecF2 (k + 1) => boolToInt (z (Fin.last k)) * F (fun i => z i.castSucc)) := by
+  induction h with
+  | evenMonom mask hm =>
+    apply Z4EvenSpan.mod4_congr (F := fun z : VecF2 (k + 1) => 2 * monomF2 (maskSnoc mask true) z)
+    · intro z; rw [monomF2_snoc_true]; grind
+    · apply Z4EvenSpan.evenMonom
+      rw [maskWeight_snoc]; simp; omega
+  | @add F1 G1 _ _ ih1 ih2 =>
+    apply Z4EvenSpan.mod4_congr (F := fun z =>
+      boolToInt (z (Fin.last k)) * F1 (fun i => z i.castSucc) +
+      boolToInt (z (Fin.last k)) * G1 (fun i => z i.castSucc))
+    · intro z; rw [← Int.mul_add]
+    · exact Z4EvenSpan.add ih1 ih2
+  | @smul c F1 _ ih =>
+    apply Z4EvenSpan.mod4_congr (F := fun z => c * (boolToInt (z (Fin.last k)) * F1 (fun i => z i.castSucc)))
+    · intro z
+      have h1 : c * (boolToInt (z (Fin.last k)) * F1 (fun i => z i.castSucc)) =
+                boolToInt (z (Fin.last k)) * (c * F1 (fun i => z i.castSucc)) := by grind
+      rw [h1]
+    · exact Z4EvenSpan.smul c ih
+  | mod4_congr heq _ ih =>
+    apply Z4EvenSpan.mod4_congr _ ih
+    intro z
+    have h1 := heq (fun i => z i.castSucc)
+    cases z (Fin.last k) <;> simp [boolToInt, h1]
+
+private theorem Z4WeightSpan_lift {k W : Nat} {F : VecF2 k → Int} (h : Z4WeightSpan W F) :
+    Z4WeightSpan W (fun z : VecF2 (k + 1) => F (fun i => z i.castSucc)) := by
+  induction h with
+  | const c => exact Z4WeightSpan.const c
+  | evenMonom mask hm =>
+    apply Z4WeightSpan.mod4_congr (F := fun z : VecF2 (k + 1) => 2 * monomF2 (maskSnoc mask false) z)
+    · intro z; rw [monomF2_snoc_false]
+    · apply Z4WeightSpan.evenMonom
+      rw [maskWeight_snoc]; simp [hm]
+  | oddMonom mask hm =>
+    apply Z4WeightSpan.mod4_congr (F := fun z : VecF2 (k + 1) => monomF2 (maskSnoc mask false) z)
+    · intro z; rw [monomF2_snoc_false]
+    · apply Z4WeightSpan.oddMonom
+      rw [maskWeight_snoc]; simp [hm]
+  | add _ _ ih1 ih2 => exact Z4WeightSpan.add ih1 ih2
+  | smul c _ ih => exact Z4WeightSpan.smul c ih
+  | mod4_congr heq _ ih => exact Z4WeightSpan.mod4_congr (fun z => heq (fun i => z i.castSucc)) ih
+
+private theorem Z4WeightSpan_mulLast {k W : Nat} (hW : 1 ≤ W) {F : VecF2 k → Int}
+    (h : Z4WeightSpan W F) :
+    Z4WeightSpan (W + 1) (fun z : VecF2 (k + 1) => boolToInt (z (Fin.last k)) * F (fun i => z i.castSucc)) := by
+  induction h with
+  | const c =>
+    let m1 : Fin (k + 1) → Bool := maskSnoc (fun _ => false) true
+    apply Z4WeightSpan.mod4_congr (F := fun z => c * monomF2 m1 z)
+    · intro z
+      simp only [m1, monomF2_snoc_true]
+      rw [monomF2_eq_one_of_weight_zero (fun _ => false) (maskWeight_all_false k)]
+      grind
+    · apply Z4WeightSpan.smul c
+      apply Z4WeightSpan.oddMonom m1
+      simp only [m1, maskWeight_snoc, maskWeight_all_false, ↓reduceIte]
+      omega
+  | evenMonom mask hm =>
+    apply Z4WeightSpan.mod4_congr (F := fun z : VecF2 (k + 1) => 2 * monomF2 (maskSnoc mask true) z)
+    · intro z; rw [monomF2_snoc_true]; grind
+    · apply Z4WeightSpan.evenMonom
+      rw [maskWeight_snoc]; simp; omega
+  | oddMonom mask hm =>
+    apply Z4WeightSpan.mod4_congr (F := fun z : VecF2 (k + 1) => monomF2 (maskSnoc mask true) z)
+    · intro z; rw [monomF2_snoc_true]
+    · apply Z4WeightSpan.oddMonom
+      rw [maskWeight_snoc]; simp; omega
+  | @add F1 G1 _ _ ih1 ih2 =>
+    apply Z4WeightSpan.mod4_congr (F := fun z =>
+      boolToInt (z (Fin.last k)) * F1 (fun i => z i.castSucc) +
+      boolToInt (z (Fin.last k)) * G1 (fun i => z i.castSucc))
+    · intro z; rw [← Int.mul_add]
+    · exact Z4WeightSpan.add ih1 ih2
+  | @smul c F1 _ ih =>
+    apply Z4WeightSpan.mod4_congr (F := fun z => c * (boolToInt (z (Fin.last k)) * F1 (fun i => z i.castSucc)))
+    · intro z
+      have h1 : c * (boolToInt (z (Fin.last k)) * F1 (fun i => z i.castSucc)) =
+                boolToInt (z (Fin.last k)) * (c * F1 (fun i => z i.castSucc)) := by grind
+      rw [h1]
+    · exact Z4WeightSpan.smul c ih
+  | mod4_congr heq _ ih =>
+    apply Z4WeightSpan.mod4_congr _ ih
+    intro z
+    have h1 := heq (fun i => z i.castSucc)
+    cases z (Fin.last k) <;> simp [boolToInt, h1]
+
+private theorem xorDeriv_evenMonom_drop {k : Nat} (mask : Fin k → Bool) (u : VecF2 k)
+    (d : Nat) (hw : maskWeight mask = d + 1) :
+    Z4EvenSpan d (xorDeriv u (fun x => 2 * monomF2 mask x)) := by
+  induction k generalizing d with
+  | zero => simp [maskWeight] at hw
+  | succ k ih =>
+    let mask_lo : Fin k → Bool := fun i => mask i.castSucc
+    let u_lo : VecF2 k := fun i => u i.castSucc
+    cases hlast : mask (Fin.last k)
+    · have hw_lo : maskWeight mask_lo = d + 1 := by
+        simp only [maskWeight, hlast, Bool.false_eq_true, ↓reduceIte, Nat.add_zero] at hw
+        exact hw
+      have hih := ih mask_lo u_lo d hw_lo
+      apply Z4EvenSpan.mod4_congr _ (Z4EvenSpan_lift hih)
+      intro z
+      simp only [xorDeriv, monomF2, hlast, Bool.false_eq_true, ↓reduceIte, Int.one_mul, vecXor,
+                 mask_lo, u_lo]
+      rfl
+    · have hw_lo : maskWeight mask_lo = d := by
+        simp only [maskWeight, hlast, ↓reduceIte] at hw
+        exact Nat.succ.inj hw
+      cases d with
+      | zero =>
+        cases hul : u (Fin.last k)
+        · apply Z4EvenSpan.mod4_congr (F := fun z => 0 * (2 * monomF2 (fun _ => false) z))
+          · intro z
+            simp only [xorDeriv, monomF2, hlast, ↓reduceIte, vecXor, hul, Bool.xor_false]
+            rw [monomF2_eq_one_of_weight_zero mask_lo hw_lo,
+                monomF2_eq_one_of_weight_zero mask_lo hw_lo]
+            omega
+          · exact Z4EvenSpan.smul 0 (Z4EvenSpan.evenMonom (fun _ => false) (by rw [maskWeight_all_false]; exact Nat.le_refl 0))
+        · apply Z4EvenSpan.mod4_congr (F := fun z => 2 * monomF2 (fun _ => false) z)
+          · intro z
+            rw [monomF2_eq_one_of_weight_zero (fun _ => false) (maskWeight_all_false (k + 1))]
+            simp only [xorDeriv, monomF2, hlast, ↓reduceIte, vecXor, hul, Bool.xor_true]
+            rw [monomF2_eq_one_of_weight_zero mask_lo hw_lo,
+                monomF2_eq_one_of_weight_zero mask_lo hw_lo]
+            cases z (Fin.last k) <;> decide
+          · exact Z4EvenSpan.evenMonom (fun _ => false) (by rw [maskWeight_all_false]; exact Nat.le_refl 0)
+      | succ d' =>
+        have hih := ih mask_lo u_lo d' hw_lo
+        cases hul : u (Fin.last k)
+        · apply Z4EvenSpan.mod4_congr _ (Z4EvenSpan_mulLast hih)
+          intro z
+          simp only [xorDeriv, monomF2, hlast, ↓reduceIte, mask_lo, u_lo]
+          unfold vecXor
+          simp only [hul, Bool.xor_false]
+          have h1 : boolToInt (z (Fin.last k)) *
+                (2 * monomF2 (fun i => mask i.castSucc) (fun i => xor (z i.castSucc) (u i.castSucc)) -
+                 2 * monomF2 (fun i => mask i.castSucc) (fun i => z i.castSucc)) =
+              2 * (boolToInt (z (Fin.last k)) *
+                monomF2 (fun i => mask i.castSucc) (fun i => xor (z i.castSucc) (u i.castSucc))) -
+              2 * (boolToInt (z (Fin.last k)) *
+                monomF2 (fun i => mask i.castSucc) (fun i => z i.castSucc)) := by grind
+          rw [h1]
+        · have h1 : Z4EvenSpan (d' + 1) (fun z : VecF2 (k + 1) => 2 * monomF2 mask_lo (fun i => z i.castSucc)) :=
+            Z4EvenSpan_lift (Z4EvenSpan.evenMonom mask_lo (by omega))
+          have h2 : Z4EvenSpan (d' + 1) (fun z : VecF2 (k + 1) =>
+              xorDeriv u_lo (fun x => 2 * monomF2 mask_lo x) (fun i => z i.castSucc)) :=
+            Z4EvenSpan_mono (Nat.le_succ d') (Z4EvenSpan_lift hih)
+          have h3 : Z4EvenSpan (d' + 1) (fun z : VecF2 (k + 1) =>
+              (-1 : Int) * (boolToInt (z (Fin.last k)) *
+                xorDeriv u_lo (fun x => 2 * monomF2 mask_lo x) (fun i => z i.castSucc))) :=
+            Z4EvenSpan.smul (-1) (Z4EvenSpan_mulLast hih)
+          apply Z4EvenSpan.mod4_congr _ (Z4EvenSpan.add (Z4EvenSpan.add h1 h2) h3)
+          intro z
+          simp only [xorDeriv, monomF2, hlast, ↓reduceIte, mask_lo, u_lo]
+          unfold vecXor
+          simp only [hul, Bool.xor_true]
+          cases z (Fin.last k) <;>
+            simp only [boolToInt, Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+                       Int.zero_mul, Int.one_mul, Int.mul_zero] <;> omega
+
+private theorem xorDeriv_oddMonom_drop {k : Nat} (mask : Fin k → Bool) (u : VecF2 k)
+    (hw : 1 ≤ maskWeight mask) :
+    Z4WeightSpan (maskWeight mask) (xorDeriv u (fun x => monomF2 mask x)) := by
+  induction k with
+  | zero => simp [maskWeight] at hw
+  | succ k ih =>
+    let mask_lo : Fin k → Bool := fun i => mask i.castSucc
+    let u_lo : VecF2 k := fun i => u i.castSucc
+    cases hlast : mask (Fin.last k)
+    · have hw_eq : maskWeight mask = maskWeight mask_lo := by
+        simp [maskWeight, hlast, mask_lo]
+      have hih := ih mask_lo u_lo (by omega)
+      rw [hw_eq]
+      apply Z4WeightSpan.mod4_congr _ (Z4WeightSpan_lift hih)
+      intro z
+      simp only [xorDeriv, monomF2, hlast, Bool.false_eq_true, ↓reduceIte, Int.one_mul, vecXor,
+                 mask_lo, u_lo]
+      rfl
+    · have hw_eq : maskWeight mask = maskWeight mask_lo + 1 := by
+        simp [maskWeight, hlast, mask_lo]
+      by_cases hw0 : maskWeight mask_lo = 0
+      · cases hul : u (Fin.last k)
+        · apply Z4WeightSpan.mod4_congr (F := fun _ => 0)
+          · intro z
+            simp only [xorDeriv, monomF2, hlast, ↓reduceIte, vecXor, hul, Bool.xor_false]
+            rw [monomF2_eq_one_of_weight_zero mask_lo hw0,
+                monomF2_eq_one_of_weight_zero mask_lo hw0]
+            omega
+          · exact Z4WeightSpan.const 0
+        · apply Z4WeightSpan.mod4_congr (F := fun z => (1 : Int) + (-1 : Int) * (2 * monomF2 mask z))
+          · intro z
+            simp only [xorDeriv, monomF2, hlast, ↓reduceIte, vecXor, hul, Bool.xor_true]
+            rw [monomF2_eq_one_of_weight_zero mask_lo hw0,
+                monomF2_eq_one_of_weight_zero mask_lo hw0]
+            cases z (Fin.last k) <;> simp [boolToInt]
+          · exact Z4WeightSpan.add (Z4WeightSpan.const 1)
+              (Z4WeightSpan.smul (-1) (Z4WeightSpan.evenMonom mask (Nat.le_refl _)))
+      · have hw_pos : 1 ≤ maskWeight mask_lo := by omega
+        have hih := ih mask_lo u_lo hw_pos
+        rw [hw_eq]
+        cases hul : u (Fin.last k)
+        · apply Z4WeightSpan.mod4_congr _ (Z4WeightSpan_mulLast hw_pos hih)
+          intro z
+          simp only [xorDeriv, monomF2, hlast, ↓reduceIte, mask_lo, u_lo]
+          unfold vecXor
+          simp only [hul, Bool.xor_false]
+          rw [Int.mul_sub]
+        · have h1 : Z4WeightSpan (maskWeight mask_lo + 1) (fun z : VecF2 (k + 1) =>
+              (-1 : Int) * (2 * monomF2 mask z)) :=
+            Z4WeightSpan.smul (-1) (Z4WeightSpan.evenMonom mask (by omega))
+          have h2 : Z4WeightSpan (maskWeight mask_lo + 1) (fun z : VecF2 (k + 1) =>
+              monomF2 mask_lo (fun i => z i.castSucc)) :=
+            Z4WeightSpan_lift (Z4WeightSpan.oddMonom mask_lo (Nat.le_refl _))
+          have h3 : Z4WeightSpan (maskWeight mask_lo + 1) (fun z : VecF2 (k + 1) =>
+              xorDeriv u_lo (fun x => monomF2 mask_lo x) (fun i => z i.castSucc)) :=
+            Z4WeightSpan_mono (Nat.le_succ _) (Z4WeightSpan_lift hih)
+          have h4 : Z4WeightSpan (maskWeight mask_lo + 1) (fun z : VecF2 (k + 1) =>
+              (-1 : Int) * (boolToInt (z (Fin.last k)) *
+                xorDeriv u_lo (fun x => monomF2 mask_lo x) (fun i => z i.castSucc))) :=
+            Z4WeightSpan.smul (-1) (Z4WeightSpan_mulLast hw_pos hih)
+          apply Z4WeightSpan.mod4_congr _ (Z4WeightSpan.add (Z4WeightSpan.add (Z4WeightSpan.add h1 h2) h3) h4)
+          intro z
+          simp only [xorDeriv, monomF2, hlast, ↓reduceIte, mask_lo, u_lo]
+          unfold vecXor
+          simp only [hul, Bool.xor_true]
+          cases z (Fin.last k) <;>
+            simp only [boolToInt, Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+                       Int.zero_mul, Int.one_mul, Int.mul_zero] <;> omega
+
+/-- `lem:z4-weight`(1) Step Lemma (Exact Weight Drop Under XOR Discrete Derivatives):
+    For every `k, W`, `u ∈ F_2^k`, and `F : F_2^k → Z`:
+    - `F ∈ W_0  →  Δ_u F ≡ 0 (mod 4)`;
+    - `F ∈ W_{W+1}  →  Δ_u F ∈ W_W`. -/
+theorem lem_z4_weight_deriv_drop {k : Nat} (u : VecF2 k) :
+    (∀ F, Z4WeightSpan 0 F → ∀ z, xorDeriv u F z % 4 = 0) ∧
+    (∀ W F, Z4WeightSpan (W + 1) F → Z4WeightSpan W (xorDeriv u F)) := by
+  constructor
+  · intro F hF
+    induction hF with
+    | const c => intro z; simp [xorDeriv]
+    | evenMonom mask hm =>
+      have hw0 : maskWeight mask = 0 := Nat.eq_zero_of_le_zero hm
+      intro z
+      simp only [xorDeriv, monomF2_eq_one_of_weight_zero mask hw0]
+      decide
+    | oddMonom _ hm => omega
+    | add _ _ ih1 ih2 =>
+      intro z
+      have h1 := ih1 z
+      have h2 := ih2 z
+      simp only [xorDeriv] at h1 h2 ⊢
+      omega
+    | @smul c F1 _ ih =>
+      intro z
+      have h1 := ih z
+      simp only [xorDeriv] at h1 ⊢
+      rw [← Int.mul_sub, Int.mul_emod, h1, Int.mul_zero, Int.zero_emod]
+    | mod4_congr hcong _ ih =>
+      intro z
+      have h1 := ih z
+      have ha := hcong (vecXor z u)
+      have hb := hcong z
+      simp only [xorDeriv] at h1 ⊢
+      omega
+  · intro W F hF
+    induction hF with
+    | const c =>
+      apply Z4WeightSpan.mod4_congr (F := fun _ => 0)
+      · intro z; simp [xorDeriv]
+      · exact Z4WeightSpan.const 0
+    | evenMonom mask hm =>
+      cases hw : maskWeight mask with
+      | zero =>
+        apply Z4WeightSpan.mod4_congr (F := fun _ => 0)
+        · intro z; simp [xorDeriv, monomF2_eq_one_of_weight_zero mask hw]
+        · exact Z4WeightSpan.const 0
+      | succ d =>
+        exact Z4WeightSpan_mono (by omega)
+          (Z4EvenSpan_toWeight (xorDeriv_evenMonom_drop mask u d hw))
+    | oddMonom mask hm =>
+      by_cases hw0 : maskWeight mask = 0
+      · apply Z4WeightSpan.mod4_congr (F := fun _ => 0)
+        · intro z; simp [xorDeriv, monomF2_eq_one_of_weight_zero mask hw0]
+        · exact Z4WeightSpan.const 0
+      · exact Z4WeightSpan_mono (by omega)
+          (xorDeriv_oddMonom_drop mask u (by omega))
+    | @add F1 G1 _ _ ih1 ih2 =>
+      apply Z4WeightSpan.mod4_congr (F := fun z => xorDeriv u F1 z + xorDeriv u G1 z)
+      · intro z; simp only [xorDeriv]; omega
+      · exact Z4WeightSpan.add ih1 ih2
+    | @smul c F1 _ ih =>
+      apply Z4WeightSpan.mod4_congr (F := fun z => c * xorDeriv u F1 z)
+      · intro z; simp only [xorDeriv]; rw [Int.mul_sub]
+      · exact Z4WeightSpan.smul c ih
+    | mod4_congr hcong _ ih =>
+      apply Z4WeightSpan.mod4_congr _ ih
+      intro z
+      have ha := hcong (vecXor z u)
+      have hb := hcong z
+      simp only [xorDeriv]
+      omega
+
+/-- `lem:z4-weight`(1) Annihilation Theorem:
+    Every `F ∈ W_W` on `F_2^k` is annihilated by ALL `(W + 1)`-fold XOR discrete derivatives mod 4:
+      `Δ_{u_0} ... Δ_{u_W} F ≡ 0 (mod 4)`. -/
+theorem lem_z4_weight_annihilated {k : Nat} (W : Nat) (F : VecF2 k → Int)
+    (hF : Z4WeightSpan W F) (us : Fin (W + 1) → VecF2 k) (z : VecF2 k) :
+    xorDerivIter (W + 1) us F z % 4 = 0 := by
+  induction W generalizing F with
+  | zero =>
+    simp only [xorDerivIter]
+    exact (lem_z4_weight_deriv_drop (us (Fin.last 0))).1 F hF z
+  | succ W ih =>
+    simp only [xorDerivIter]
+    exact ih (xorDeriv (us (Fin.last (W + 1))) F)
+      ((lem_z4_weight_deriv_drop (us (Fin.last (W + 1)))).2 W F hF)
+      (fun i => us i.castSucc)
+
+/-- `lem:z4-weight`(3) Mod-2 Degree Bound via `Z/4Z`-Lift:
+    If `2g ∈ W_W` in `Z/4Z`, then every `(W + 1)`-fold XOR discrete derivative of `g` vanishes
+    mod 2 (`deg_{F_2}(g) ≤ W`). -/
+theorem lem_z4_two_mul_degree_bound {k : Nat} (W : Nat) (g : VecF2 k → Int)
+    (hg : Z4WeightSpan W (fun x => 2 * g x)) (us : Fin (W + 1) → VecF2 k) (z : VecF2 k) :
+    xorDerivIter (W + 1) us g z % 2 = 0 := by
+  have h4 := lem_z4_weight_annihilated W (fun x => 2 * g x) hg us z
+  rw [lem_z4_deriv_two_mul] at h4
+  omega
+
+end Z4LiftWeight
+
+-- ============================================================================
+-- SECTION 13: EXTERIOR-BRACE FACTORIAL VANISHING (`Pi_m ∈ C^(p+1)_p(2^m - 1)`)
+-- ============================================================================
+
+/-- Standard factorial `n!` on `Nat`. -/
+def natFact : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * natFact n
+
+private theorem natFact_dvd_of_le {p n : Nat} (hp : 1 ≤ p) (hle : p ≤ n) : p ∣ natFact n := by
+  induction n with
+  | zero => omega
+  | succ k ih =>
+    by_cases heq : p = k + 1
+    · subst heq
+      exact ⟨natFact k, rfl⟩
+    · obtain ⟨q, hq⟩ := ih (by omega)
+      refine ⟨(k + 1) * q, ?_⟩
+      simp only [natFact, hq]
+      rw [← Nat.mul_assoc, Nat.mul_comm (k + 1) p, Nat.mul_assoc]
+
+/-- Exterior-Brace Factorial Vanishing (ALL `p >= 1`, ALL `d >= p + 1`):
+    `p ∣ (d - 1)!` and `(d - 1)! ≡ 0 (mod p)`, cutting off the partition-lattice Mobius inverse
+    of `Pi_m ∈ C^(p+1)_p(2^m - 1)` uniformly at `deg(f) = min(m, p) ≤ p` while `deg(v) = m → ∞`! -/
+theorem exterior_brace_factorial_vanishing (p d : Nat) (hp : 1 ≤ p) (hd : p + 1 ≤ d) :
+    p ∣ natFact (d - 1) ∧ natFact (d - 1) % p = 0 := by
+  have hdvd : p ∣ natFact (d - 1) := natFact_dvd_of_le hp (by omega)
+  exact ⟨hdvd, Nat.mod_eq_zero_of_dvd hdvd⟩
+
+/-- Signed Partition-Lattice Mobius Coefficient Vanishing over `Z`:
+    For all `p >= 1` and `d >= p + 1`, `p ∣ (-1)^(d-1) * (d-1)!` in `Z`. -/
+theorem exterior_brace_mobius_coeff_vanishing_int (p d : Nat) (hp : 1 ≤ p) (hd : p + 1 ≤ d) :
+    (p : Int) ∣ ((-1 : Int) ^ (d - 1) * (natFact (d - 1) : Int)) := by
+  obtain ⟨q, hq⟩ := (exterior_brace_factorial_vanishing p d hp hd).1
+  refine ⟨(-1 : Int) ^ (d - 1) * (q : Int), ?_⟩
+  have hqi : (natFact (d - 1) : Int) = (p : Int) * (q : Int) := by
+    rw [hq]; exact Int.natCast_mul p q
+  rw [hqi]
+  grind
+
+/-- Exact Prime Cutoff Equivalence for Exterior-Brace Mobius Coefficients:
+    For every prime `p` (`p >= 2` with Euclid's lemma) and every `d >= 1`,
+      `p ∣ (d - 1)!  ↔  d ≥ p + 1`,
+    so `deg_{F_p}(f_m) = min(m, p)` is exact! -/
+theorem exterior_brace_prime_cutoff_iff (p d : Nat)
+    (hp_ge2 : 2 ≤ p)
+    (hp_prime : ∀ a b : Nat, p ∣ a * b → p ∣ a ∨ p ∣ b)
+    (hd_pos : 1 ≤ d) :
+    p ∣ natFact (d - 1) ↔ p + 1 ≤ d := by
+  have hnot_dvd : ∀ k : Nat, k < p → ¬ (p ∣ natFact k) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _ hdvd
+      have hle : p ≤ 1 := Nat.le_of_dvd (by decide) hdvd
+      omega
+    | succ k' ih =>
+      intro hlt hdvd
+      simp only [natFact] at hdvd
+      rcases hp_prime (k' + 1) (natFact k') hdvd with h1 | h2
+      · have hle : p ≤ k' + 1 := Nat.le_of_dvd (by omega) h1
+        omega
+      · exact ih (by omega) h2
+  constructor
+  · intro hdvd
+    by_cases hge : p + 1 ≤ d
+    · exact hge
+    · exfalso
+      exact hnot_dvd (d - 1) (by omega) hdvd
+  · intro hge
+    exact (exterior_brace_factorial_vanishing p d (by omega) hge).1
+
+-- ============================================================================
+-- SECTION 14: Z/9Z CUBE-CARRY CORE (`LEMMA A.4`, p = 3)
+-- ============================================================================
+
+/-- Canonical odd lift `t_3 : F_3 -> {-1, 0, 1} ⊂ Z` used in Lemma A.4. -/
+def oddLift3 (S : Int) : Int :=
+  if S % 3 = 0 then 0 else if S % 3 = 1 then 1 else -1
+
+/-- Lemma A.4 Exact `Z/9Z` Cube-Carry Core:
+    For ALL `c, k ∈ Z`,
+      `(c + 3k)^3 - (c + 3k) ≡ (c^3 - c) - 3k (mod 9)`
+    with exact `9`-divisibility witness `c^2 k + 3 c k^2 + 3 k^3`. -/
+theorem lemmaA4_z9_cube_carry (c k : Int) :
+    ((c + 3 * k) ^ 3 - (c + 3 * k)) % 9 = (c ^ 3 - c - 3 * k) % 9 ∧
+    (9 : Int) ∣ (((c + 3 * k) ^ 3 - (c + 3 * k)) - (c ^ 3 - c - 3 * k)) := by
+  have hdiff : ((c + 3 * k) ^ 3 - (c + 3 * k)) - (c ^ 3 - c - 3 * k) =
+      9 * (c ^ 2 * k + 3 * c * k ^ 2 + 3 * k ^ 3) := by grind
+  have heq : (c + 3 * k) ^ 3 - (c + 3 * k) =
+      (c ^ 3 - c - 3 * k) + 9 * (c ^ 2 * k + 3 * c * k ^ 2 + 3 * k ^ 3) := by grind
+  constructor
+  · rw [heq, Int.add_mul_emod_self_left]
+  · exact ⟨c ^ 2 * k + 3 * c * k ^ 2 + 3 * k ^ 3, hdiff⟩
+
+/-- Lemma A.4 Exact `Z/9Z` Cube Invariance and Odd-Lift Congruence:
+    For ALL `c, k, S ∈ Z`,
+      `(c + 3k)^3 ≡ c^3 (mod 9)`  and  `S^3 ≡ t_3(S mod 3) (mod 9)`. -/
+theorem lemmaA4_z9_cube_invariance_and_oddLift3 (c k S : Int) :
+    ((c + 3 * k) ^ 3) % 9 = (c ^ 3) % 9 ∧
+    (S ^ 3) % 9 = (oddLift3 S) % 9 := by
+  have hcube : ∀ a b : Int, ((a + 3 * b) ^ 3) % 9 = (a ^ 3) % 9 := by
+    intro a b
+    have heq : (a + 3 * b) ^ 3 = a ^ 3 + 9 * (a ^ 2 * b + 3 * a * b ^ 2 + 3 * b ^ 3) := by grind
+    rw [heq, Int.add_mul_emod_self_left]
+  constructor
+  · exact hcube c k
+  · have hS : S = S % 3 + 3 * (S / 3) := by omega
+    have hr_cases : S % 3 = 0 ∨ S % 3 = 1 ∨ S % 3 = 2 := by omega
+    rw [hS, hcube (S % 3) (S / 3)]
+    simp only [oddLift3]
+    have hmod : (S % 3 + 3 * (S / 3)) % 3 = S % 3 := by
+      rw [Int.add_mul_emod_self_left, Int.emod_emod]
+    rw [hmod]
+    rcases hr_cases with hr | hr | hr <;> rw [hr] <;> decide
+
+/-- Lemma A.4 Exact `Δ^4 t_3 ≡ 0 (mod 9)` on `F_3`:
+    Every 4th discrete derivative of `t_3` over `F_3` vanishes identically mod 9
+    (`Δ-deg(t_3 mod 9) ≤ 3`). -/
+theorem lemmaA4_z9_oddLift3_fourth_deriv_zero (x u1 u2 u3 u4 : Fin 3) :
+    let t : Fin 3 → Int := fun a => oddLift3 a.val
+    let d1 (a : Fin 3) : Int := t (a + u1) - t a
+    let d2 (a : Fin 3) : Int := d1 (a + u2) - d1 a
+    let d3 (a : Fin 3) : Int := d2 (a + u3) - d2 a
+    let d4 (a : Fin 3) : Int := d3 (a + u4) - d3 a
+    d4 x % 9 = 0 := by
+  decide +revert
 
 end CliffordP5
