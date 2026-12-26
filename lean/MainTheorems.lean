@@ -5,13 +5,15 @@
   Author: BrightBurrow Labs
   Zero Mathlib. Pure Lean 4 (v4.33.1) kernel verification.
 
-  Imports `AlgebraCores`, `WitnessQubits`, and `WitnessQutrits`, `#check`s all 87
-  master theorems, and runs `#print axioms` on every single one (100% 1-to-1 match).
+  Imports `AlgebraCores`, `WitnessQubits`, `WitnessQutrits`, and `SummitCores`,
+  `#check`s all 120 master theorems, and runs `#print axioms` on every single one
+  (100% 1-to-1 match).
 -/
 
 import AlgebraCores
 import WitnessQubits
 import WitnessQutrits
+import SummitCores
 
 namespace CliffordP5.MainTheorems
 
@@ -305,5 +307,113 @@ namespace CliffordP5.MainTheorems
 
 #check @CliffordP5.WitnessQutrits.v59_refutes_over_any_extension
 #print axioms CliffordP5.WitnessQutrits.v59_refutes_over_any_extension
+
+-- ============================================================================
+-- PART 4: v2.0.0 SUMMIT ALGEBRAIC THEOREMS (`SummitCores.lean` — 33 theorems)
+-- ============================================================================
+
+-- 15. Theorem 13: World-2 Elimination Cores (ALL primes p >= 2)
+#check @CliffordP5.thm13_reed_muller_beats_lemma1
+#print axioms CliffordP5.thm13_reed_muller_beats_lemma1
+
+#check @CliffordP5.thm13_sharp_threshold_domination
+#print axioms CliffordP5.thm13_sharp_threshold_domination
+
+#check @CliffordP5.thm13_fiber_projection_bound
+#print axioms CliffordP5.thm13_fiber_projection_bound
+
+#check @CliffordP5.thm13_markov_full_slice_bound
+#print axioms CliffordP5.thm13_markov_full_slice_bound
+
+#check @CliffordP5.thm13_quadratic_span_eval_zero
+#print axioms CliffordP5.thm13_quadratic_span_eval_zero
+
+#check @CliffordP5.thm13_Mr_normalizer_and_commutant_invariance
+#print axioms CliffordP5.thm13_Mr_normalizer_and_commutant_invariance
+
+#check @CliffordP5.thm13_order_p_scalar_phase_forcing_and_V0_cancel
+#print axioms CliffordP5.thm13_order_p_scalar_phase_forcing_and_V0_cancel
+
+-- 16. Theorem 14: All-Prime GSC_p(n) Closure Cores (Odd p >= 3 & Qubit p = 2)
+#check @CliffordP5.thm14_addChainDeg_exact_values
+#print axioms CliffordP5.thm14_addChainDeg_exact_values
+
+#check @CliffordP5.thm14_addChainDeg_universal_bounds
+#print axioms CliffordP5.thm14_addChainDeg_universal_bounds
+
+#check @CliffordP5.thm14_biquadratic_affine_perm_expansion
+#print axioms CliffordP5.thm14_biquadratic_affine_perm_expansion
+
+#check @CliffordP5.thm14_inverse_jacobian_odd
+#print axioms CliffordP5.thm14_inverse_jacobian_odd
+
+#check @CliffordP5.thm14_inverse_jacobian_p_ge_5_unconditional
+#print axioms CliffordP5.thm14_inverse_jacobian_p_ge_5_unconditional
+
+#check @CliffordP5.thm14_zp2_power_lift_congruence
+#print axioms CliffordP5.thm14_zp2_power_lift_congruence
+
+#check @CliffordP5.thm14_teichLift_annihilated_mod_p2
+#print axioms CliffordP5.thm14_teichLift_annihilated_mod_p2
+
+#check @CliffordP5.thm14_z8_mod2_lift_binom
+#print axioms CliffordP5.thm14_z8_mod2_lift_binom
+
+#check @CliffordP5.thm14_z8_weight_deriv_drop
+#print axioms CliffordP5.thm14_z8_weight_deriv_drop
+
+#check @CliffordP5.thm14_z8_weight_annihilated_and_div_bounds
+#print axioms CliffordP5.thm14_z8_weight_annihilated_and_div_bounds
+
+#check @CliffordP5.thm14_qubit_gsc_3layer_bootstrap
+#print axioms CliffordP5.thm14_qubit_gsc_3layer_bootstrap
+
+#check @CliffordP5.thm14_nilpotent_quartic_cancellation
+#print axioms CliffordP5.thm14_nilpotent_quartic_cancellation
+
+-- 17. Theorem 15: 20-Line World-1 Collapse Cores (ALL primes p >= 2)
+#check @CliffordP5.thm15_exact_operator_conjugation_law
+#print axioms CliffordP5.thm15_exact_operator_conjugation_law
+
+#check @CliffordP5.thm15_symplectic_conjugation_law_and_normality
+#print axioms CliffordP5.thm15_symplectic_conjugation_law_and_normality
+
+#check @CliffordP5.thm15_finGroup_subgroup_product_card
+#print axioms CliffordP5.thm15_finGroup_subgroup_product_card
+
+#check @CliffordP5.thm15_normal_p_subgroup_closure
+#print axioms CliffordP5.thm15_normal_p_subgroup_closure
+
+#check @CliffordP5.thm15_symplectic_radical_fixed_duality_and_Jfull
+#print axioms CliffordP5.thm15_symplectic_radical_fixed_duality_and_Jfull
+
+-- 18. Theorem 16: Odd-Prime 99% P^5 Master Theorem Cores (ALL odd primes p >= 3)
+#check @CliffordP5.thm16_budget_bounds_and_exact_values
+#print axioms CliffordP5.thm16_budget_bounds_and_exact_values
+
+#check @CliffordP5.thm16_eta_FO_dominates_eta_GSC
+#print axioms CliffordP5.thm16_eta_FO_dominates_eta_GSC
+
+#check @CliffordP5.thm16_eta_FO_beats_Dup_and_tauW2
+#print axioms CliffordP5.thm16_eta_FO_beats_Dup_and_tauW2
+
+#check @CliffordP5.thm16_thm3b_quantitative_fidelity_inverse
+#print axioms CliffordP5.thm16_thm3b_quantitative_fidelity_inverse
+
+-- 19. Theorem 17: Qubit CS-Gate Check-A & 15-Line SC-V0 Closure Cores (p = 2)
+#check @CliffordP5.thm17_f2_transpose_dot_and_affine_sign
+#print axioms CliffordP5.thm17_f2_transpose_dot_and_affine_sign
+
+#check @CliffordP5.thm17_adapted_basis_DCD_identity
+#print axioms CliffordP5.thm17_adapted_basis_DCD_identity
+
+#check @CliffordP5.thm17_m21_mod8_phase_and_cs01_identity
+#print axioms CliffordP5.thm17_m21_mod8_phase_and_cs01_identity
+
+#check @CliffordP5.thm17_pauli_phase_z_shift_identity
+#print axioms CliffordP5.thm17_pauli_phase_z_shift_identity
+
+#check @CliffordP5.thm17_exact_a_cancellation
+#print axioms CliffordP5.thm17_exact_a_cancellation
 
 end CliffordP5.MainTheorems

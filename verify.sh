@@ -140,6 +140,7 @@ PYEOF
       "AlgebraCores.lean"
       "WitnessQubits.lean"
       "WitnessQutrits.lean"
+      "SummitCores.lean"
       "MainTheorems.lean"
     )
     COMPILED=""
@@ -195,7 +196,7 @@ if [ "$SKIP_PAPER" -eq 1 ]; then
 elif [ -f "$REPO_DIR/paper/main.tex" ]; then
   if command -v tectonic >/dev/null 2>&1; then
     echo "[Step 4/5] Compiling paper/main.tex with tectonic..."
-    TEX_OUT="$(cd "$REPO_DIR/paper" && SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1766620800}" tectonic main.tex 2>&1)"
+    TEX_OUT="$(cd "$REPO_DIR/paper" && SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1798243200}" tectonic main.tex 2>&1)"
     echo "$TEX_OUT"
     if echo "$TEX_OUT" | grep -iE "warning:|overfull|underfull" >/dev/null; then
       echo "ERROR: LaTeX or xdvipdfmx warning detected while building paper/main.pdf!" >&2

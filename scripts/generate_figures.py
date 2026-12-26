@@ -108,8 +108,6 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     ]
     vp7_gens_pass = audit["odd_prime_witnesses"]["V_p_7"]["primes"]["5"]["generators_pass"]
     vp7_gens_tot = audit["odd_prime_witnesses"]["V_p_7"]["primes"]["5"]["generators_total"]
-    odd_f2_exp = hc["odd_f2km_gap_exp"]
-    qubit_f2_exp = hc["qubit_f2km_gap_exp"]
     p32_ic_str = hc["p32_ic_qubit"]
 
     primes = [row["p"] for row in landscape]
@@ -126,7 +124,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
 
     fig, ax = plt.subplots(figsize=(10.2, 6.0))
 
-    # Subtle shaded region above tau_p (Theorem 9 maximal k-block-diagonal reduction regime)
+    # Subtle shaded region above tau_p (Theorem 9 / Theorem 13 block-diagonal & World-2 elimination)
     ax.fill_between(
         x,
         tau_y,
@@ -134,7 +132,7 @@ def make_fig1(audit: Dict[str, Any]) -> None:
         color=PURPLE,
         alpha=0.08,
         zorder=1,
-        label=r"Thm. 9 block-diagonal regime ($\mu_3 > \tau_p \Rightarrow S_1(V) \neq \{0\}$)",
+        label=rf"Thm. 9 / Thm. 13 block-diag & World-2 elimination ($\tau_p^{{\mathrm{{W2}}}} = {hc['tau_w2_p2']},\, {hc['tau_w2_p3']},\, {hc['tau_w2_p5']},\, {hc['tau_w2_p7plus']}$)",
     )
 
     # Shaded empirical vacuum at p = 2 on (3/4, 1)
@@ -155,10 +153,10 @@ def make_fig1(audit: Dict[str, Any]) -> None:
     # C^(4)_p boundary at mu_3 = 1
     ax.axhline(1.0, color=CHARCOAL, linewidth=1.15, linestyle=":", zorder=2)
     ax.text(
-        5.32,
+        5.40,
         1.018,
-        rf"$\mu_3 = 1 \Leftrightarrow V \in \mathcal{{C}}^{{(4)}}_p$  (Thm. 8(4) $\mathcal{{F}}_2$: $1-2^{{-{odd_f2_exp}}}$ odd, $1-2^{{-{qubit_f2_exp}}}$ qubit)",
-        fontsize=8.5,
+        rf"$\mu_3 = 1 \Leftrightarrow V \in \mathcal{{C}}^{{(4)}}_p$  (v2.0.0: ALL odd $p\geq 3$ closed at $1-\eta_{{\mathrm{{FO}}}}(p)$; qubit $\mathsf{{GSC}}_2$: $1-2^{{-{hc['qubit_gsc_gap_exp']}}}$, SC-$V_0$: $1-2^{{-{hc['qubit_qsc_gap_exp']}}}$)",
+        fontsize=8.1,
         color=CHARCOAL,
         ha="right",
         va="bottom",
@@ -290,30 +288,51 @@ def make_fig1(audit: Dict[str, Any]) -> None:
             zorder=7,
         )
 
-    # Callout for Qubit Empirical Vacuum — placed cleanly in the open top-right lavender space
+    # Callout for Qubit Empirical Vacuum — placed cleanly in upper-middle open lavender space
     ax.annotate(
         f"Qubit empirical vacuum on $({landscape[0]['attained_exact']}, 1)$\n"
         f"{vacuum_hits} hits across {sp_sweep['total_trials']:,} Sp trials + T4 GPU\n"
         f"({sp_sweep['hits_at_3_4']:,} at ${landscape[0]['attained_exact']}$; {sp_sweep['hits_in_C4']:,} in "
         + r"$\mathcal{C}^{(4)}$)",
         xy=(0.25, 0.875),
-        xytext=(2.58, 0.905),
-        fontsize=8.3,
+        xytext=(1.22, 0.918),
+        fontsize=7.9,
         color=VERMILION,
         ha="left",
         va="center",
         bbox=dict(
-            boxstyle="round,pad=0.38",
+            boxstyle="round,pad=0.34",
             facecolor=RED_BG,
             edgecolor=VERMILION,
             linewidth=0.95,
         ),
         arrowprops=dict(
             arrowstyle="-|>",
-            mutation_scale=13,
+            mutation_scale=12,
             color=VERMILION,
-            lw=1.2,
-            connectionstyle="arc3,rad=0.14",
+            lw=1.15,
+            connectionstyle="arc3,rad=0.12",
+        ),
+        zorder=8,
+    )
+
+    # v2.0.0 Full Odd-Prime & Qubit Closure Badge in upper-right open space
+    ax.text(
+        5.36,
+        0.892,
+        r"v2.0.0 FULL CLOSURE (Thms. 13–17)" + "\n"
+        + rf"ALL odd $p \geq 3$: 100% closed ($D_{{\mathrm{{FO}}}}(3)={hc['odd_fo_D_3']}$, $D_{{\mathrm{{FO}}}}(5)={hc['odd_fo_D_5']}$)" + "\n"
+        + rf"Qubits $p=2$: $\mathsf{{GSC}}_2$ ($1-2^{{-{hc['qubit_gsc_gap_exp']}}}$) & SC-$V_0$ ($1-2^{{-{hc['qubit_qsc_gap_exp']}}}$)",
+        fontsize=7.85,
+        color="#116359",
+        fontweight="bold",
+        ha="right",
+        va="center",
+        bbox=dict(
+            boxstyle="round,pad=0.35",
+            facecolor=TEAL_BG,
+            edgecolor=TEAL,
+            linewidth=1.05,
         ),
         zorder=8,
     )
@@ -843,29 +862,35 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     consts = audit["separation_and_constants"]["analytic_constants"]
     landscape = consts["density_landscape"]
     hc = audit["headline_constants"]
-    bi = audit["biunitary_and_weil"]["biunitary_obstruction"]
     v59 = audit["odd_prime_witnesses"]["V_5_9"]
-    vp7_5 = audit["odd_prime_witnesses"]["V_p_7"]["primes"]["5"]
     sp_sweep = audit["empirical_census_and_gpu"]["cuda_gpu_runs"][
         "Sp2m_F2_phase_transition_sweep"
     ]
-    eb7 = audit["exterior_brace_and_gsc_propE"]["exterior_brace_family"]["p3_m7_r127"]
-    bi3 = audit["p32_biunitary_and_uniformity"]["double_non_C4_100pct_witnesses"][
-        "qubit_3q_irreducible_entangled"
-    ]
+    w1_res = audit["v2_world1_collapse"]
+    q_gsc = audit["v2_qubit_gsc_m1"]
+    fo_res = audit["v2_final_odd_master"]
+    qsc_res = audit["v2_qubit_sc_v0_and_m2b"]
+    op1 = qsc_res["open_problem_1_obstructions"]
 
     sp_trials = sp_sweep["total_trials"]
     sp_vac = sp_sweep["hits_in_3_4_to_1"]
     eps5_ratio = consts["thm2b_eps5_over_eta"]
     f_gap_num, f_gap_den = consts["thm3a_F_C4_upper_bound_exact"].split("/")
     C4_val = consts["C4_2605_26983"]
-    bi_pass = bi["V1_Wh_V0dag_in_C3_passed"]
-    bi_tot = bi["V1_Wh_V0dag_in_C3_total"]
-    tau_p2 = landscape[0]["thm9_tau_exact"]
-    tau_p3 = landscape[1]["thm9_tau_exact"]
-    tau_p7 = landscape[3]["thm9_tau_exact"]
+    sing_cnt = q_gsc["singular_Lw_p2_witness"]["singular_count"]
+    sing_tot = q_gsc["singular_Lw_p2_witness"]["total_w"]
+    tlb = q_gsc["three_layer_bootstrap_n8"]
+    l1_b, l2_b, l3_b = tlb["layer1_bound"], tlb["layer2_bound"], tlb["layer3_bound"]
+    conj_tot = w1_res["exact_conjugation_law_total_checks"]
+    p_lo, p_hi = fo_res["all_168_odd_primes_audit"]["prime_range"]
+    o8_wit = op1["five_qubit_ord8_witness"]
+    o8_m = o8_wit["m"]
+    o8_sp_dim = 2 * o8_m
+    o8_max_ord = o8_wit["g2H_max_order"]
+    ord8_cnt = o8_wit["g2H_ord8_count"]
+    ord8_tot = o8_wit["total_u"]
 
-    fig, ax = plt.subplots(figsize=(13.6, 8.6))
+    fig, ax = plt.subplots(figsize=(14.0, 9.2))
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.0)
     ax.axis("off")
@@ -873,411 +898,373 @@ def make_fig3(audit: Dict[str, Any]) -> None:
     ax.text(
         0.5,
         0.992,
-        r"Structural Architecture of the $99\%$ $P^5$ Reduction Pipeline & Expanded Closure Frontier",
+        r"Complete v2.0.0 Resolution of the $99\%$ $P^5$ Inverse Problem (All Odd Primes Closed; Sole Qubit Non-SC Corner)",
         ha="center",
         va="top",
-        fontsize=13.5,
+        fontsize=12.9,
         fontweight="bold",
         color=CHARCOAL,
     )
 
-    # ---------- TIER 1: UNCONDITIONAL REDUCTION SPINE (y = 0.752 .. 0.942) ----------
-    y_top = 0.752
-    h_top = 0.190
+    # ---------- TIER 1: UNIVERSAL REDUCTION SPINE (y = 0.775 .. 0.945) ----------
+    y_top = 0.775
+    h_top = 0.170
 
     add_box(
         ax,
         0.015,
         y_top,
-        0.248,
+        0.266,
         h_top,
-        title=r"1. High $P^5$ Uniformity Input",
+        title=r"1. Obstacle 2 Bypass & Equivalence (Thms. 1–3)",
         body_lines=[
-            r"$U \in U(p^n)$ (any prime $p \geq 2$, $n \geq 1$)",
-            r"$\|U\|_{P^5}^{32} = \mathbb{E}_h \|\partial_h U\|_{P^4}^{16} \geq 1 - \varepsilon$",
-            rf"$\varepsilon < {fmt_sci_tex(eps5_ratio)}\,\eta$  ($\eta \in (0, 1/4)$)",
-            rf"$C_4 = {C4_val:,}$;  Thm. 3 gap $F_{{\mathcal{{C}}^{{(4)}}}} \leq {f_gap_num}/{f_gap_den}$",
+            r"$U \in U(p^n)$ (any prime $p \geq 2$, $n \geq 1$); $\|U\|_{P^5}^{32} \geq 1 - \varepsilon$",
+            rf"$\mathcal{{P}}^{{(3),3}}$ gap $2^{{-5/2}}$ bypasses $\mathcal{{P}}^{{(3),6}}$ (Thms. 1–2); $C_4 = {C4_val:,}$",
+            rf"$\exists W$: $|\langle U, W\rangle|^2 \geq 1 - (8C_4/\eta)\varepsilon$, $\mu_3(W) \geq 1 - \eta$ ($\varepsilon < {fmt_sci_tex(eps5_ratio)}\eta$)",
+            rf"Thm. 3 ($F_{{\mathcal{{C}}^{{(4)}}}} \leq {f_gap_num}/{f_gap_den}$): $\mu_3$-closure $\Leftrightarrow$ $99\%$ $P^5$ & $O(1/\varepsilon)$ tester",
         ],
         facecolor=NAVY_BG,
         edgecolor=NAVY,
         title_color=NAVY,
-        title_size=9.1,
-        body_size=7.9,
-        title_offset=0.014,
-        body_top_offset=0.052,
-        body_bot_offset=0.016,
+        title_size=8.45,
+        body_size=7.3,
+        title_offset=0.012,
+        body_top_offset=0.047,
+        body_bot_offset=0.014,
     )
 
     add_box(
         ax,
-        0.333,
+        0.358,
         y_top,
-        0.280,
+        0.268,
         h_top,
-        title=r"2. Obstacle 2 ($\mathcal{P}^{(3),6}$) Bypassed",
+        title=r"2. Block-Diagonal & Uniformity (Thms. 9, 11)",
         body_lines=[
-            r"Non-adjoint $\mathcal{P}^{(3),3}$ gap $2^{-5/2}$ (Thm. 2(a))",
-            r"4-constraint re-association + Weil rep (Thm. 2(b))",
-            r"$\exists W \in U(p^n): \; |\langle U, W\rangle|^2 \geq 1 - (8 C_4/\eta)\,\varepsilon$",
-            r"and exact good-Pauli density $\mu_3(W) \geq 1 - \eta$",
-        ],
-        facecolor=NAVY_BG,
-        edgecolor=NAVY,
-        title_color=NAVY,
-        title_size=9.1,
-        body_size=7.9,
-        title_offset=0.014,
-        body_top_offset=0.052,
-        body_bot_offset=0.016,
-    )
-
-    add_box(
-        ax,
-        0.691,
-        y_top,
-        0.294,
-        h_top,
-        title=r"3. Block-Diagonal & Uniformity Split",
-        body_lines=[
-            rf"$\mu_3(W) > \tau_p$ (${tau_p2},\; {tau_p3},\; (11+\sqrt{{17}})/20,\; {tau_p7}$)",
-            r"$S_1(W) \neq \{0\} \Rightarrow W \sim_C \bigoplus_z |z\rangle\langle z| \otimes V_z$ (Thm. 9)",
-            rf"Block-Uniformity ($\mu_3 > {hc['block_uniformity_threshold']}$, Thm. 11): $S_r(V_z)=S_r(V_0)$",
-            r"Split: World 1 ($V_z \in \mathcal{C}^{(4)}$) vs. World 2 ($V_z \notin \mathcal{C}^{(4)}$)",
+            r"$\mu_3(W) > \tau_p \Rightarrow S_1(W) \neq \{0\} \Rightarrow$ max. $\mathcal{M}_r$-normalizer $V$ ($1 \leq r \leq n$)",
+            r"$V \sim_C (\Pi \otimes I_m)\bigoplus_u |u\rangle\langle u| \otimes V_u$, $\Pi \in S_{p^r}$ (arbitrary)",
+            rf"Block-Uniformity ($\mu_3 > {hc['block_uniformity_threshold']}$): $S_k(V_u) = S_k(V_0)$ across all blocks",
+            r"Dichotomy: World 2 ($V_u \notin \mathcal{C}^{(4)}$) vs. World 1 ($V_u \in \mathcal{C}^{(4)}$)",
         ],
         facecolor="#F3EFFA",
         edgecolor=PURPLE,
         title_color=PURPLE,
-        title_size=9.1,
-        body_size=7.85,
-        title_offset=0.014,
-        body_top_offset=0.052,
-        body_bot_offset=0.016,
+        title_size=8.45,
+        body_size=7.3,
+        title_offset=0.012,
+        body_top_offset=0.047,
+        body_bot_offset=0.014,
     )
 
-    # Spine Arrows (ample clearance on both sides!)
-    add_arrow(
+    add_box(
         ax,
-        (0.273, y_top + h_top / 2.0),
-        (0.323, y_top + h_top / 2.0),
-        label="Thm. 2(b)",
-        label_pos=(0.298, y_top + h_top / 2.0 + 0.036),
-        color=NAVY,
+        0.698,
+        y_top,
+        0.287,
+        h_top,
+        title=r"3. Universal World-2 Elimination (Thm. 13, ALL $p \geq 2$)",
+        body_lines=[
+            rf"Sharp $\tau_p^{{\mathrm{{W2}}}} = ({hc['tau_w2_p2']},\, {hc['tau_w2_p3']},\, {hc['tau_w2_p5']},\, {hc['tau_w2_p7plus']})$ ($p=2,3,5,\geq 7$)",
+            r"Quadratic span $L_r \subseteq R_x$ ($0 \notin W_x$) $\Rightarrow$ wire extraction $r \to r+1$",
+            r"Contradicts global $\mathcal{M}_r$-maximality $\Rightarrow$ World 2 100% ELIMINATED!",
+            r"Cor. 2 ($\Pi$-transfer): Outcome A ($r=n$) or Outcome B ($r<n$)",
+        ],
+        facecolor=TEAL_BG,
+        edgecolor=TEAL,
+        title_color="#116359",
+        title_size=8.4,
+        body_size=7.3,
+        lw=1.55,
+        title_offset=0.012,
+        body_top_offset=0.047,
+        body_bot_offset=0.014,
     )
+
     add_arrow(
         ax,
-        (0.623, y_top + h_top / 2.0),
-        (0.681, y_top + h_top / 2.0),
+        (0.292, y_top + h_top / 2.0),
+        (0.347, y_top + h_top / 2.0),
         label="Thms. 9, 11",
-        label_pos=(0.652, y_top + h_top / 2.0 + 0.036),
+        label_pos=(0.3195, y_top + h_top / 2.0 + 0.036),
         color=PURPLE,
     )
+    add_arrow(
+        ax,
+        (0.637, y_top + h_top / 2.0),
+        (0.687, y_top + h_top / 2.0),
+        label="Thm. 13",
+        label_pos=(0.662, y_top + h_top / 2.0 + 0.036),
+        color=TEAL,
+    )
 
-    # ---------- TIER 2: CLOSED REGIMES (LEFT, 3x2) vs BLOCK-UNIFORMITY FRONTIER (RIGHT) ----------
+    # ---------- BRANCHING ARROWS FROM BOX 3 TO OUTCOME A (LEFT) & OUTCOME B (RIGHT) ----------
+    add_arrow(
+        ax,
+        (0.755, y_top - 0.008),
+        (0.220, 0.692),
+        label=r"Outcome A ($r = n$): Pure $\mathsf{GSC}_p(n)$",
+        label_pos=(0.455, 0.736),
+        color=TEAL,
+        lw=2.0,
+    )
+    add_arrow(
+        ax,
+        (0.865, y_top - 0.008),
+        (0.745, 0.692),
+        label=r"Outcome B ($1 \leq r < n$): World 1",
+        label_pos=(0.882, 0.734),
+        color=NAVY,
+        lw=2.0,
+    )
+
+    # ---------- LEFT BRANCH: OUTCOME A — PURE GSC_p(n) 100% CLOSED ALL PRIMES p >= 2 ----------
     left_frame = FancyBboxPatch(
         (0.015, 0.018),
-        0.560,
-        0.652,
+        0.400,
+        0.664,
         boxstyle="round,pad=0.008,rounding_size=0.016",
         facecolor=TEAL_BG,
         edgecolor=TEAL,
-        linewidth=1.6,
+        linewidth=1.75,
         zorder=1,
     )
     ax.add_patch(left_frame)
     ax.text(
-        0.295,
-        0.662,
-        r"UNCONDITIONALLY CLOSED REGIMES & GLOBAL COLLAPSE (Thms. 8, 10–12)",
+        0.215,
+        0.674,
+        r"OUTCOME A ($r = n$): PURE $\mathsf{GSC}_p(n)$ — 100% CLOSED ALL $p \geq 2$",
         ha="center",
         va="top",
-        fontsize=8.55,
+        fontsize=8.3,
         fontweight="bold",
         color="#116359",
         zorder=5,
     )
 
-    cw, ch = 0.255, 0.178
-    xL1, xL2 = 0.029, 0.305
-    yL_r1, yL_r2, yL_r3 = 0.440, 0.236, 0.032
-
     add_box(
         ax,
-        xL1,
-        yL_r1,
-        cw,
-        ch,
-        title=r"(8.1 & 11) Semi-Clifford & Bi-Unitary",
+        0.029,
+        0.452,
+        0.372,
+        0.186,
+        title=r"Theorem 14(1): Qubit $\mathsf{GSC}_2(n)$ — 100% CLOSED",
         body_lines=[
-            rf"$\mathsf{{SC}}_p(n)$: sharp $\mu_3 \leq {hc['sc_c4_biunitary_ceiling_odd']}$ ($\forall p \geq 2$, subgroup)",
-            r"Bi-unitary $\mathsf{SC}_p \cap \mathcal{C}^{(4)}_p$ (Thm. 11, Lin. Collapse):",
-            rf"Odd $p$: affine subspace $\mu_3(A,B) > {hc['sc_c4_biunitary_ceiling_odd']} \Rightarrow 1$",
-            rf"Qubit $p=2$ ic: $\mu_3(B,A) > {hc['sc_c4_biunitary_ceiling_qubit']} \Rightarrow 1$",
+            rf"Arbitrary $V = C_L \widetilde{{D}} \Pi C_R \in \mathsf{{GSC}}_2(n)$: $\mathbf{{\mu_3(V) \leq 1 - 2^{{-{hc['qubit_gsc_gap_exp']}}}}}$",
+            rf"$\Pi \in \mathcal{{C}}^{{(4)}}_2(n)$ at $1 - 2^{{-{hc['qubit_gsc_pi_c4_exp']}}}$; bypasses singular $L_w$ ({sing_cnt}/{sing_tot} on $\mathbb{{F}}_2^4$)",
+            r"$\mathbb{Z}/8\mathbb{Z}$-Lift Weight Lemma 6 + zero $\mathbb{Z}/16\mathbb{Z}$ cocycle leakage",
+            rf"3-layer bilinear bootstrap (Layers ${l1_b}, {l2_b}, {l3_b}$) closes all $n \geq 1$",
         ],
         facecolor="white",
         edgecolor=TEAL,
         title_color="#116359",
-        title_size=8.5,
-        body_size=7.65,
-        lw=1.1,
-        body_top_offset=0.048,
-        body_bot_offset=0.015,
-    )
-
-    add_box(
-        ax,
-        xL2,
-        yL_r1,
-        cw,
-        ch,
-        title=r"(8.2) All 1-Control Qubit Gates",
-        body_lines=[
-            r"$W = \mathrm{ctrl}_0(C)(I_0 \otimes W_1)$ ($p=2$, all $m \geq 1$)",
-            r"2-line quadratic collapse in $v$",
-            rf"Ceiling: $\mu_3(W) \leq {tau_p2}$ and $(\star_4)$",
-            rf"Vacuum: {sp_vac}/{sp_trials:,} in $({landscape[0]['attained_exact']}, 1)$",
-        ],
-        facecolor="white",
-        edgecolor=TEAL,
-        title_color="#116359",
-        title_size=8.5,
-        body_size=7.65,
-        lw=1.1,
-        body_top_offset=0.048,
-        body_bot_offset=0.015,
-    )
-
-    add_box(
-        ax,
-        xL1,
-        yL_r2,
-        cw,
-        ch,
-        title=r"(8.3) EXACT Sharp $\mathcal{P}^{(3),2}_p$ Ceiling",
-        body_lines=[
-            r"Linear Collapse (Thm. 5(4)) + parity split",
-            rf"Odd $p \geq 3$: EXACT $\mu_3 \leq {hc['p32_exact_sharp_odd']}$ (zero gap!)",
-            rf"Matches $V_{{5/9}}$ (${v59['mu3_exact']}$) & $V_p^{{(7)}}$ (${vp7_5['mu3_exact']}, \dots$)",
-            rf"Qubit $p=2$ inv-closed: $\mu_3 \leq {hc['p32_ic_qubit']}$",
-        ],
-        facecolor="white",
-        edgecolor=TEAL,
-        title_color="#116359",
-        title_size=8.5,
-        body_size=7.65,
-        lw=1.1,
-        body_top_offset=0.048,
-        body_bot_offset=0.015,
-    )
-
-    add_box(
-        ax,
-        xL2,
-        yL_r2,
-        cw,
-        ch,
-        title=r"(8.4) 100% of $\mathcal{F}_2(k, m)$ — ALL Primes",
-        body_lines=[
-            r"$W = \bigoplus_z |z\rangle\langle z| \otimes C_z$ ($C_z \in \mathcal{C}^{(2)}_p$, $\forall k,m$)",
-            rf"Odd $p \geq 3$: $\mu_3 \leq 1 - 2^{{-{hc['odd_f2km_gap_exp']}}}$ (Weil $S$-cancel)",
-            rf"Qubit $p = 2$: $\mu_3 \leq 1 - 2^{{-{hc['qubit_f2km_gap_exp']}}}$ (zero-cocycle!)",
-            r"Bypasses Brown–Arf $\mu_8$ cocycle trap",
-        ],
-        facecolor="white",
-        edgecolor=TEAL,
-        title_color="#116359",
-        title_size=8.5,
-        body_size=7.65,
-        lw=1.1,
-        body_top_offset=0.048,
-        body_bot_offset=0.015,
-    )
-
-    add_box(
-        ax,
-        xL1,
-        yL_r3,
-        cw,
-        ch,
-        title=r"(10) $\mathcal{F}_3$ & $\mathcal{D}^{(4)}$-Twisted $\mathcal{F}_2$ (Odd $p$)",
-        body_lines=[
-            r"100% of $\mathcal{F}_3(k,m)$ ($V_z \in \mathcal{C}^{(3)}_p$, arbitrary):",
-            rf"$\mu_3 \leq 1 - 2^{{-{hc['odd_f3km_gap_exp_p5']}}}$ ($p \geq 5$), $1 - 2^{{-{hc['odd_f3km_gap_exp_p3']}}}$ ($p=3$)",
-            r"$\mathcal{F}_2(k,m) \cdot (I_k \otimes V_0)$ ($V_0 \in \mathsf{SC}_p \cap \mathcal{C}^{(4)}_p$):",
-            rf"$\mu_3 \leq 1 - 2^{{-{hc['odd_d4twist_gap_exp_p5']}}}$ ($p \geq 5$), $1 - 2^{{-{hc['odd_d4twist_gap_exp_p3']}}}$ ($p=3$)",
-        ],
-        facecolor="white",
-        edgecolor=TEAL,
-        title_color="#116359",
-        title_size=8.4,
-        body_size=7.55,
-        lw=1.1,
-        body_top_offset=0.048,
-        body_bot_offset=0.015,
-    )
-
-    add_box(
-        ax,
-        xL2,
-        yL_r3,
-        cw,
-        ch,
-        title=r"(12) $\mathsf{GSC}_p(n)$ Biquadratic & $\deg(\pi^{-1})\leq 3$",
-        body_lines=[
-            r"Arbitrary $V = C_L \widetilde{D} \Pi C_R \in \mathsf{GSC}_p(n)$ (odd $p$)",
-            rf"$\mu_3 > {hc['gsc_propE_biquad_threshold']} \Rightarrow \deg_x\Phi,\, \deg_w\Phi \leq 2$",
-            rf"$\mu_3 > {hc['gsc_propE_deg_inv_threshold']} \Rightarrow \deg(\pi^{{-1}}) \leq 3$",
-            r"Zero-inverse proof (holds at $\deg(\pi)\to\infty$)",
-        ],
-        facecolor="white",
-        edgecolor=TEAL,
-        title_color="#116359",
-        title_size=8.3,
-        body_size=7.55,
-        lw=1.1,
-        body_top_offset=0.048,
-        body_bot_offset=0.015,
-    )
-
-    # Right Frame: Block-Uniformity Split & Sharp Frontier
-    right_frame = FancyBboxPatch(
-        (0.596, 0.018),
-        0.389,
-        0.652,
-        boxstyle="round,pad=0.008,rounding_size=0.016",
-        facecolor=AMBER_BG,
-        edgecolor=AMBER,
-        linewidth=1.6,
-        linestyle="--",
-        zorder=1,
-    )
-    ax.add_patch(right_frame)
-    ax.text(
-        0.7905,
-        0.662,
-        r"BLOCK-UNIFORMITY SPLIT & SHARP FRONTIER",
-        ha="center",
-        va="top",
-        fontsize=9.3,
-        fontweight="bold",
-        color="#9E5409",
-        zorder=5,
-    )
-
-    # 4 cleanly stacked cards inside right_frame with crisp vertical gaps & zero line collisions!
-    add_box(
-        ax,
-        0.610,
-        0.470,
-        0.361,
-        0.148,
-        title=r"World 1: $\mathcal{F}_4(k,m)$ & Unbounded $\deg(\pi)$",
-        body_lines=[
-            r"All blocks $V_z \in \mathcal{C}^{(4)}_p(m)$, $V_{z+a} V_z^* \in \mathcal{C}^{(3)}_p(m)$",
-            rf"Obstruction (Thm. 12): $\Pi_m \in \mathcal{{C}}^{{({eb7['clifford_hierarchy_level']})}}_{eb7['p']}(2^m-1)$",
-            rf"has $\deg(\pi_m^{{-1}})={eb7['deg_pi_inv']}$ yet $\deg(\pi_m)=m\to\infty$ ($r={eb7['r_qudits']}: \deg={eb7['deg_pi']}$)",
-            r"Frontier: clear $L_w^{-T}$ in $T_{\Pi_{a,0}^*}$ & non-SC $\mathcal{C}^{(4)}$ blocks",
-        ],
-        facecolor="white",
-        edgecolor=AMBER,
-        title_color="#9E5409",
-        title_size=8.45,
+        title_size=8.55,
         body_size=7.45,
-        lw=1.25,
-        linestyle="--",
-        title_offset=0.012,
-        body_top_offset=0.042,
-        body_bot_offset=0.013,
+        lw=1.35,
+        title_offset=0.013,
+        body_top_offset=0.049,
+        body_bot_offset=0.015,
     )
 
     add_box(
         ax,
-        0.610,
-        0.300,
-        0.361,
-        0.148,
-        title=r"World 2: Iterated Wire Extraction $Z_k$",
+        0.029,
+        0.236,
+        0.372,
+        0.192,
+        title=r"Theorem 14(2): Odd-Prime $\mathsf{GSC}_p(n)$ — 100% CLOSED",
         body_lines=[
-            r"All blocks $V_z \notin \mathcal{C}^{(4)}_p(m)$ (Case II, Thm. 11)",
-            r"Shared wire $Z_k \in R_x$: $V^* Z_k V = \mathrm{diag}(\omega_p^{f_k(z)}) Z_k$",
-            r"$\deg(f_k) \in \{2, 3\}$, $W \subseteq L_{k+1}^\perp$, $W \cap L_{k+1}$ invariant",
-            r"Frontier: close iterated $P_f \widetilde{V}$ (track $P_f$-coupling)",
+            r"ALL odd primes $p \geq 3$: $\mathbf{\mu_3(V) \leq 1 - \eta_{\mathrm{GSC}}(p)}$ ($D_{\mathrm{GSC}} = 6 + 8 D_\iota$)",
+            rf"Addition-chain $D_\iota(3,5,7) = ({hc['odd_gsc_D_iota_3']},{hc['odd_gsc_D_iota_5']},{hc['odd_gsc_D_iota_7']})$ $\Rightarrow D_{{\mathrm{{GSC}}}} = ({hc['odd_gsc_D_gsc_3']},{hc['odd_gsc_D_gsc_5']},{hc['odd_gsc_D_gsc_7']})$",
+            r"Exact $L_w^{-1} = L_{\iota(w)} + \widetilde{B}_{\iota(w)}(w, \cdot)$ + $\mathbb{Z}/p^2\mathbb{Z}$ Lemma 8",
+            r"Nilpotent quartic cancellation (Lemma 9, $N_3^T H_1 N_2 = 0$) + Linear Collapse",
         ],
         facecolor="white",
-        edgecolor=PURPLE,
-        title_color=PURPLE,
-        title_size=8.45,
+        edgecolor=TEAL,
+        title_color="#116359",
+        title_size=8.55,
         body_size=7.45,
-        lw=1.25,
-        linestyle="--",
-        title_offset=0.012,
-        body_top_offset=0.042,
-        body_bot_offset=0.013,
+        lw=1.35,
+        title_offset=0.013,
+        body_top_offset=0.049,
+        body_bot_offset=0.015,
     )
 
     add_box(
         ax,
-        0.610,
-        0.150,
-        0.361,
-        0.128,
-        title=r"Proved Obstructions (Naive Routes Ruled Out)",
+        0.029,
+        0.032,
+        0.372,
+        0.180,
+        title=r"Foundational Ceilings & Refutations (Thms. 5–8, 10–12)",
         body_lines=[
-            r"$\bullet$ Isolated $(\star_m)$, $(\mathcal{L}_3)$, Lemma A refuted $\forall m\geq 3, \forall p\geq 2$ (Thm. 6)",
-            rf"$\bullet$ 100%-passing non-$\mathcal{{C}}^{{(4)}}$ pairs: {bi_pass}/{bi_tot} Prop. 5 & {bi3['mu3_AB_passed']}/{bi3['mu3_AB_total']} 3q ent.",
-            rf"  (Schmidt {bi3['operator_schmidt_ranks_A']}/{bi3['operator_schmidt_ranks_B']}, $|S_1(A)\cap S_1(B)|={bi3['S1_A_cap_S1_B_size']}$; blocked by Thm. 11)",
+            rf"Exact sharp $\mathcal{{P}}^{{(3),2}}_p$: $\frac{{2p-1}}{{p^2}}$ (odd, matches $V_{{5/9}}, V_p^{{(7)}}$); ${hc['p32_ic_qubit']}$ ($p=2$ ic)",
+            rf"$\mathsf{{SC}}_p$: $1/p$; $\mathcal{{F}}_2(k,m)$: $1-2^{{-{hc['odd_f2km_gap_exp']}}}$ (odd), $1-2^{{-{hc['qubit_f2km_gap_exp']}}}$ (qubit)",
+            rf"Refuted: $(\star_m), (\mathcal{{L}}_3)$, Lemma A; $V_{{\mathrm{{tiny}}}}$ (${landscape[0]['attained_exact']}$), $V_{{5/9}}$ (${v59['mu3_exact']}$)",
+            rf"Qubit vacuum: {sp_vac}/{sp_trials:,} in $({landscape[0]['attained_exact']}, 1)$ (Sp + T4 GPU)",
         ],
-        facecolor=RED_BG,
-        edgecolor=VERMILION,
-        title_color=VERMILION,
+        facecolor=LIGHT_BG,
+        edgecolor=NAVY,
+        title_color=NAVY,
         title_size=8.45,
         body_size=7.35,
         lw=1.1,
         title_offset=0.012,
-        body_top_offset=0.044,
+        body_top_offset=0.047,
         body_bot_offset=0.015,
     )
 
+    # ---------- RIGHT BRANCH: OUTCOME B — 20-LINE WORLD-1 COLLAPSE & 3-WAY RESOLUTION ----------
+    right_frame = FancyBboxPatch(
+        (0.435, 0.018),
+        0.550,
+        0.664,
+        boxstyle="round,pad=0.008,rounding_size=0.016",
+        facecolor=NAVY_BG,
+        edgecolor=NAVY,
+        linewidth=1.75,
+        zorder=1,
+    )
+    ax.add_patch(right_frame)
+    ax.text(
+        0.710,
+        0.674,
+        r"OUTCOME B ($1 \leq r < n$): WORLD 1 — 20-LINE COLLAPSE & COMPLETE CLASSIFICATION",
+        ha="center",
+        va="top",
+        fontsize=8.5,
+        fontweight="bold",
+        color=NAVY,
+        zorder=5,
+    )
+
+    # Top Banner Box B0: Theorem 15 (20-Line World-1 Collapse)
     add_box(
         ax,
-        0.610,
-        0.032,
-        0.361,
-        0.096,
-        title=r"Conjectured Sharp Global Ceilings (Thm. 7 + GPU)",
+        0.449,
+        0.526,
+        0.522,
+        0.114,
+        title=r"Theorem 15: 20-Line World-1 Collapse (ALL $p \geq 2$) + Lemma 10 ($\mathcal{C}^{(3)}_p \subseteq \mathsf{GSC}_p$)",
         body_lines=[
-            rf"Qubits: $\mu_3^*(2) = {landscape[0]['attained_exact']}$  ($V_{{\mathrm{{tiny}}}},\, V_{{\mathrm{{3q,new}}}},\, V_5,\, V^{{(3)}}$)",
-            rf"Odd $p \geq 3$: $\mu_3^*(p) = {hc['p32_exact_sharp_odd']}$  ($\|V_{{5/9}}\|_{{P^5}} = {v59['P5_norm_exact_float']:.4f}$)",
+            rf"Exact Conjugation Law ({conj_tot:,}/{conj_tot:,} checks, $p=2,3,5$) $\Rightarrow H_{{a,h}} \trianglelefteq G_2^{{\mathrm{{full}}}}$ normal $p$-group",
+            r"Nonzero $J_{\mathrm{full}} = I_{\mathrm{full}} \cap I_{\mathrm{full}}^\perp \Rightarrow \mathcal{M}_{r+d}$ contradiction unless $I_{\mathrm{full}} = \{0\}$",
+            r"Collapses ALL $\mathcal{F}_4, \mathcal{F}_3 \longrightarrow$ $\Pi$-twisted $\mathcal{F}_2 \cdot (I_r \otimes V_0)$ with $V_0 \in \mathcal{C}^{(3)}_p(m)$, $C_y \in \mathcal{C}^{(2)}_p(m)$!",
         ],
         facecolor="white",
         edgecolor=NAVY,
         title_color=NAVY,
-        title_size=8.4,
-        body_size=7.55,
-        lw=1.0,
+        title_size=8.45,
+        body_size=7.35,
+        lw=1.35,
         title_offset=0.011,
-        body_top_offset=0.045,
-        body_bot_offset=0.016,
+        body_top_offset=0.041,
+        body_bot_offset=0.013,
     )
 
-    # Branching arrows from Box 3 down to Left & Right panels
+    # Two parallel arrows directly out of Theorem 15 (Box B0): Left = Odd Primes p >= 3, Right = Qubits p = 2!
     add_arrow(
         ax,
-        (0.750, y_top - 0.010),
-        (0.455, 0.680),
-        label=r"Closed Regimes & Collapse (Thms. 8, 10–12)",
-        label_pos=(0.545, 0.714),
+        (0.576, 0.518),
+        (0.576, 0.486),
+        label=r"ALL odd $p \geq 3$",
+        label_pos=(0.506, 0.503),
         color=TEAL,
-        lw=1.85,
+        lw=1.9,
     )
     add_arrow(
         ax,
-        (0.840, y_top - 0.010),
-        (0.840, 0.680),
-        label=r"World 1 vs. World 2",
-        label_pos=(0.916, 0.714),
-        color=AMBER,
-        lw=1.85,
-        ls="--",
+        (0.844, 0.518),
+        (0.844, 0.486),
+        label=r"Qubits $p = 2$",
+        label_pos=(0.910, 0.503),
+        color=NAVY,
+        lw=1.9,
+    )
+
+    # Left Column (Card B1): ALL ODD PRIMES p >= 3 — 100% UNCONDITIONALLY CLOSED! (Theorem 16)
+    add_box(
+        ax,
+        0.449,
+        0.032,
+        0.256,
+        0.446,
+        title=r"ALL ODD PRIMES $p \geq 3$: CLOSED! (Thm. 16)",
+        body_lines=[
+            r"100% UNCONDITIONALLY CLOSED!",
+            r"5-Link Master Theorem:",
+            r"$\bullet$ $V_0 = D \in \mathcal{D}^{(3)}_p(m)$ ([Aft26, Thm. 5.6])",
+            r"$\bullet$ Exact 9-block symplectic law + Linear Collapse",
+            rf"$\bullet$ $\mathbf{{\mu_3(V) \leq 1 - \eta_{{\mathrm{{FO}}}}(p)}}$ ($D_{{\mathrm{{FO}}}} = 178 + 178 D_\iota$):",
+            rf"  $p=3$: $D_{{\mathrm{{FO}}}} = {hc['odd_fo_D_3']}$ ($\log_2\eta \approx {hc['odd_fo_log2_eta_3']:.1f}$)",
+            rf"  $p=5$: $D_{{\mathrm{{FO}}}} = {hc['odd_fo_D_5']}$ ($\log_2\eta \approx {hc['odd_fo_log2_eta_5']:.1f}$)",
+            rf"  {hc['odd_fo_primes_audited']}/{hc['odd_fo_primes_audited']} odd primes ${p_lo} \leq p \leq {p_hi}$ audited",
+            r"$\Longrightarrow$ FULL $99\%$ $P^5$ INVERSE THEOREM",
+            r"  ($\forall$ odd prime $p \geq 3$, $\forall n \geq 1$)!",
+            r"$\Longrightarrow$ $O(1/\varepsilon)$ TOLERANT $\mathcal{C}^{(4)}_p$ TESTER",
+            r"  ($\forall$ odd prime $p \geq 3$, $\forall n \geq 1$)!",
+        ],
+        facecolor=TEAL_BG,
+        edgecolor=TEAL,
+        title_color="#116359",
+        title_size=8.25,
+        body_size=7.3,
+        lw=2.1,
+        title_offset=0.015,
+        body_top_offset=0.055,
+        body_bot_offset=0.018,
+    )
+
+    # Right Column Top (Card B2): Qubits p=2, V_0 in SC_2 — 100% CLOSED (Theorem 17)
+    add_box(
+        ax,
+        0.718,
+        0.264,
+        0.253,
+        0.214,
+        title=r"Qubits ($p=2$), $V_0 \in \mathsf{SC}_2$: CLOSED (Thm. 17)",
+        body_lines=[
+            r"Covers ALL $m \leq 6$ & ALL inv-closed $V_0$!",
+            r"Thm. 17(1) ($\mathsf{SC}_2 \cap \mathcal{C}^{(4)}_2$-twisted $\mathcal{F}_2$):",
+            rf"  Lemmas 11–12 $\Rightarrow 1 - 2^{{-{hc['qubit_m2b_gap_exp']}}}$",
+            r"Thm. 17(2) ALL SC-$V_0$ Outcome B (any $\Pi$):",
+            rf"  $a$-cancel ($\deg\leq {hc['qubit_qsc_deg_acancel']}$) + Normality Law $\Rightarrow \mathbf{{1 - 2^{{-{hc['qubit_qsc_gap_exp']}}}}}$",
+        ],
+        facecolor="white",
+        edgecolor=TEAL,
+        title_color="#116359",
+        title_size=7.95,
+        body_size=7.2,
+        lw=1.55,
+        title_offset=0.012,
+        body_top_offset=0.047,
+        body_bot_offset=0.014,
+    )
+
+    # Right Column Bottom (Card B3): Qubits p=2, non-SC V_0 — SOLE REMAINING OPEN CORNER (Open Problem 1)
+    add_box(
+        ax,
+        0.718,
+        0.032,
+        0.253,
+        0.214,
+        title=r"Qubits ($p=2$), Non-SC $V_0$: OPEN PROB. 1",
+        body_lines=[
+            r"SOLE open corner ($m \geq 7$, $C^{(Q_0)}_y \neq 0$)",
+            r"$V_0 = \widetilde{D}_0 \Pi_0 \notin \mathsf{SC}_2$ (e.g. $\Pi_3$, $m=7$)",
+            r"3 verified obstructions (Open Prob. 1):",
+            r"$\bullet$ $V_{\mathrm{Pfaff}}$ ($\deg_a = r-1$); poly-ref. ($D_{\min} \geq r/2 + 1$)",
+            rf"$\bullet$ {o8_m}q $\mathrm{{Sp}}({o8_sp_dim},2)$: $\mathrm{{ord}}(g^2 H_u) = {o8_max_ord}$ ({ord8_cnt}/{ord8_tot})",
+        ],
+        facecolor=AMBER_BG,
+        edgecolor=AMBER,
+        title_color="#9E5409",
+        title_size=7.95,
+        body_size=7.2,
+        lw=1.65,
+        linestyle="--",
+        title_offset=0.012,
+        body_top_offset=0.047,
+        body_bot_offset=0.014,
     )
 
     save_fig(fig, "fig3_block_diagonal_landscape")
